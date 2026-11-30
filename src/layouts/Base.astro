@@ -7,8 +7,10 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  // focused: for the 8-Day pages. Hides the menu and the cohort Apply button, so nothing leads away from the 8-Day.
+  focused?: boolean;
 }
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, focused = false } = Astro.props;
 const year = new Date().getFullYear();
 ---
 <!doctype html>
@@ -29,12 +31,18 @@ const year = new Date().getFullYear();
   <body>
     <header class="site-header">
       <div class="wrap">
+        {focused ? (
+          <span class="logo"><b>KINGDOM ROE</b><span>COACHING &amp; CONSULTING</span></span>
+        ) : (
+        <Fragment>
         <a class="logo" href="/" aria-label="Kingdom Roe home"><b>KINGDOM ROE</b><span>COACHING &amp; CONSULTING</span></a>
         <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
         <nav class="nav" id="site-nav" aria-label="Main">
           {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
           <a class="btn" href={APPLY_URL} target="_blank" rel="noopener">Apply now</a>
         </nav>
+        </Fragment>
+        )}
       </div>
     </header>
 
@@ -52,7 +60,7 @@ const year = new Date().getFullYear();
           <span>Closed weekends</span>
         </div>
         <div class="bottom">
-          <a class="logo" href="/"><b>KINGDOM ROE</b><span>COACHING &amp; CONSULTING</span></a>
+          {focused ? <span class="logo"><b>KINGDOM ROE</b><span>COACHING &amp; CONSULTING</span></span> : <a class="logo" href="/"><b>KINGDOM ROE</b><span>COACHING &amp; CONSULTING</span></a>}
           <span>© {year} Naomi Roe LLC DBA Kingdom Roe Coaching &amp; Consulting · <a class="legal-link" href="/privacy/">Privacy Policy</a> · <a class="legal-link" href="/terms/">Terms</a></span>
         </div>
       </div>

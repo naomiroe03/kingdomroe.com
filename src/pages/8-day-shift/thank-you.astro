@@ -1,0 +1,60 @@
+---
+// The page women land on right after they join The 8-Day Purposeful Content Shift™.
+// Set this as the checkout's after-purchase redirect in Flodesk: https://kingdomroe.com/8-day-shift/thank-you/
+// It only confirms the sign-up. No cohort, no Apply button.
+import Base from '../../layouts/Base.astro';
+import { CHALLENGE, EMAIL } from '../../site';
+---
+<Base
+  title="You’re In! | The 8-Day Purposeful Content Shift™"
+  description="You’re signed up for The 8-Day Purposeful Content Shift™. Check your email."
+  noindex
+  focused
+>
+  <section class="band">
+    <div class="wrap">
+      <div class="card">
+        <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <p class="eyebrow">{CHALLENGE.name}</p>
+        <h1>You’re In!</h1>
+        <p class="tagline">{CHALLENGE.tagline}</p>
+        <hr class="rule" />
+        <p class="lede">Thank you for saying yes to these 8 days. Your confirmation is on its way to your inbox right now.</p>
+
+        <ol class="steps">
+          <li>
+            <b>Check your email.</b>
+            <span>Look for a message from Kingdom Roe. It has your link to the participant portal, where everything for the 8 days lives. If you don’t see it in a few minutes, check your Promotions or Spam folder.</span>
+          </li>
+          <li>
+            <b>Save the date.</b>
+            <span>We start {CHALLENGE.dates.split(' to ')[0]}, live on Zoom at {CHALLENGE.time}.</span>
+          </li>
+          <li>
+            <b>Get ready to show up.</b>
+            <span>All you need is your phone and an open heart. Your bonus, the Which Daughter Are You? mini quiz, is waiting for you inside the portal.</span>
+          </li>
+        </ol>
+
+        <p class="help">Didn’t get the email? Write to me at <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('8-Day Shift: I didn’t get my email')}`}>{EMAIL}</a>, and I’ll make sure you’re all set.</p>
+        <p class="sign">See you on December 2!<br /><span>Naomi</span></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .card { max-width: 720px; margin: 0 auto; background: var(--white); border-radius: var(--radius); border-top: 6px solid var(--pink); box-shadow: 0 10px 40px rgba(40, 15, 10, .06); padding: 56px 32px; text-align: center; display: grid; gap: 18px; justify-items: center; }
+  .check { width: 64px; height: 64px; border-radius: 50%; background: var(--pink); color: #fff; display: grid; place-items: center; }
+  .check svg { width: 32px; height: 32px; }
+  h1 { font-size: clamp(40px, 6vw, 60px); }
+  .tagline { font-family: var(--display); font-style: italic; font-size: clamp(20px, 2.6vw, 24px); color: var(--pink-deep); }
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: 10px 0 0; display: grid; gap: 14px; text-align: left; width: 100%; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 4px 14px; background: var(--pink-faint); border-radius: 14px; padding: 18px 20px; }
+  .steps li::before { content: counter(s); grid-row: span 2; width: 36px; height: 36px; border-radius: 50%; background: var(--pink); color: #fff; display: grid; place-items: center; font-weight: 600; }
+  .steps b { color: var(--ink); }
+  .steps span { color: var(--body); font-size: 15px; line-height: 1.55; }
+  .help { font-size: 14px; color: var(--muted); }
+  .sign { font-family: var(--display); font-size: 24px; color: var(--ink); }
+  .sign span { font-style: italic; color: var(--pink-deep); }
+</style>
