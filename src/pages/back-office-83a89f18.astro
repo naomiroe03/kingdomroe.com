@@ -64,20 +64,24 @@ const videos: [string, string, string][] = [];
         </div>
       )}
 
-      <h2 class="h">8-Day Carousels</h2>
+      {[['8-Day Carousels: Photo Versions', 'carousels'], ['8-Day Carousels: Plain Versions', 'carousels-plain']].map(([heading, folder]) => (
+      <Fragment>
+      <h2 class="h">{heading}</h2>
       {carousels.map(([t, n, slug]) => (
         <div class="set">
           <p class="set-t"><b>{t}</b> · {n}</p>
           <div class="slides">
             {[1, 2, 3, 4, 5].map((i) => (
-              <a href={`${base}/carousels/${slug}-${i}.png`} download={`${slug}-${i}.png`} title={`Download slide ${i}`}>
-                <img src={`${base}/carousels/${slug}-${i}.png`} alt={`${t}, slide ${i}`} loading="lazy" width="1080" height="1350" />
+              <a href={`${base}/${folder}/${slug}-${i}.png`} download={`${slug}-${i}.png`} title={`Download slide ${i}`}>
+                <img src={`${base}/${folder}/${slug}-${i}.png`} alt={`${t}, slide ${i}`} loading="lazy" width="1080" height="1350" />
               </a>
             ))}
           </div>
         </div>
       ))}
       <p class="tip">Tap a slide to download it.</p>
+      </Fragment>
+      ))}
 
       <h2 class="h">Important Links</h2>
       <div class="links">
