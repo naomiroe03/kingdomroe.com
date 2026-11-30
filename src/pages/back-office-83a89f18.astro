@@ -1,0 +1,119 @@
+---
+// Naomi's private back office: videos, carousels and important links.
+// Locked with Cloudflare Access (one-time code sent to naomi@kingdomroe.com only).
+// Files for this page live in public/back-office-83a89f18/ so the same lock covers them.
+import Base from '../layouts/Base.astro';
+import { APPLY_URL, QUIZ_CHECKOUT_URL, QUIZ_UNLOCKED_URL, CHALLENGE } from '../site';
+
+const base = '/back-office-83a89f18';
+
+const links = [
+  { group: 'My website', items: [
+    ['Home page', '/'],
+    ['About page', '/about/'],
+    ['8-Day Purposeful Content Shift sales page', '/8-day-shift/'],
+    ['Which Daughter Are You? mini quiz sales page', '/which-daughter/'],
+  ]},
+  { group: 'Private links (for buyers and participants)', items: [
+    ['8-Day participant portal', CHALLENGE.portal],
+    ['Unlocked mini quiz (after purchase)', QUIZ_UNLOCKED_URL],
+    ['Full assessment', '/assessment/'],
+  ]},
+  { group: 'Checkout and booking', items: [
+    ['8-Day checkout (Flodesk)', CHALLENGE.url],
+    ['Mini quiz checkout (Flodesk)', QUIZ_CHECKOUT_URL],
+    ['Cohort application call (Calendly)', APPLY_URL],
+  ]},
+  { group: 'Resources', items: [
+    ['Seven Keys free e-book (Google Drive)', 'https://drive.google.com/file/d/14pAz-hE3RrXPp8YolW8H8Ce1nLbc_pVS/view'],
+    ['Brand Voice Guide', 'https://claude.ai/artifact/2FGEZe5RXVZzL2o2TkomcQ'],
+  ]},
+];
+
+const carousels = [
+  ['Carousel 1: The Woman Who Says “Amen”', 'Ends with the mini quiz', 'Carousel-1-Belief'],
+  ['Carousel 2: Your Comments Are Full of “Amen”', 'Ends with the 8-Day promise', 'Carousel-2-Problem'],
+  ['Carousel 3: Do I Have to Post Every Day?', 'Ends with the mini quiz', 'Carousel-3-Question'],
+  ['Carousel 4: Do You Know Who God Made You to Be?', 'Ends with the 8-Day promise', 'Carousel-4-Identity'],
+];
+
+// Add finished videos here: [title, file name in public/back-office-83a89f18/videos/, note]
+const videos: [string, string, string][] = [];
+---
+<Base title="Back Office | Kingdom Roe" description="Private." noindex>
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Private · Only you can see this page</p>
+        <h1>Naomi’s Back Office</h1>
+        <hr class="rule" />
+        <p>Your videos, carousels and important links, all in one place.</p>
+      </div>
+
+      <h2 class="h">Videos</h2>
+      {videos.length === 0 ? (
+        <p class="empty">No videos yet. Send them to me in our chat, and I’ll add them here with your hook and captions.</p>
+      ) : (
+        <div class="grid">
+          {videos.map(([t, f, n]) => (
+            <figure class="card">
+              <video src={`${base}/videos/${f}`} controls preload="metadata" playsinline></video>
+              <figcaption><b>{t}</b><span>{n}</span><a href={`${base}/videos/${f}`} download>Download</a></figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+
+      <h2 class="h">8-Day Carousels</h2>
+      {carousels.map(([t, n, slug]) => (
+        <div class="set">
+          <p class="set-t"><b>{t}</b> · {n}</p>
+          <div class="slides">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <a href={`${base}/carousels/${slug}-${i}.png`} download={`${slug}-${i}.png`} title={`Download slide ${i}`}>
+                <img src={`${base}/carousels/${slug}-${i}.png`} alt={`${t}, slide ${i}`} loading="lazy" width="1080" height="1350" />
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p class="tip">Tap a slide to download it.</p>
+
+      <h2 class="h">Important Links</h2>
+      <div class="links">
+        {links.map((g) => (
+          <div class="lg">
+            <p class="lg-t">{g.group}</p>
+            <ul>
+              {g.items.map(([label, href]) => (
+                <li>{href ? <a href={href} target="_blank" rel="noopener">{label}</a> : <span>{label} <em>(link coming soon)</em></span>}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .h { font-size: clamp(26px, 3.4vw, 34px); margin: 48px 0 18px; }
+  .empty, .tip { color: var(--muted); font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+  .card { margin: 0; background: var(--white); border-radius: var(--radius); overflow: hidden; }
+  .card video { width: 100%; display: block; background: #000; }
+  .card figcaption { padding: 14px 16px; display: grid; gap: 4px; font-size: 14px; }
+  .set { margin-bottom: 26px; }
+  .set-t { margin-bottom: 10px; font-size: 15px; }
+  .slides { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .slides img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid #e7e1e3; }
+  .links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .lg { background: var(--white); border-radius: var(--radius); padding: 22px 24px; }
+  .lg-t { font-weight: 600; color: var(--pink-deep); margin-bottom: 10px; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+  .lg ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+  .lg em { color: var(--muted); font-size: 13px; }
+  @media (max-width: 700px) {
+    .slides { grid-template-columns: repeat(3, 1fr); }
+    .links { grid-template-columns: 1fr; }
+  }
+</style>
