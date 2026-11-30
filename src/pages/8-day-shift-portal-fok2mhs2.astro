@@ -234,6 +234,24 @@ const days: Day[] = [
     homework: ['A screenshot of your 10 scheduled posts', 'Screenshots or links of your 3 posts today'],
   },
 ];
+
+// "A Word From Naomi": each message appears on its own at its time (Central), newest at the top.
+// To add one, copy a line: { at: 'YYYY-MM-DDTHH:MM:00-06:00', title: '...', text: '...' }
+const messages = [
+  { at: '2026-11-30T00:00:00-06:00', title: 'Welcome', text: 'Welcome, woman of God! I’m so glad you said yes. Before we begin, bookmark this page so you can find it every day. Here’s how your portal works: each day opens at 12:00 PM Central on its date. Once you finish your FPA, check the box and tap “Complete Day” to unlock the next day. We start Wednesday at 5:00 PM Central on Zoom. See you there!' },
+  { at: '2026-12-02T08:00:00-06:00', title: 'Day 1 · It Starts With Identity', text: 'Today’s the day! Class starts tonight at 5:00 PM Central on Zoom. Tonight, we begin with identity, because your content can only be as clear as you are. Day 1 opens at 12:00 PM Central. Then, at 5:15 PM, your Which Daughter Are You? Mini Quiz unlocks right here in your portal. Take it as soon as class ends.' },
+  { at: '2026-12-03T08:00:00-06:00', title: 'Day 2 · Who God Sent You To', text: 'Class is tonight at 5:00 PM Central! Today, we get clear on who God sent you to serve. Day 2 opens at 12:00 PM Central with Prompts 1, 2 and 3: your niche, 25 questions she’s asking, and your content topics. Remember, complete Day 1 first to unlock Day 2.' },
+  { at: '2026-12-04T08:00:00-06:00', title: 'Day 3 · Step Out in Faith', text: 'No class today. It’s an FPA Day! Today, you’ll step out in faith and share your calling story. Day 3 opens at 12:00 PM Central with your story prompt. Post it, take a screenshot, and submit it. I can’t wait to see you show up!' },
+  { at: '2026-12-05T08:00:00-06:00', title: 'Day 4 · Say It With Purpose', text: 'Class is tonight at 5:00 PM Central! Today, you’ll learn how to say it with purpose: Hook, Authority, Value and Call to Action. Day 4 opens at 12:00 PM Central with Prompt 4, which writes 10 pieces of content with you. Your FPA: post one video.' },
+  { at: '2026-12-06T08:00:00-06:00', title: 'Day 5 · Twenty Pieces Strong', text: 'No class today. It’s an FPA Day! Today, you’ll keep building toward 20 pieces of content using the mock-up styles in your portal. Day 5 opens at 12:00 PM Central. Take your time, follow the steps, and submit your screenshots.' },
+  { at: '2026-12-07T08:00:00-06:00', title: 'Day 6 · Show Up Without Saying a Word', text: 'Class is tonight at 5:00 PM Central! Today, you’ll learn to show up without saying a word, using TikTok Studio, B-roll and carousels. Day 6 opens at 12:00 PM Central with step-by-step how-tos. Your FPA: post 3 times.' },
+  { at: '2026-12-08T08:00:00-06:00', title: 'Day 7 · Faith in Motion', text: 'No class today. It’s an FPA Day! Today, your faith goes into motion. Day 7 opens at 12:00 PM Central. Record one talking-head video, schedule 5 posts, and post 3 times. You’re almost there!' },
+  { at: '2026-12-09T08:00:00-06:00', title: 'Day 8 · Celebration Night', text: 'It’s Celebration Night! Our final class is tonight at 5:00 PM Central. Look at how far you’ve come. Day 8 opens at 12:00 PM Central. Your last FPA: schedule 10 posts. Then come celebrate what God has done in these 8 days!' },
+];
+
+// Guidelines for navigating the 8 days. Empty: the section stays hidden until Naomi's guidelines are added.
+const guidelines: string[] = [];
+const START = '2026-12-02T17:00:00-06:00';
 ---
 <Base
   title="Your 8-Day Purposeful Content Shift™ | Kingdom Roe"
@@ -246,6 +264,31 @@ const days: Day[] = [
       <p class="eyebrow">Participant portal</p>
       <h1>Welcome to The 8-Day Purposeful Content Shift™</h1>
       <hr class="rule" />
+      <div class="countdown" id="countdown" data-start={START} aria-live="polite">
+        <p class="cd-label" id="cd-label">Class begins in</p>
+        <div class="cd-nums" id="cd-nums">
+          <span><b id="cd-d">0</b>days</span><span><b id="cd-h">0</b>hours</span><span><b id="cd-m">0</b>minutes</span>
+        </div>
+        <p class="cd-when">Wednesday, December 2 · 5:00 PM Central on Zoom</p>
+      </div>
+      <div class="board">
+        <h2>A Word From Naomi</h2>
+        <div class="msgs">
+          {[...messages].reverse().map((m) => (
+            <article class="msg" data-at={m.at} hidden>
+              <p class="msg-t">{m.title}</p>
+              <p>{m.text}</p>
+              <p class="msg-sign">Naomi</p>
+            </article>
+          ))}
+        </div>
+      </div>
+      {guidelines.length > 0 && (
+        <div class="guidelines">
+          <h2>Guidelines for the 8 Days</h2>
+          <ul>{guidelines.map((g) => <li>{g}</li>)}</ul>
+        </div>
+      )}
       <p class="lede">Blessings, woman of God. In eight days, you will know who you are, who you are called to serve, and what to say to her, and you will leave with 20 or more pieces of content created.</p>
       <p>Your first day opens Wednesday, December 2, at 12:00 PM Central, and each day after opens at 12:00 PM Central on its date, once you finish the day before. Follow the steps, submit your faith-performing actions (FPA) with your screenshots, then mark the day complete.</p>
       <p class="tip">All you need is your phone. Use the same phone or computer each day, because your progress is saved on this device.</p>
@@ -428,6 +471,43 @@ const days: Day[] = [
     });
     render();
 
+    // A Word From Naomi: show each message once its time arrives; newest stays on top.
+    var msgs = Array.prototype.slice.call(document.querySelectorAll('.msg'));
+    function showMsgs() {
+      var t = Date.now(), first = true;
+      msgs.forEach(function (m) {
+        var on = t >= Date.parse(m.dataset.at);
+        m.hidden = !on;
+        m.classList.toggle('latest', on && first);
+        if (on) first = false;
+      });
+    }
+    // Countdown to the first class.
+    var cd = document.getElementById('countdown');
+    var start = Date.parse(cd.dataset.start);
+    function tick() {
+      var t = Date.now(), left = start - t;
+      var label = document.getElementById('cd-label'), nums = document.getElementById('cd-nums');
+      if (left > 0) {
+        var d = Math.floor(left / 864e5), h = Math.floor(left % 864e5 / 36e5), m = Math.floor(left % 36e5 / 6e4);
+        document.getElementById('cd-d').textContent = d;
+        document.getElementById('cd-h').textContent = h;
+        document.getElementById('cd-m').textContent = m;
+        var startDay = new Date(start).toLocaleDateString('en-US', { timeZone: 'America/Chicago' });
+        var today = new Date(t).toLocaleDateString('en-US', { timeZone: 'America/Chicago' });
+        label.textContent = today === startDay ? 'We start tonight at 5:00 PM Central! Class begins in' : 'Class begins in';
+        nums.hidden = false;
+      } else if (left > -36e5 * 7) {
+        label.textContent = 'We’re live! Day 1 is open.';
+        nums.hidden = true;
+      } else {
+        cd.hidden = true;
+      }
+      showMsgs();
+    }
+    tick();
+    setInterval(tick, 30000);
+
     // Ask Naomi a question: opens the participant's email app, addressed to Naomi.
     var askForm = document.getElementById('ask-form');
     if (askForm) askForm.addEventListener('submit', function (e) {
@@ -465,6 +545,23 @@ const days: Day[] = [
 
 <style>
   .narrow { max-width: 780px; }
+  .countdown { background: var(--brown); color: #f5e9ee; border-radius: var(--radius); padding: 26px 22px; text-align: center; display: grid; gap: 12px; }
+  .cd-label { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #f2a9cf; }
+  .cd-nums { display: flex; justify-content: center; gap: 12px; }
+  .cd-nums[hidden] { display: none; }
+  .cd-nums span { display: grid; gap: 2px; min-width: 78px; padding: 10px 8px; border-radius: 12px; background: rgba(255,255,255,.08); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #e6cdd8; }
+  .cd-nums b { font-family: var(--display); font-size: 44px; line-height: 1; color: #fff; font-weight: 600; letter-spacing: 0; }
+  .cd-when { font-size: 14px; color: #e6cdd8; }
+  .board, .guidelines { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 14px; }
+  .board h2, .guidelines h2 { font-size: clamp(22px, 3vw, 28px); }
+  .msgs { display: grid; gap: 12px; }
+  .msg { padding: 16px 18px; border-radius: 12px; background: var(--canvas); display: grid; gap: 8px; }
+  .msg[hidden], .countdown[hidden] { display: none; }
+  .msg.latest { background: var(--pink-faint); border-left: 4px solid var(--pink); }
+  .msg-t { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pink-deep); }
+  .msg-sign { font-family: var(--display); font-style: italic; font-size: 20px; color: var(--pink-deep); }
+  .guidelines ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+
   .portal-head .narrow { display: grid; gap: 16px; }
   h1 { font-size: clamp(34px, 4.6vw, 50px); }
   .tip { font-size: 14px; color: var(--muted); }
