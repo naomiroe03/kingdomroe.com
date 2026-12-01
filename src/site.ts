@@ -50,3 +50,16 @@ export const CHALLENGE = {
   // The Google Form where participants turn in homework and screenshots. Empty: the button says "coming soon".
   homeworkForm: '',
 };
+
+// Visible & Launched™: The 90-Day Group Mentorship. Its page is kingdomroe.com/visible-and-launched (not in the menu).
+// `url`: the Flodesk checkout link for the Join Now buttons. While empty, Join Now opens an email to Naomi.
+// `callUrl`: the free 20-minute call link for "Not ready to join yet?". While empty, it opens an email to Naomi.
+export const VISIBLE = {
+  name: 'Visible & Launched™',
+  subtitle: 'A 90-day group mentorship for spiritual coaches and consultants ready to go to the next level with God and with their content.',
+  url: '',
+  callUrl: '',
+  dates: 'January 12 to April 11, 2027',
+  closes: 'Saturday, January 9, 2027',
+  time: 'every other Tuesday at 5:00 PM Central',
+};
