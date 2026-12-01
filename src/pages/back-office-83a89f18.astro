@@ -32,11 +32,10 @@ const links = [
   ]},
 ];
 
+// Saved 8-Day carousels (kept in case the challenge runs again): [title, note, file name, folder]
 const carousels = [
-  ['Carousel 1: The Woman Who Says “Amen”', 'Ends with the mini quiz', 'Carousel-1-Belief'],
-  ['Carousel 2: Your Comments Are Full of “Amen”', 'Ends with the 8-Day promise', 'Carousel-2-Problem'],
-  ['Carousel 3: Do I Have to Post Every Day?', 'Ends with the mini quiz', 'Carousel-3-Question'],
-  ['Carousel 4: Do You Know Who God Made You to Be?', 'Ends with the 8-Day promise', 'Carousel-4-Identity'],
+  ['Your Comments Are Full of “Amen”', 'Photo version (bookshelf) · ends with the 8-Day promise', 'Carousel-2-Problem', 'carousels'],
+  ['Do You Know Who God Made You to Be?', 'Brand colors version · ends with the 8-Day promise', 'Carousel-4-Identity', 'carousels-plain'],
 ];
 
 // Add finished videos here: [title, file name in public/back-office-83a89f18/videos/, note]
@@ -66,10 +65,10 @@ const videos: [string, string, string][] = [];
         </div>
       )}
 
-      {[['8-Day Carousels: Photo Versions', 'carousels'], ['8-Day Carousels: Plain Versions', 'carousels-plain']].map(([heading, folder]) => (
+      {[['8-Day Carousels (Saved)']].map(([heading]) => (
       <Fragment>
       <h2 class="h">{heading}</h2>
-      {carousels.map(([t, n, slug]) => (
+      {carousels.map(([t, n, slug, folder]) => (
         <div class="set">
           <p class="set-t"><b>{t}</b> · {n}</p>
           <div class="slides">
