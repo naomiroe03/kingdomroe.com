@@ -9,19 +9,22 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const joinHref = VISIBLE.url || `mailto:${EMAIL}?subject=${encodeURIComponent('I want to join Visible & Launched')}`;
 const callHref = VISIBLE.callUrl || `mailto:${EMAIL}?subject=${encodeURIComponent('Is Visible & Launched right for me?')}`;
 
-const months = [
-  ['Month 1', 'Get Clear', 'Narrow your offers to the ONE God is asking you to lead with. Confirm people want it, then name it, price it, set up your payment link and plan how you will deliver it.'],
-  ['Month 2', 'Get Seen', 'Learn the content formula that turns “Amens” into inquiries. Post with purpose, start your weekly live and begin gathering the women who raise their hand.'],
-  ['Month 3', 'Get Launched', 'Learn the Prayer, Power, and Live Launch Campaign, your DM scripts and your follow-up rhythm. Then map out your launch, day by day.'],
+const questions = [
+  ['“Did God really call me to this, or did I just want it to be Him?”', 'When you can’t see how the pieces fit, it’s easy to revisit what you believed God showed you. Much of that uncertainty may be about how to carry it out, not whether He called you.'],
+  ['“Why do I feel so capable helping others, and so inadequate when it’s time to name what I do?”', 'You’ve had years to practice helping people. Putting words around how you help is a skill, and you’re allowed to develop it.'],
+  ['“Who am I to charge for something that feels so natural to me?”', 'You may be so used to giving freely that charging feels foreign. Start by defining what you would actually commit to helping someone do.'],
+  ['“What if I choose the wrong people to serve and miss my assignment?”', 'Choosing who to build this offer for gives this season direction. You can start with the need you’re equipped to meet right now.'],
+  ['“Why do I keep changing my offer every time I’m about to share it?”', 'Look at the part you keep revising. If the person, the outcome or the way you’ll help still feels vague, that’s where clarity needs to be built.'],
+  ['“What if I get visible and people realize I’m still figuring things out?”', 'You can be honest about what you’re still learning and clear about what you already know how to help someone through.'],
 ];
 
 const included = [
-  ['6 live group sessions', 'A Training and a Lab each month. In the Training, we talk through how to do it. In the Lab, you implement it with me.'],
-  ['A 30-minute one-on-one Onboarding Call', 'We meet in Week 1 to look at where you are, your offer and your 90-day goals.'],
-  ['A 45-minute one-on-one Ready, Set, Launch Call', 'At the end, I personally audit your launch plan before you launch.'],
-  ['Instant access to my digital products', 'The moment you join, you get my digital hub and your participant portal.'],
-  ['DM scripts and campaign templates', 'The words to start conversations, answer objections and invite her to buy.'],
-  ['Your launch plan', 'You leave on Day 90 with a clear, audited plan, ready to launch.'],
+  ['Bi-weekly group classes', 'held live on Zoom'],
+  ['Two one-on-one calls', 'with me during our 90 days'],
+  ['A launch strategy plan', 'ready for you at the end of our coaching'],
+  ['A private Telegram group chat', 'for support between classes'],
+  ['Digital products', 'to support you through the process'],
+  ['Access to me, your coach,', 'during coaching hours'],
 ];
 
 const proof = [
@@ -40,13 +43,14 @@ const proof = [
 >
   <section class="hero">
     <div class="wrap center hero-inner">
-      <p class="eyebrow">The 90-Day Group Mentorship</p>
-      <h1>Visible &amp; Launched™</h1>
-      <p class="tagline">{VISIBLE.subtitle}</p>
+      <p class="eyebrow">The 90-Day Group Mentorship · {VISIBLE.name}</p>
+      <h1>You’re not questioning your calling. You’re missing the structure to carry it.</h1>
+      <p class="tagline">Your uncertainty isn’t a verdict on your calling. It’s a sign that what you carry is ready to be shaped into an offer.</p>
       <hr class="rule" />
-      <p class="lede">In 90 days, take the offer you already have, get it seen by the right people, and leave with a launch plan I have personally audited, so you can launch with confidence.</p>
+      <p class="lede">In just 90 days, you’ll be ready to launch an offer that sells to the people God has called you to serve.</p>
       <div class="join">
         <a class="btn" href={joinHref}>Join Now <Fragment set:html={arrow} /></a>
+        <p class="who">{VISIBLE.subtitle}</p>
         <p class="when">{VISIBLE.dates} · Live on Zoom</p>
         <p class="date">Doors close {VISIBLE.closes}.</p>
       </div>
@@ -56,28 +60,26 @@ const proof = [
   <section class="band white">
     <div class="wrap narrow">
       <p class="eyebrow">Where you are right now</p>
-      <h2>God Gave You an Offer. So Why Isn’t It Selling?</h2>
+      <h2>You Help Other Women See What God Put in Them. Then It’s Your Turn.</h2>
       <hr class="rule" />
-      <p>You’re a coach or consultant. You’re anointed, you’re gifted, and people tell you that you’re good at what you do. Maybe you have one offer. Maybe you have five.</p>
-      <p>But you’re posting, and nothing is moving. The women God sent you to don’t know what you offer, and you’re not sure how to invite them without feeling salesy.</p>
-      <p class="callout">You don’t need another offer. You need to launch the one God already gave you.</p>
+      <p>You can sit with a woman for twenty minutes and help her see something she has wrestled with for years. People trust your discernment. They call you when they need clarity.</p>
+      <p>But when you sit down to put your own offer into words, something shifts. Suddenly, you’re questioning whether you have anything worth offering at all.</p>
+      <p class="callout">Unclear direction is not a verdict on your calling. It’s a sign that what you carry is ready for structure.</p>
     </div>
   </section>
 
   <section class="band">
     <div class="wrap">
       <div class="section-head center">
-        <p class="eyebrow">How the 90 days work</p>
-        <h2>Get Clear. Get Seen. Get Launched.</h2>
+        <p class="eyebrow">The questions you may be asking privately</p>
+        <h2>You’re Not the Only One Wondering</h2>
         <hr class="rule" />
-        <p class="lede">We meet as a group {VISIBLE.time}, from {VISIBLE.dates}.</p>
       </div>
-      <div class="months">
-        {months.map(([m, t, d]) => (
-          <article class="month">
-            <p class="m">{m}</p>
-            <h3>{t}</h3>
-            <p>{d}</p>
+      <div class="qs">
+        {questions.map(([q, a]) => (
+          <article class="q">
+            <p class="q-ask">{q}</p>
+            <p class="q-ans"><span>What I’d say to you:</span> {a}</p>
           </article>
         ))}
       </div>
@@ -88,12 +90,13 @@ const proof = [
     <div class="wrap">
       <div class="section-head center">
         <p class="eyebrow">What’s included</p>
-        <h2>Everything You Need to Get Seen and Launch</h2>
+        <h2>Everything You Need to Carry It Out</h2>
         <hr class="rule" />
+        <p class="lede">We meet live on Zoom every other Tuesday at 5:00 PM Central, from {VISIBLE.dates}.</p>
       </div>
       <ul class="included">
         {included.map(([t, d]) => (
-          <li><b class="tick" aria-hidden="true"></b><div><h3>{t}</h3><p>{d}</p></div></li>
+          <li><b class="tick" aria-hidden="true"></b><p><strong>{t}</strong> {d}</p></li>
         ))}
       </ul>
     </div>
@@ -146,21 +149,22 @@ const proof = [
   <section class="band">
     <div class="wrap">
       <div class="closing">
-        <p class="eyebrow">Your investment</p>
-        <h2>Visible &amp; Launched™: The 90-Day Group Mentorship</h2>
+        <p class="eyebrow">Visible &amp; Launched™ · The 90-Day Group Mentorship</p>
+        <h2>Come Build an Offer You Can Stand Behind</h2>
+        <p class="lede">If you keep changing your offer every time it’s time to share it, this is your season to build one you can stand behind.</p>
         <div class="prices">
           <div class="price"><p class="pl">Pay in full</p><p class="pv">$900</p><p class="ps">Save $97</p></div>
           <div class="price"><p class="pl">Payment plan</p><p class="pv">$97 today</p><p class="ps">then 3 monthly payments of $300</p></div>
         </div>
         <div><a class="btn" href={joinHref}>Join Now <Fragment set:html={arrow} /></a></div>
-        <p class="when">{VISIBLE.dates} · Doors close {VISIBLE.closes}</p>
-        <p class="led">Led by Naomi Shaffer, Marketplace Strategist. 20+ years in ministry. More than 1,000 women served.</p>
+        <p class="when">We begin January 12, 2027 · Doors close {VISIBLE.closes}</p>
+        <p class="led">Led by Strategist Naomi Shaffer. 20+ years in ministry. More than 1,000 women served.</p>
         <p class="fine">Deposits are non-refundable. See the <a href="/terms/#refunds">Refund and Cancellation Policy</a>.</p>
       </div>
 
       <div class="talk">
         <p class="talk-q">Not ready to join yet?</p>
-        <p>Let’s talk and see if the 90-day Visible &amp; Launched™ Group Mentorship is right for you.</p>
+        <p>If you can feel there’s something to build and you’re struggling to put it into words, let’s sit down and talk. We’ll see if the 90-day Visible &amp; Launched™ Group Mentorship is right for you.</p>
         <a class="text-link" href={callHref}>Book a free 20-minute call <Fragment set:html={arrow} /></a>
       </div>
     </div>
@@ -170,7 +174,8 @@ const proof = [
 <style>
   .hero { padding-block: 96px 104px; }
   .hero-inner { max-width: 900px; display: grid; gap: 20px; justify-items: center; }
-  .hero h1 { font-size: clamp(44px, 7vw, 76px); }
+  .hero h1 { font-size: clamp(36px, 5.4vw, 60px); max-width: 860px; }
+  .who { font-size: 15px; color: var(--muted); max-width: 520px; }
   .hero .lede { max-width: 680px; }
   .tagline { font-family: var(--display); font-style: italic; font-size: clamp(22px, 3vw, 28px); color: var(--pink-deep); line-height: 1.35; max-width: 760px; }
   .join { display: grid; gap: 10px; justify-items: center; margin-top: 12px; }
@@ -181,13 +186,20 @@ const proof = [
   .narrow h2 { font-size: clamp(30px, 3.8vw, 40px); }
   .callout { font-family: var(--display); font-style: italic; font-size: clamp(24px, 3vw, 30px); line-height: 1.35; color: var(--pink-deep); padding: 20px 0; border-block: 1px solid var(--pink-line); }
 
+  .qs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 980px; margin: 0 auto; }
+  .q { background: var(--white); border-radius: var(--radius); padding: 26px; display: grid; gap: 12px; align-content: start; }
+  .q-ask { font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .q-ans { font-size: 15px; line-height: 1.6; }
+  .q-ans span { font-weight: 600; color: var(--pink-deep); }
   .months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .month { background: var(--white); border-top: 4px solid var(--pink); border-radius: var(--radius); padding: 28px 26px; display: grid; gap: 10px; align-content: start; }
   .month .m { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--pink-deep); }
   .month h3 { font-size: 28px; }
 
   .included { list-style: none; padding: 0; margin: 0 auto; max-width: 860px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 32px; }
-  .included li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; }
+  .included li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: center; }
+  .included li p { font-size: 17px; line-height: 1.5; }
+  .included strong { color: var(--ink); }
   .included h3 { font-family: var(--body-font, inherit); font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
   .included p { font-size: 15px; color: var(--muted); line-height: 1.55; }
   .tick { width: 30px; height: 30px; border-radius: 50%; background: var(--pink); display: grid; place-items: center; }
@@ -219,7 +231,7 @@ const proof = [
   .talk p { max-width: 560px; }
 
   @media (max-width: 900px) {
-    .months, .quotes { grid-template-columns: 1fr; }
+    .months, .quotes, .qs { grid-template-columns: 1fr; }
     .included, .fit { grid-template-columns: 1fr; }
     .hero { padding-block: 72px 80px; }
   }
