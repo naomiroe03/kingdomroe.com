@@ -393,23 +393,25 @@ const START = '2026-12-02T17:00:00-06:00';
       <section class="ask homework" id="homework" aria-labelledby="hw-title">
         <p class="eyebrow">Turn in your FPA</p>
         <h2 id="hw-title">Homework Portal</h2>
-        <p>This is where you turn in your faith-performing actions (FPA) for every day: your Google Doc homework, screenshots, links and anything else I ask for. Everything you send here comes straight to my email.</p>
-        <ol class="hw-steps">
-          <li><b>Save your work first.</b> Download your Google Doc homework as a PDF, and save your screenshots to your phone or computer.</li>
-          <li><b>Fill out the form below</b> and tap <b>Send My Homework to Naomi</b>. Your email app opens with everything filled in.</li>
-          <li><b>Attach your PDF and screenshots</b> to that email, then tap <b>Send</b>.</li>
-        </ol>
-        {CHALLENGE.homeworkForm && <p><a class="btn" href={CHALLENGE.homeworkForm} target="_blank" rel="noopener">Upload My Files</a></p>}
-        <form id="hw-form">
-          <label>Your name<input type="text" id="hw-name" required autocomplete="name" /></label>
+        <p>This is where you turn in your faith-performing actions (FPA) for every day. Paste your links, type your answers, or upload your Google Doc homework (as a PDF) and your screenshots. Everything you send here comes straight to my email.</p>
+        <p class="sent-note" id="hw-sent" hidden>Received! Thank you for turning in your FPA, woman of God. Keep going. 🤍</p>
+        <form id="hw-form" action={`https://formsubmit.co/${EMAIL}`} method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_subject" value="8-Day Shift Homework" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_next" value={`https://kingdomroe.com${CHALLENGE.portal}?sent=homework#homework`} />
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label>Your name<input type="text" name="Name" id="hw-name" required autocomplete="name" /></label>
+          <label>Your email<input type="email" name="email" id="hw-email" required autocomplete="email" /></label>
           <label>Which day are you turning in?
-            <select id="hw-day">
+            <select name="Day" id="hw-day">
               {days.map((d, i) => <option>{`Day ${i + 1}: ${d.title}`}</option>)}
             </select>
           </label>
-          <label>Links to your posts or videos, or paste your answers here (optional)<textarea id="hw-notes" rows="5"></textarea></label>
+          <label>Paste your links, or type your answers here<textarea name="Homework" id="hw-notes" rows="5"></textarea></label>
+          <label>Upload your homework (PDF or screenshot)<input type="file" name="attachment" id="hw-file" accept=".pdf,image/*" /></label>
+          <label>Upload another file (optional)<input type="file" name="attachment2" id="hw-file2" accept=".pdf,image/*" /></label>
           <button class="btn" type="submit">Send My Homework to Naomi</button>
-          <p class="tip">Don’t forget to attach your PDF and screenshots before you tap Send. If your email app doesn’t open, email your homework to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+          <p class="tip">Files up to 10 MB each. Having trouble? Email your homework to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
         </form>
       </section>
 
@@ -549,18 +551,11 @@ const START = '2026-12-02T17:00:00-06:00';
       window.location.href = 'mailto:naomi@kingdomroe.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
 
-    // Homework Portal: opens the participant's email app, addressed to Naomi, ready for attachments.
-    var hwForm = document.getElementById('hw-form');
-    if (hwForm) hwForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = document.getElementById('hw-name').value.trim();
-      var day = document.getElementById('hw-day').value;
-      var notes = document.getElementById('hw-notes').value.trim();
-      if (!name) return;
-      var subject = '8-Day Homework: ' + day + ' from ' + name;
-      var body = 'Hi Naomi,\n\nHere is my homework for ' + day + '. My PDF and screenshots are attached.' + (notes ? '\n\n' + notes : '') + '\n\n- ' + name;
-      window.location.href = 'mailto:naomi@kingdomroe.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    });
+    // Homework Portal: show the thank-you note after a submission comes back.
+    if (/[?&]sent=homework/.test(location.search)) {
+      var note = document.getElementById('hw-sent');
+      if (note) note.hidden = false;
+    }
 
     // Timed links (the Day 1 quiz): locked until the class time, then they open on their own.
     function checkTimed() {
@@ -649,7 +644,9 @@ const START = '2026-12-02T17:00:00-06:00';
   .ask h2 { font-size: clamp(26px, 3.4vw, 34px); }
   .worksheet { display: grid; gap: 8px; justify-items: start; }
   .homework { border-top: 6px solid var(--pink); }
-  .hw-steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+  .sent-note { background: var(--pink-faint); border-left: 4px solid var(--pink); padding: 14px 16px; border-radius: 10px; font-weight: 600; color: var(--ink); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  #hw-form input[type=file] { padding: 10px; background: var(--white); }
   #hw-form { display: grid; gap: 14px; }
   #hw-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
   #hw-form input, #hw-form select, #hw-form textarea { font: 16px/1.5 var(--sans); padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); color: var(--body); width: 100%; }
