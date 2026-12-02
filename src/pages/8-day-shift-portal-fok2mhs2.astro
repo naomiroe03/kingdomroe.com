@@ -266,11 +266,10 @@ const START = '2026-12-02T17:00:00-06:00';
       <h1>Welcome to The 8-Day Purposeful Content Shift™</h1>
       <hr class="rule" />
       <div class="countdown" id="countdown" data-start={START} aria-live="polite">
-        <p class="cd-label" id="cd-label">Class begins in</p>
         <div class="cd-nums" id="cd-nums">
-          <span><b id="cd-d">0</b>days</span><span><b id="cd-h">0</b>hours</span><span><b id="cd-m">0</b>minutes</span>
+          <span><b id="cd-h">0</b>hours</span><span><b id="cd-m">0</b>minutes</span><span><b id="cd-s">0</b>seconds</span>
         </div>
-        <p class="cd-when">Wednesday, December 2 · 5:00 PM Central on Zoom</p>
+        <p class="cd-when" id="cd-when">Tonight at 5:00 PM Central on Zoom</p>
       </div>
       <div class="board">
         <h2>A Word From Naomi</h2>
@@ -517,26 +516,24 @@ const START = '2026-12-02T17:00:00-06:00';
     var start = Date.parse(cd.dataset.start);
     function tick() {
       var t = Date.now(), left = start - t;
-      var label = document.getElementById('cd-label'), nums = document.getElementById('cd-nums');
+      var nums = document.getElementById('cd-nums'), when = document.getElementById('cd-when');
       if (left > 0) {
-        var d = Math.floor(left / 864e5), h = Math.floor(left % 864e5 / 36e5), m = Math.floor(left % 36e5 / 6e4);
-        document.getElementById('cd-d').textContent = d;
+        var h = Math.floor(left / 36e5), m = Math.floor(left % 36e5 / 6e4), sec = Math.floor(left % 6e4 / 1e3);
         document.getElementById('cd-h').textContent = h;
-        document.getElementById('cd-m').textContent = m;
-        var startDay = new Date(start).toLocaleDateString('en-US', { timeZone: 'America/Chicago' });
-        var today = new Date(t).toLocaleDateString('en-US', { timeZone: 'America/Chicago' });
-        label.textContent = today === startDay ? 'We start tonight at 5:00 PM Central! Class begins in' : 'Class begins in';
+        document.getElementById('cd-m').textContent = m < 10 ? '0' + m : m;
+        document.getElementById('cd-s').textContent = sec < 10 ? '0' + sec : sec;
         nums.hidden = false;
+        when.textContent = 'Tonight at 5:00 PM Central on Zoom';
       } else if (left > -36e5 * 7) {
-        label.textContent = 'We’re live! Day 1 is open.';
         nums.hidden = true;
+        when.textContent = 'We’re live! Day 1 is open.';
       } else {
         cd.hidden = true;
       }
       showMsgs();
     }
     tick();
-    setInterval(tick, 30000);
+    setInterval(tick, 1000);
 
     // Ask Naomi a question: opens the participant's email app, addressed to Naomi.
     var askForm = document.getElementById('ask-form');
@@ -587,7 +584,7 @@ const START = '2026-12-02T17:00:00-06:00';
   .cd-nums[hidden] { display: none; }
   .cd-nums span { display: grid; gap: 2px; min-width: 78px; padding: 10px 8px; border-radius: 12px; background: rgba(255,255,255,.08); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #e6cdd8; }
   .cd-nums b { font-family: var(--display); font-size: 44px; line-height: 1; color: #fff; font-weight: 600; letter-spacing: 0; }
-  .cd-when { font-size: 14px; color: #e6cdd8; }
+  .cd-when { font-size: 15px; font-weight: 600; color: #f2a9cf; }
   .board, .guidelines { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 14px; }
   .board h2, .guidelines h2 { font-size: clamp(22px, 3vw, 28px); }
   .msgs { display: grid; gap: 12px; }
