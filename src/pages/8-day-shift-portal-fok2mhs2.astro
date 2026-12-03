@@ -241,6 +241,7 @@ const days: Day[] = [
 const messages = [
   { at: '2026-11-30T00:00:00-06:00', title: 'Welcome', text: 'Welcome, woman of God! I’m so glad you said yes. Before we begin, bookmark this page so you can find it every day. Here’s how your portal works: each day opens at 12:00 PM Central on its date. Once you finish your FPA, check the box and tap “Complete Day” to unlock the next day. We start Wednesday at 5:00 PM Central on Zoom. See you there!' },
   { at: '2026-12-02T08:00:00-06:00', title: 'Day 1 · It Starts With Identity', text: 'Today’s the day! Class starts tonight at 5:00 PM Central on Zoom. Tonight, we begin with identity, because your content can only be as clear as you are. Day 1 opens at 12:00 PM Central. Then, at 5:15 PM, your Which Daughter Are You? Mini Quiz unlocks right here in your portal. Take it as soon as class ends.' },
+  { at: '2026-12-02T18:40:00-06:00', title: 'Day 1 Teaching · Know Whose You Are', text: 'Thank you for showing up tonight! Here is what we covered, so you can watch it and read it more than twice.\n1. You are a child of God. Your identity was given, not earned.\n2. You belong to Him. You don’t have to perform to be accepted.\n3. You were made on purpose, for a purpose. God prepared good works for you before you were born.\n4. Your spiritual identity shapes who you’re called to serve and what you offer.\n“For we are his workmanship, created in Christ Jesus unto good works, which God hath before ordained that we should walk in them.” Ephesians 2:10 (KJV)' },
   { at: '2026-12-03T08:00:00-06:00', title: 'Day 2 · Who God Sent You To', text: 'Class is tonight at 5:00 PM Central! Today, we get clear on who God sent you to serve. Day 2 opens at 12:00 PM Central with Prompts 1, 2 and 3: your niche, 25 questions she’s asking, and your content topics. Remember, complete Day 1 first to unlock Day 2.' },
   { at: '2026-12-04T08:00:00-06:00', title: 'Day 3 · Step Out in Faith', text: 'No class today. It’s an FPA Day! Today, you’ll step out in faith and share your calling story. Day 3 opens at 12:00 PM Central with your story prompt. Post it, take a screenshot, and submit it. I can’t wait to see you show up!' },
   { at: '2026-12-05T08:00:00-06:00', title: 'Day 4 · Say It With Purpose', text: 'Class is tonight at 5:00 PM Central! Today, you’ll learn how to say it with purpose: Hook, Authority, Value and Call to Action. Day 4 opens at 12:00 PM Central with Prompt 4, which writes 10 pieces of content with you. Your FPA: post one video.' },
@@ -277,7 +278,7 @@ const START = '2026-12-02T17:00:00-06:00';
           {[...messages].reverse().map((m) => (
             <article class="msg" data-at={m.at} hidden>
               <p class="msg-t">{m.title}</p>
-              <p>{m.text}</p>
+              {m.text.split('\n').map((line) => <p>{line}</p>)}
               <p class="msg-sign">Naomi</p>
             </article>
           ))}
