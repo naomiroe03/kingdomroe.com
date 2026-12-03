@@ -420,7 +420,9 @@ const START = '2026-12-02T17:00:00-06:00';
               {days.map((d, i) => <option>{`Day ${i + 1}: ${d.title}`}</option>)}
             </select>
           </label>
-          <label>Paste your links, or type your answers here<textarea name="Homework" id="hw-notes" rows="5"></textarea></label>
+          <label>Paste your Google Doc link here<input type="url" name="Google Doc link" id="hw-link" placeholder="https://docs.google.com/document/d/..." inputmode="url" /></label>
+          <p class="tip hw-check"><b>Before you paste it:</b> in your Google Doc, tap <b>Share</b>, change General access to <b>Anyone with the link</b>, set it to <b>Viewer</b>, then tap <b>Copy link</b>. If you skip this, I won’t be able to open your homework.</p>
+          <label>Other links or notes (optional)<textarea name="Other links or notes" id="hw-notes" rows="4"></textarea></label>
           <label>Upload your homework (PDF or screenshot)<input type="file" name="attachment" id="hw-file" accept=".pdf,image/*" /></label>
           <label>Upload another file (optional)<input type="file" name="attachment2" id="hw-file2" accept=".pdf,image/*" /></label>
           <button class="btn" type="submit">Send My Homework to Naomi</button>
@@ -582,6 +584,18 @@ const START = '2026-12-02T17:00:00-06:00';
       window.location.href = 'mailto:naomi@kingdomroe.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
 
+    // Homework Portal: make sure each submission has a Google Doc link or a file.
+    var hwF = document.getElementById('hw-form');
+    if (hwF) hwF.addEventListener('submit', function (e) {
+      var link = document.getElementById('hw-link').value.trim();
+      var f1 = document.getElementById('hw-file').files.length, f2 = document.getElementById('hw-file2').files.length;
+      var notes = document.getElementById('hw-notes').value.trim();
+      if (!link && !f1 && !f2 && !notes) {
+        e.preventDefault();
+        alert('Please paste your Google Doc link or upload your homework before you send it.');
+        document.getElementById('hw-link').focus();
+      }
+    });
     // Homework Portal: show the thank-you note after a submission comes back.
     if (/[?&]sent=homework/.test(location.search)) {
       var note = document.getElementById('hw-sent');
@@ -679,6 +693,7 @@ const START = '2026-12-02T17:00:00-06:00';
   .ask h2 { font-size: clamp(26px, 3.4vw, 34px); }
   .worksheet { display: grid; gap: 8px; justify-items: start; }
   .homework { border-top: 6px solid var(--pink); }
+  .hw-check { background: var(--canvas); border-radius: 10px; padding: 10px 12px; margin-top: -6px; }
   .sent-note { background: var(--pink-faint); border-left: 4px solid var(--pink); padding: 14px 16px; border-radius: 10px; font-weight: 600; color: var(--ink); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   #hw-form input[type=file] { padding: 10px; background: var(--white); }
