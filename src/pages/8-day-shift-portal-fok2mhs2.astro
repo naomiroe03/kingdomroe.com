@@ -589,8 +589,7 @@ const START = '2026-12-02T17:00:00-06:00';
     if (hwF) hwF.addEventListener('submit', function (e) {
       var link = document.getElementById('hw-link').value.trim();
       var f1 = document.getElementById('hw-file').files.length, f2 = document.getElementById('hw-file2').files.length;
-      var notes = document.getElementById('hw-notes').value.trim();
-      if (!link && !f1 && !f2 && !notes) {
+      if (!link && !f1 && !f2) {
         e.preventDefault();
         alert('Please paste your Google Doc link or upload your homework before you send it.');
         document.getElementById('hw-link').focus();
