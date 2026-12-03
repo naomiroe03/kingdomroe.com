@@ -435,7 +435,8 @@ const START = '2026-12-02T17:00:00-06:00';
         <form id="hw-form" action={`https://formsubmit.co/${EMAIL}`} method="POST" enctype="multipart/form-data">
           <input type="hidden" name="_subject" value="8-Day Shift Homework" />
           <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_next" value={`https://kingdomroe.com${CHALLENGE.portal}?sent=homework#homework`} />
+          <input type="hidden" name="_next" value={`https://kingdomroe.com${CHALLENGE.portal}homework-sent/`} />
+          <input type="hidden" name="_captcha" value="false" />
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <label>Your name<input type="text" name="Name" id="hw-name" required autocomplete="name" /></label>
           <label>Your email<input type="email" name="email" id="hw-email" required autocomplete="email" /></label>
@@ -614,7 +615,11 @@ const START = '2026-12-02T17:00:00-06:00';
         e.preventDefault();
         alert('Please upload your homework as a PDF or screenshot before you send it.');
         document.getElementById('hw-file').focus();
+        return;
       }
+      // Let her know it's working while the file uploads.
+      var btn = hwF.querySelector('button[type="submit"]');
+      setTimeout(function () { btn.disabled = true; btn.textContent = 'Sending your homework… please wait'; }, 0);
     });
     // Homework Portal: show the thank-you note after a submission comes back.
     if (/[?&]sent=homework/.test(location.search)) {
