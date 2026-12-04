@@ -289,15 +289,6 @@ ${idealExample}` },
 // To add one, copy a line: { at: 'YYYY-MM-DDTHH:MM:00-06:00', title: '...', text: '...' }
 const messages = [
   { at: '2026-11-30T00:00:00-06:00', title: 'Welcome', text: 'Welcome, woman of God! I’m so glad you said yes. Before we begin, bookmark this page so you can find it every day. Here’s how your portal works: each day opens at 5:05 PM Central on its date. Once you finish your FPA, check the box and tap “Complete Day” to unlock the next day. We start Wednesday at 5:00 PM Central on Zoom. See you there!' },
-  { at: '2026-12-02T08:00:00-06:00', title: 'Day 1 · It Starts With Identity', text: 'Today’s the day! Class starts tonight at 5:00 PM Central on Zoom. Tonight, we begin with identity, because your content can only be as clear as you are. Day 1 opens at 5:05 PM Central. Then, at 5:15 PM, your Which Daughter Are You? Mini Quiz unlocks right here in your portal. Take it as soon as class ends.' },
-  { at: '2026-12-02T18:40:00-06:00', title: 'Day 1 Teaching · Know Whose You Are', text: 'Thank you for showing up tonight! Here is what we covered, so you can watch it and read it more than twice.\n1. You are a child of God. Your identity was given, not earned.\n2. You belong to Him. You don’t have to perform to be accepted.\n3. You were made on purpose, for a purpose. God prepared good works for you before you were born.\n4. Your spiritual identity shapes who you’re called to serve and what you offer.\n“For we are his workmanship, created in Christ Jesus unto good works, which God hath before ordained that we should walk in them.” Ephesians 2:10 (KJV)' },
-  { at: '2026-12-03T08:00:00-06:00', title: 'Day 2 · Who God Sent You To', text: 'Class is tonight at 5:00 PM Central! Today, we get clear on who God sent you to serve. Day 2 opens tonight at 5:05 PM Central, after class, with your prompts and homework. In the meantime, finish your Day 1 homework and upload it in the Homework Portal before class.' },
-  { at: '2026-12-04T08:00:00-06:00', title: 'Day 3 · Step Out in Faith', text: 'No class today. It’s an FPA Day! Today, you’ll step out in faith and share your calling story. Day 3 opens at 5:05 PM Central with your story prompt. Post it, take a screenshot, and submit it. I can’t wait to see you show up!' },
-  { at: '2026-12-05T08:00:00-06:00', title: 'Day 4 · Say It With Purpose', text: 'Class is tonight at 5:00 PM Central! Today, you’ll learn how to say it with purpose: Hook, Authority, Value and Call to Action. Day 4 opens at 5:05 PM Central with Prompt 4, which writes 10 pieces of content with you. Your FPA: post one video.' },
-  { at: '2026-12-06T08:00:00-06:00', title: 'Day 5 · Twenty Pieces Strong', text: 'No class today. It’s an FPA Day! Today, you’ll keep building toward 20 pieces of content using the mock-up styles in your portal. Day 5 opens at 5:05 PM Central. Take your time, follow the steps, and submit your screenshots.' },
-  { at: '2026-12-07T08:00:00-06:00', title: 'Day 6 · Show Up Without Saying a Word', text: 'Class is tonight at 5:00 PM Central! Today, you’ll learn to show up without saying a word, using TikTok Studio, B-roll and carousels. Day 6 opens at 5:05 PM Central with step-by-step how-tos. Your FPA: post 3 times.' },
-  { at: '2026-12-08T08:00:00-06:00', title: 'Day 7 · Faith in Motion', text: 'No class today. It’s an FPA Day! Today, your faith goes into motion. Day 7 opens at 5:05 PM Central. Record one talking-head video, schedule 5 posts, and post 3 times. You’re almost there!' },
-  { at: '2026-12-09T08:00:00-06:00', title: 'Day 8 · Celebration Night', text: 'It’s Celebration Night! Our final class is tonight at 5:00 PM Central. Look at how far you’ve come. Day 8 opens at 5:05 PM Central. Your last FPA: schedule 10 posts. Then come celebrate what God has done in these 8 days!' },
 ];
 
 // Guidelines for navigating the 8 days. Empty: the section stays hidden until Naomi's guidelines are added.
@@ -349,7 +340,6 @@ const HELD: number[] = [];
         <p>Day 3 opens tomorrow at 5:05 PM Central.</p>
       </div>
       <div class="board">
-        <h2>A Word From Naomi</h2>
         <div class="msgs">
           {[...messages].reverse().map((m) => (
             <article class="msg" data-at={m.at} hidden>
@@ -373,11 +363,6 @@ const HELD: number[] = [];
         <h2>Stay Connected</h2>
         <p>In class, you will be paired with an accountability partner. Exchange emails, stay in touch, and encourage each other. If you have a question, ask your partner first. Still need help? Send me your question below, anytime during the 8 days, and I will see it in my email.</p>
         <p class="quick"><a class="text-link" href="#homework">Go to the Homework Portal</a> · <a class="text-link" href="#ask">Ask Naomi a question</a></p>
-      </div>
-      <div class="formats">
-        <Mockup kind="talking" />
-        <Mockup kind="broll" />
-        <Mockup kind="carousel" />
       </div>
       <div class="progress" aria-live="polite"><div class="bar"><i id="bar"></i></div><p id="progress-text">Day 1 of 8</p></div>
     </div>
