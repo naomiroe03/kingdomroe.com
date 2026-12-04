@@ -92,7 +92,7 @@ const short = (d: string) => d.replace(/^\w+, /, '').replace(/, 2027$/, '');
                 <p class="pv" data-next-title></p>
                 <p class="ps" data-next-when></p>
                 <div class="cd" data-cd><span><b data-d>0</b>days</span><span><b data-h>0</b>hours</span><span><b data-m>0</b>minutes</span></div>
-                {PORTAL.zoom && <a class="btn" href={PORTAL.zoom} target="_blank" rel="noopener">Join on Zoom <Fragment set:html={arrow} /></a>}
+                {PORTAL.community && <a class="btn" href={PORTAL.community} target="_blank" rel="noopener">Join Live in the Community <Fragment set:html={arrow} /></a>}
               </div>
               <h3>This month’s sessions</h3>
               <ul class="sessions">
@@ -153,7 +153,7 @@ const short = (d: string) => d.replace(/^\w+, /, '').replace(/, 2027$/, '');
               <div class="mview" data-month={m.n}>
                 <p class="eyebrow">Lab Instructions</p>
                 <h2>{lab.title}</h2>
-                <p class="when">{`${lab.date} · ${lab.time} · Zoom`}</p>
+                <p class="when">{`${lab.date} · ${lab.time} · Live in the community`}</p>
                 <p>Our co-working labs are open time to build together. Come in, work on your business, and get help as you go. Come for as long as you need.</p>
                 <h3>Bring with you</h3>
                 <ul class="plain">{m.bring.map((b) => <li>{b}</li>)}</ul>
@@ -345,7 +345,7 @@ const short = (d: string) => d.replace(/^\w+, /, '').replace(/, 2027$/, '');
         box.querySelector('[data-next-title]').textContent = li ? li.querySelector('b').textContent : nx.label;
         box.querySelector('[data-next-when]').textContent = li ? li.querySelector(':scope > div > span').textContent : nx.date;
         var ms = Math.max(0, nx.start - t);
-        if (ms === 0) { box.querySelector('[data-cd]').innerHTML = '<span class="live">Happening now on Zoom</span>'; return; }
+        if (ms === 0) { box.querySelector('[data-cd]').innerHTML = '<span class="live">Happening now in the community</span>'; return; }
         box.querySelector('[data-d]').textContent = Math.floor(ms / 864e5);
         box.querySelector('[data-h]').textContent = Math.floor(ms / 36e5) % 24;
         box.querySelector('[data-m]').textContent = Math.floor(ms / 6e4) % 60;

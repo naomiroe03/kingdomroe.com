@@ -10,7 +10,7 @@ DTSTAMP:20261204T000000Z
 DTSTART:20270112T230000Z
 DTEND:20270113T001500Z
 SUMMARY:Visible & Launched: Welcome and Preparation Teaching
-DESCRIPTION:Join on Zoom. Your link and this week's steps are in your cohort portal.
+DESCRIPTION:Join live by video in our private online community. This week's steps are in your cohort portal.
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY
@@ -23,7 +23,7 @@ DTSTAMP:20261204T000000Z
 DTSTART:20270119T230000Z
 DTEND:20270120T023000Z
 SUMMARY:Visible & Launched: Co-Working Lab: Your Identity
-DESCRIPTION:Join on Zoom. Your link and this week's steps are in your cohort portal.
+DESCRIPTION:Join live by video in our private online community. This week's steps are in your cohort portal.
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY
@@ -36,7 +36,7 @@ DTSTAMP:20261204T000000Z
 DTSTART:20270202T230000Z
 DTEND:20270203T004000Z
 SUMMARY:Visible & Launched: Training: The Problem You Solve and Your Flagship Offer
-DESCRIPTION:Join on Zoom. Your link and this week's steps are in your cohort portal.
+DESCRIPTION:Join live by video in our private online community. This week's steps are in your cohort portal.
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY
@@ -49,7 +49,7 @@ DTSTAMP:20261204T000000Z
 DTSTART:20270216T230000Z
 DTEND:20270217T023000Z
 SUMMARY:Visible & Launched: Co-Working Lab: Price and Message
-DESCRIPTION:Join on Zoom. Your link and this week's steps are in your cohort portal.
+DESCRIPTION:Join live by video in our private online community. This week's steps are in your cohort portal.
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY
@@ -62,7 +62,7 @@ DTSTAMP:20261204T000000Z
 DTSTART:20270302T230000Z
 DTEND:20270303T004000Z
 SUMMARY:Visible & Launched: Training: Your Program Framework and Curriculum
-DESCRIPTION:Join on Zoom. Your link and this week's steps are in your cohort portal.
+DESCRIPTION:Join live by video in our private online community. This week's steps are in your cohort portal.
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY
@@ -75,7 +75,7 @@ DTSTAMP:20261204T000000Z
 DTSTART:20270316T220000Z
 DTEND:20270317T013000Z
 SUMMARY:Visible & Launched: Co-Working Lab: Client Experience and Business Foundation
-DESCRIPTION:Join on Zoom. Your link and this week's steps are in your cohort portal.
+DESCRIPTION:Join live by video in our private online community. This week's steps are in your cohort portal.
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY
@@ -88,7 +88,7 @@ DTSTAMP:20261204T000000Z
 DTSTART:20270406T220000Z
 DTEND:20270406T234000Z
 SUMMARY:Visible & Launched: Training: Your Sales Page, Checkout and Follow-Up
-DESCRIPTION:Join on Zoom. Your link and this week's steps are in your cohort portal.
+DESCRIPTION:Join live by video in our private online community. This week's steps are in your cohort portal.
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY
@@ -101,7 +101,7 @@ DTSTAMP:20261204T000000Z
 DTSTART:20270420T220000Z
 DTEND:20270421T013000Z
 SUMMARY:Visible & Launched: Co-Working Lab: Content and Your Free Gift
-DESCRIPTION:Join on Zoom. Your link and this week's steps are in your cohort portal.
+DESCRIPTION:Join live by video in our private online community. This week's steps are in your cohort portal.
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY
@@ -114,7 +114,7 @@ DTSTAMP:20261204T000000Z
 DTSTART:20270504T220000Z
 DTEND:20270504T234000Z
 SUMMARY:Visible & Launched: Training: Your Launch Plan and Sales Conversations
-DESCRIPTION:Join on Zoom. Your link and this week's steps are in your cohort portal.
+DESCRIPTION:Join live by video in our private online community. This week's steps are in your cohort portal.
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY
@@ -127,7 +127,7 @@ DTSTAMP:20261204T000000Z
 DTSTART:20270518T220000Z
 DTEND:20270519T013000Z
 SUMMARY:Visible & Launched: Co-Working Lab: Launch Week
-DESCRIPTION:Join on Zoom. Your link and this week's steps are in your cohort portal.
+DESCRIPTION:Join live by video in our private online community. This week's steps are in your cohort portal.
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY
@@ -140,7 +140,7 @@ DTSTAMP:20261204T000000Z
 DTSTART:20270601T220000Z
 DTEND:20270601T234000Z
 SUMMARY:Visible & Launched: Training: Serve With Excellence and Clients Who Buy Again
-DESCRIPTION:Join on Zoom. Your link and this week's steps are in your cohort portal.
+DESCRIPTION:Join live by video in our private online community. This week's steps are in your cohort portal.
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY
@@ -153,7 +153,7 @@ DTSTAMP:20261204T000000Z
 DTSTART:20270615T220000Z
 DTEND:20270616T013000Z
 SUMMARY:Visible & Launched: Co-Working Lab: Your 12-Month Growth Plan and Celebration
-DESCRIPTION:Join on Zoom. Your link and this week's steps are in your cohort portal.
+DESCRIPTION:Join live by video in our private online community. This week's steps are in your cohort portal.
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY

@@ -5,9 +5,11 @@
 export const PORTAL = {
   // Private portal link. Not shown anywhere on the website. Send it in the welcome email.
   path: '/cohort-portal-d2ff0835/',
+  // Private welcome page. Stripe opens it after a cohort payment. Not linked anywhere on the website.
+  welcome: '/cohort-welcome-b74afb6e/',
   // The private online community. Paste the link between the quotes.
+  // Trainings and labs meet live by video inside the community. There is no Zoom.
   community: '',
-  zoom: '', // The Zoom link for trainings and labs. Paste it between the quotes.
 };
 
 export type Session = {
