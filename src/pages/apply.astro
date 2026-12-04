@@ -2,7 +2,7 @@
 // The Work With Me page. Every "Apply to Work With Me" button on the website opens this page.
 // Left: the Visible & Launched™ 6-Month Cohort (application on Calendly). Right: the Called & Visible™ Strategy Session (books directly on Calendly).
 import Base from '../layouts/Base.astro';
-import { COHORT, COHORT_APPLY_URL, STRATEGY } from '../site';
+import { COHORT, STRATEGY } from '../site';
 
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -34,8 +34,8 @@ const beginsShort = COHORT.begins.replace(/^[A-Za-z]+, /, '');
           </ul>
           <p class="date">Next cohort begins {beginsShort}</p>
           <div class="cta">
-            <a class="btn" href={COHORT_APPLY_URL} target="_blank" rel="noopener">Apply to Work With Me <Fragment set:html={arrow} /></a>
-            <p class="note">Answer a few short questions, then choose a time for a 20-minute call with me. We’ll talk about whether the cohort is the right fit for you.</p>
+            <a class="btn" href="/visible-and-launched/">Learn More and Join <Fragment set:html={arrow} /></a>
+            <p class="note">See everything the cohort includes, then join and save your seat.</p>
           </div>
         </article>
 
