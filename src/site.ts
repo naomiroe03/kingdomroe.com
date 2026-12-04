@@ -1,5 +1,18 @@
 // Links and details used across the website. Update them here, in one place.
-export const APPLY_URL = 'https://calendly.com/d/dwcn-cp2-697';
+// Every "Apply to Work With Me" button opens the Work With Me page (kingdomroe.com/apply),
+// which shows the two offers side by side.
+export const APPLY_URL = '/apply/';
+
+// The cohort application on Calendly: the questions, then a 20-minute call.
+export const COHORT_APPLY_URL = 'https://calendly.com/d/dwcn-cp2-697';
+
+// The Called & Visible™ Strategy Session. Its button books the session directly on Calendly.
+export const STRATEGY = {
+  name: 'Called & Visible™ Strategy Session',
+  price: '$298',
+  length: '60 minutes',
+  url: 'https://calendly.com/kingdomroe/new-meeting',
+};
 
 // The Flodesk checkout link for the $7 Which Daughter Are You? mini quiz.
 // Paste it between the quotes. While it is empty, the buy buttons show "Coming soon".

@@ -3,7 +3,7 @@
 // Locked with Cloudflare Access (one-time code sent to naomi@kingdomroe.com only).
 // Files for this page live in public/back-office-83a89f18/ so the same lock covers them.
 import Base from '../layouts/Base.astro';
-import { APPLY_URL, QUIZ_CHECKOUT_URL, QUIZ_UNLOCKED_URL, CHALLENGE } from '../site';
+import { APPLY_URL, COHORT_APPLY_URL, STRATEGY, QUIZ_CHECKOUT_URL, QUIZ_UNLOCKED_URL, CHALLENGE } from '../site';
 
 const base = '/back-office-83a89f18';
 
@@ -24,7 +24,9 @@ const links = [
   { group: 'Checkout and booking', items: [
     ['8-Day checkout (Flodesk)', CHALLENGE.url],
     ['Mini quiz checkout (Flodesk)', QUIZ_CHECKOUT_URL],
-    ['Called & Visible™ Strategy Session · Apply to work with me (Calendly)', APPLY_URL],
+    ['Work With Me page (both offers, where every Apply button goes)', APPLY_URL],
+    ['Visible & Launched™ 6-Month Cohort · application questions and 20-minute call (Calendly)', COHORT_APPLY_URL],
+    ['Called & Visible™ Strategy Session $298 · books the session directly (Calendly)', STRATEGY.url],
     ['Visible & Launched™ 6-Month Cohort $5,997 payment link (Stripe, closes itself at 12)', 'https://buy.stripe.com/eVqdR9cgbeWs9Gd07bgrS0n'],
     ['Calendly booking link (new meeting)', 'https://calendly.com/kingdomroe/new-meeting-1'],
   ]},
