@@ -45,22 +45,25 @@ For each of my 25 questions, give me 2 content topics I could talk about that an
 
 Write each topic as a short title, the way I would say it on camera. Number them so I can save them in my notes app.`;
 
-const storyPrompt = `Write a short, heartfelt social media post in my voice, sharing my calling story. Keep it under 150 words.
+const storyPrompt = `Write my calling story as a short social media post in my voice. Keep it under 100 words.
 
-My name: [YOUR NAME]
-The problem I had: [YOUR PROBLEM]
-The journey I went on, and how that problem was solved: [YOUR JOURNEY]
-Who I want to help now: [WHO YOU WANT TO HELP]
-Where I'm posting this: [TIKTOK, FACEBOOK OR INSTAGRAM]
+The problem I had when I first started: [YOUR PROBLEM]
+The moment I had to figure it out myself: [YOUR TURNING POINT]
+What I learned, and how long it took: [WHAT YOU LEARNED]
+What I know how to do now: [YOUR SKILLS]
+The service I now offer, and who it's for: [FROM YOUR DAY 2 PURPOSE STATEMENT]
+Where I'm posting: [TIKTOK, FACEBOOK OR INSTAGRAM]
+Format: [WRITTEN POST OR SHORT VIDEO]
 
-Follow this order:
-1. "Some time ago, I had…" (my problem)
-2. The journey I went on, and how that problem was solved
-3. Because of that, I want to help people get out of that same situation
-4. I'm going to start talking about it right here
-5. Ask for a little encouragement: "If you could like this post, it would mean so much, because I really feel led by God to do this."
+Follow this flow:
+1. When I first started… (the problem)
+2. It wasn't until… (the turning point)
+3. Over the next… (what I learned)
+4. Now I know how to… (what I can do)
+5. What started as a problem I solved for myself is now a service I offer to [who I serve]: [my service].
+6. End with: "Please like and follow this page."
 
-Make it warm, humble and real. Write it the way I would talk to a friend.`;
+If it's a video, write it as a script I can speak to the camera in under 60 seconds. Make it warm, simple and real, the way I would talk to a friend.`;
 
 const writePrompt = `You are a content writer for faith-based coaches. Help me write content from questions the woman I serve is asking.
 
@@ -151,32 +154,6 @@ Clarity: 9/10. A gifted, hidden ministry woman, 38 to 48, on Facebook. You can p
 Demand: 8/10. Women in this season are actively looking for permission and a path to launch.
 Short-form content potential: 9/10. "Served everyone else's vision" is a hook by itself, and her pain and desire each give you endless post angles.`;
 
-const profilePrompt = `Act as an expert marketing strategist. Use the information below to create my ideal client profile.
-
-My Client Information:
-- Ideal client type from my quiz results: [Insert results]
-- Gender: [Male/Female/Both]
-- Age range: [Insert age]
-- Social media platform: [Platform]
-- They use social media for: [Business/Pleasure/Education]
-- Biggest pain point: [What they struggle with]
-- Deepest desire: [What they really want]
-- My product or service: [If known]
-- My niche purpose statement from Day 2: [Paste it here]
-
-Create my ideal client profile using these nine sections:
-- Client Identity: Who they are.
-- Demographics and Online Behavior: Their lifestyle, interests and online habits.
-- Biggest Pain Points: Five problems they experience.
-- Deepest Desires: Five things they want.
-- Internal Dialogue: Five things they secretly think or say.
-- Potential Offers: Products or services I could offer them.
-- Ideal Client Statement: Who I serve, their problem and how I help.
-- Marketing Message: A headline and short paragraph that speaks directly to them.
-- Purpose Statement Options: Narrow my Day 2 purpose statement into 3 clear options. Use this format: I help [specific person] go from [exact pain] to [tangible outcome] using [my method or format].
-
-Be specific to my niche. Use simple language, and connect my quiz results and my purpose statement to the profile.`;
-
 const questions25Prompt = `List 25 of the most Googled questions people search for in the [your niche or topic] space. Each question should be 5 to 7 words long and focus on common struggles, desires, or challenges people face.`;
 
 const purposePrompt = `Help [hyper-specific person] go from [exact pain] to [tangible outcome] using [my unique method or format]. Rate it for clarity, demand, and short-form content potential.`;
@@ -229,16 +206,16 @@ ${idealExample}` },
   {
     title: 'Step Out in Faith',
     date: 'Friday, December 4', kind: 'fpa',
-    why: 'Today you take your first step in front of everyone. You tell your story, and you let the people around you know what God has placed on your heart.',
+    why: 'Yesterday you found your story and your niche. Today you share that story with the world. What started as a problem you solved for yourself is the reason someone else will follow you.',
     steps: [
-      'Write your calling story post. Use the prompt below, or fill in this short version: “Some time ago, I had [your problem]. I went on a journey, and that problem was solved. Because of that, I want to help people get out of that situation, so I’m going to start talking about it right here. I’d love a little encouragement. If you could like this post, it would mean so much, because I really feel led by God to do this.”',
-      'Post it on TikTok, Facebook or Instagram.',
-      'Screenshot your post and submit it below.',
-      'Build your ideal client profile with the Ideal Client Profile prompt below. Copy the full prompt, fill in every bracket, and paste in your quiz results and your niche purpose statement from Day 2. Your AI will give you 3 purpose statement options. Choose the one that sounds most like you and the people God sent you to.',
-      'Save your ideal client profile and your purpose statement in your notes app, and bring them to tomorrow’s class.',
+      'Open your Day 2 work: your story, your gifts and your purpose statement.',
+      'Copy the My Calling Story prompt below, fill in every bracket, and paste it into your AI.',
+      'Post your story on TikTok, Facebook or Instagram. If you’re making a video, speak your story to the camera in short form (under 60 seconds). Don’t read it word for word.',
+      'End your story with the call to action: “Please like and follow this page.”',
+      'Rewrite your purpose statement (your niche statement) with Day 2, Prompt 3, so it matches the story you just told.',
     ],
-    prompts: [{ name: 'My Calling Story Post', text: storyPrompt }, { name: 'My Ideal Client Profile', text: profilePrompt, note: 'Paste your full quiz results and your Day 2 purpose statement. Your profile will come back in nine sections, ending with 3 purpose statement options.' }],
-    homework: ['A screenshot of your calling story post', 'Your ideal client profile and the purpose statement you chose'],
+    prompts: [{ name: 'My Calling Story', text: storyPrompt, note: 'Example: “When I first started, I didn’t know the first thing about an email service provider. It wasn’t until I had to set one up myself that I started learning. Over the next five years, I switched providers and learned five different email systems. Now I know how to build workflows and automations, and how to design emails that are attractive and get opened. What started as a problem I solved for myself is now a service I offer to other women: Email Marketing Setup & Automation. Please like and follow this page.”' }],
+    homework: ['A screenshot of your calling story post, or the link to your video', 'Your rewritten purpose statement (your niche statement)', 'Your Day 2 and Day 3 homework are both due on Day 4, Saturday, December 5, before class at 5:00 PM Central.'],
   },
   {
     title: 'Say It With Purpose',
@@ -357,7 +334,7 @@ const HELD: number[] = [];
           <li>Post your purpose statement on social media.</li>
           <li>Take a screenshot of your post and upload it in the <a class="text-link" href="#homework">Homework Portal</a>.</li>
         </ol>
-        <p>Day 3 opens tomorrow at 5:05 PM Central.</p>
+        <p>Day 3 is open now. Scroll down to Day 3 for your calling story prompt.</p>
       </div>
       <div class="board">
         <div class="msgs">
