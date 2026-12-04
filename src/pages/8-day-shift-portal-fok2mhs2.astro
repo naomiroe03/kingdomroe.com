@@ -124,7 +124,34 @@ const studio: HowTo = {
   ],
 };
 
-const idealPrompt = `Act as an expert marketing strategist. Use the information below to create my ideal client profile.
+const idealPrompt = `Here is my ideal client type from my quiz results:
+[paste your "Who You're Called to Serve" result here]
+
+Now use it with these details:
+- My ideal client is [male or female]
+- Age range: [no more than a 5 to 10 year gap, e.g., 35 to 45]
+- She uses [social media platform] for [pleasure or business]
+- Her biggest pain point is [what she's struggling with]
+- Her deepest desire is [what she wants most]
+
+Based on all of this, write my ideal client profile in one clear paragraph so I know exactly who I'm serving, then write my niche statement. Rate the niche for clarity, demand, and short-form content potential.`;
+
+const idealExample = `Here is my ideal client type from my quiz results:
+[Who You're Called to Serve: Faith-filled women who are gifted but hidden. They've served everyone else's vision, they know God has called them to more, but they've never been shown how to step out on their own.]
+
+Now use it with these details:
+- My ideal client is [female]
+- Age range: [38 to 48]
+- She uses [Facebook] for [pleasure]
+- Her biggest pain point is [she's been serving in ministry for years but has nothing of her own to show for it]
+- Her deepest desire is [to launch something God gave her and finally be known for her own gift]
+
+What your AI should give back:
+Clarity: 9/10. A gifted, hidden ministry woman, 38 to 48, on Facebook. You can picture her immediately.
+Demand: 8/10. Women in this season are actively looking for permission and a path to launch.
+Short-form content potential: 9/10. "Served everyone else's vision" is a hook by itself, and her pain and desire each give you endless post angles.`;
+
+const profilePrompt = `Act as an expert marketing strategist. Use the information below to create my ideal client profile.
 
 My Client Information:
 - Ideal client type from my quiz results: [Insert results]
@@ -135,8 +162,9 @@ My Client Information:
 - Biggest pain point: [What they struggle with]
 - Deepest desire: [What they really want]
 - My product or service: [If known]
+- My niche purpose statement from Day 2: [Paste it here]
 
-Create my ideal client profile using these eight sections:
+Create my ideal client profile using these nine sections:
 - Client Identity: Who they are.
 - Demographics and Online Behavior: Their lifestyle, interests and online habits.
 - Biggest Pain Points: Five problems they experience.
@@ -145,18 +173,9 @@ Create my ideal client profile using these eight sections:
 - Potential Offers: Products or services I could offer them.
 - Ideal Client Statement: Who I serve, their problem and how I help.
 - Marketing Message: A headline and short paragraph that speaks directly to them.
+- Purpose Statement Options: Narrow my Day 2 purpose statement into 3 clear options. Use this format: I help [specific person] go from [exact pain] to [tangible outcome] using [my method or format].
 
 Be specific to my niche. Use simple language, and connect my quiz results and my purpose statement to the profile.`;
-
-const idealExample = `My Client Information:
-- Ideal client type from my quiz results: [Faith-filled women who are gifted but hidden. They've served everyone else's vision, they know God has called them to more, but they've never been shown how to step out on their own.]
-- Gender: [Female]
-- Age range: [38 to 48]
-- Social media platform: [Facebook]
-- They use social media for: [Pleasure]
-- Biggest pain point: [She's been serving in ministry for years but has nothing of her own to show for it]
-- Deepest desire: [To launch something God gave her and finally be known for her own gift]
-- My product or service: [If known]`;
 
 const questions25Prompt = `List 25 of the most Googled questions people search for in the [your niche or topic] space. Each question should be 5 to 7 words long and focus on common struggles, desires, or challenges people face.`;
 
@@ -186,12 +205,12 @@ const days: Day[] = [
     steps: [
       'Write your story. Think of one area of your life where you overcame something or solved a problem. What tools or keys did you use, and how do you still use them today for yourself, your peers, your workplace, or the businesses and churches around you? Then write about that pivotal moment.',
       'Answer the Who Are You? questions: your spiritual gifts, your natural talents, your educational background, what you have done in ministry (administratively and creatively), and your online or tech experience. List everything, paid or unpaid. Then write the 3 most common things people ask you to do, or that you do every day, that solve a problem.',
-      'Build your ideal client profile with Prompt 1. Copy the full prompt, fill in every bracket, and paste it into your AI. Your niche is the one problem you solve, for the one person you are called to serve, with the one result you help them get.',
+      'Build your ideal client and your niche with Prompt 1. Your niche is the one problem you solve, for the one person you are called to serve, with the one result you help them get.',
       'Find the 25 questions your ideal client is asking with Prompt 2. Fill in your niche and topic.',
       'Write your purpose statement with Prompt 3.',
     ],
     prompts: [
-      { name: 'Prompt 1: Build Your Ideal Client Profile', text: idealPrompt, note: `Example of the Client Information filled in (brackets kept):
+      { name: 'Prompt 1: Build Your Ideal Client and Your Niche', text: idealPrompt, note: `Example (filled in, brackets kept):
 
 ${idealExample}` },
       { name: 'Prompt 2: The 25 Questions She Is Asking', text: questions25Prompt, note: 'These are the questions your ideal client is already asking. Your content will answer them.' },
@@ -215,10 +234,11 @@ ${idealExample}` },
       'Write your calling story post. Use the prompt below, or fill in this short version: “Some time ago, I had [your problem]. I went on a journey, and that problem was solved. Because of that, I want to help people get out of that situation, so I’m going to start talking about it right here. I’d love a little encouragement. If you could like this post, it would mean so much, because I really feel led by God to do this.”',
       'Post it on TikTok, Facebook or Instagram.',
       'Screenshot your post and submit it below.',
-      'Use Prompt 3 from yesterday to turn your 25 questions into content topics. Save them in your notes app, and bring them to tomorrow’s class.',
+      'Build your ideal client profile with the Ideal Client Profile prompt below. Copy the full prompt, fill in every bracket, and paste in your quiz results and your niche purpose statement from Day 2. Your AI will give you 3 purpose statement options. Choose the one that sounds most like you and the people God sent you to.',
+      'Save your ideal client profile and your purpose statement in your notes app, and bring them to tomorrow’s class.',
     ],
-    prompts: [{ name: 'My Calling Story Post', text: storyPrompt }],
-    homework: ['A screenshot of your calling story post', 'A screenshot of your content topics'],
+    prompts: [{ name: 'My Calling Story Post', text: storyPrompt }, { name: 'My Ideal Client Profile', text: profilePrompt, note: 'Paste your full quiz results and your Day 2 purpose statement. Your profile will come back in nine sections, ending with 3 purpose statement options.' }],
+    homework: ['A screenshot of your calling story post', 'Your ideal client profile and the purpose statement you chose'],
   },
   {
     title: 'Say It With Purpose',
