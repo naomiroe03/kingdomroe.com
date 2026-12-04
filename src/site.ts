@@ -16,12 +16,22 @@ export const QUIZ_PAGE = '/which-daughter/';
 export const EMAIL = 'naomi@kingdomroe.com';
 
 export const COHORT = {
-  name: 'The Called Method™ 6-Month Cohort',
+  name: 'Visible & Launched™ 6-Month Cohort',
+  method: 'The Called Method™',
   registrationCloses: 'January 9, 2027',
   begins: 'Tuesday, January 12, 2027',
   time: '5:00 PM Central',
-  // The cohort price is shared only after she applies. It is never shown on the website.
-  seats: 'An intimate cohort of 7',
+  seats: 'An intimate cohort of no more than 12 women',
+  price: '$5,997',
+  // OPEN or CLOSED. true: the Join buttons on kingdomroe.com/visible-and-launched go to Stripe.
+  // false: they go to kingdomroe.com/cohort-full. Stripe also turns the link off by itself after 12 sales.
+  open: true,
+  // The Stripe payment link for the cohort ($5,997, Naomi Roe Coaching Materials account).
+  url: 'https://buy.stripe.com/eVqdR9cgbeWs9Gd07bgrS0n',
+  // The next start date shown on the Cohort Full page.
+  next: 'Monday, July 12, 2027',
+  // The Flodesk opt-in link for "Remind me when enrollment opens". While empty, the button opens an email to Naomi.
+  reminderUrl: '',
 };
 
 export const NAV = [
@@ -50,15 +60,3 @@ export const CHALLENGE = {
   homeworkForm: '',
 };
 
-// Visible & Launched™: The 90-Day Group Mentorship. Its page is kingdomroe.com/visible-and-launched (not in the menu).
-// `url`: the Flodesk checkout link for the Join Now buttons. While empty, Join Now opens an email to Naomi.
-// `callUrl`: the free 20-minute call link for "Not ready to join yet?". While empty, it opens an email to Naomi.
-export const VISIBLE = {
-  name: 'Visible & Launched™',
-  subtitle: 'A 90-day group mentorship for spiritual coaches and consultants ready to go to the next level with God and with their content.',
-  url: '',
-  callUrl: '',
-  dates: 'January 12 to April 11, 2027',
-  closes: 'Saturday, January 9, 2027',
-  time: 'every other Tuesday at 5:00 PM Central',
-};

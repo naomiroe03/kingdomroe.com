@@ -67,7 +67,7 @@ const testimonies = [
 
 
 const faqs = [
-  ['Who is The Called Method™ Cohort for?', 'Christian coaches, consultants and service providers who have already started in ministry, coaching or a service-based business, and who are ready to take their coaching business to the next level. If you have the calling and the experience but need clarity, an aligned flagship offer, and confidence showing up online, this is for you.'],
+  ['Who is the Visible & Launched™ 6-Month Cohort for?', 'Christian coaches, consultants and service providers who have already started in ministry, coaching or a service-based business, and who are ready to take their coaching business to the next level. If you have the calling and the experience but need clarity, an aligned flagship offer, and confidence showing up online, this is for you.'],
   ['Do I need to already have a ministry or business?', 'Yes. The cohort is designed for women who have already begun. You bring the experience and the work you have started, and together we bring it into alignment and into the online marketplace.'],
   ['When does the cohort begin?', `The next cohort begins ${COHORT.begins}, at ${COHORT.time}. Registration closes ${COHORT.registrationCloses}. You’ll receive every detail, including the investment, when you apply.`],
   ['How do I apply?', 'Select “Apply to work with me” anywhere on this page. You will answer a few short questions and choose a time for a 20-minute call with me.'],
@@ -158,7 +158,7 @@ const faqs = [
         <p class="eyebrow">Signature methodology</p>
         <h2>The Called Method™</h2>
         <hr class="rule" />
-        <p class="lede narrow">Four phases to take what God has placed inside of you and bring it into the online marketplace, so you can create impact while making income.</p>
+        <p class="lede narrow">The methodology I teach inside the Visible &amp; Launched™ 6-Month Cohort. Four phases to take what God has placed inside of you and bring it into the online marketplace, so you can create impact while making income.</p>
       </div>
       <div class="phases">
         {phases.map(([n, t, d]) => (
@@ -173,12 +173,12 @@ const faqs = [
   <section class="band cohort" id="cohort">
     <div class="wrap two-col align-start">
       <div class="stack">
-        <p class="eyebrow">The Called Method™ 6-Month Cohort</p>
+        <p class="eyebrow">{COHORT.name}</p>
         <h2 class="h-md">Your Ministry Is Already Changing Lives. Now Let It Build Your Income.</h2>
         <hr class="rule" />
         <p class="lede">For Christian coaches and consultants who are ready to take their coaching business to the next level. Over six months, you’ll build a flagship offer strong enough to carry your coaching business, the content that draws your audience in, and the sales strategy that turns them into clients who return to buy again and again.</p>
         <p>I spent my first two years online making nothing. Today, my flagship offer and my lead-generation offers have sustained five times my monthly income. Not because I worked harder, but because I stopped relying on my gift alone and started building from purpose and identity.</p>
-        <p>Inside the cohort, I teach you to do the same, so you can position yourself to 2X, 3X, even 5X your income by building from who God made you to be and what He has called you to offer.</p>
+        <p>Inside the cohort, I take you through The Called Method™ and my launch methodology, and I teach you to do the same, so you can position yourself to 2X, 3X, even 5X your income by building from who God made you to be and what He has called you to offer.</p>
         <a class="text-link" href="/about/">Read more about Naomi <Fragment set:html={arrow} /></a>
       </div>
       <div class="cohort-card">
@@ -240,7 +240,7 @@ const faqs = [
     <div class="wrap">
       <div class="closing">
         <span class="mono" aria-hidden="true">NR</span>
-        <p class="eyebrow">The Called Method™ 6-Month Cohort</p>
+        <p class="eyebrow">{COHORT.name}</p>
         <h2>You Were Called to Make Impact and Income</h2>
         <p class="lede">Bring me what you know, along with your spiritual gifts, and let me help you turn it into a coaching offer that attracts the right clients and aligns with God’s call on your life. Registration closes {COHORT.registrationCloses}.</p>
         <div class="cta-pair"><a class="btn" href={APPLY_URL} target="_blank" rel="noopener">Apply to work with me <Fragment set:html={arrow} /></a></div>
