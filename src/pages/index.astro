@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { APPLY_URL, QUIZ_PAGE, COHORT } from '../site';
+import { APPLY_URL, COHORT } from '../site';
 
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -65,17 +65,11 @@ const testimonies = [
   },
 ];
 
-const daughters = [
-  ['The Church Girl', 'Social Seller · Pastor’s Wife'],
-  ['The Mystic Daughter', 'Christian Entrepreneur · Administrator'],
-  ['The Called Daughter', 'Coach · Ministry Leader'],
-];
 
 const faqs = [
   ['Who is The Called Method™ Cohort for?', 'Christian coaches, consultants and service providers who have already started in ministry, coaching or a service-based business, and who are ready to take their coaching business to the next level. If you have the calling and the experience but need clarity, an aligned flagship offer, and confidence showing up online, this is for you.'],
   ['Do I need to already have a ministry or business?', 'Yes. The cohort is designed for women who have already begun. You bring the experience and the work you have started, and together we bring it into alignment and into the online marketplace.'],
   ['When does the cohort begin?', `The next cohort begins ${COHORT.begins}, at ${COHORT.time}. Registration closes ${COHORT.registrationCloses}. You’ll receive every detail, including the investment, when you apply.`],
-  ['What if I am not ready for six months?', 'Start with the Which Daughter Are You? mini quiz. In just a few minutes, you will discover your spiritual identity, who you are called to serve, and what to offer them.'],
   ['How do I apply?', 'Select “Apply to work with me” anywhere on this page. You will answer a few short questions and choose a time for a 20-minute call with me.'],
 ];
 ---
@@ -89,7 +83,7 @@ const faqs = [
       <h1>You’ve Been Faithful. You’ve Been Gifted. And Online, You’ve Been Invisible.</h1>
       <hr class="rule" />
       <p class="opening-sub">It’s not because you lack the gift. It’s because no one ever showed you how to transfer the authority you carry in person into the online space with strategy, identity, and purpose.</p>
-      <div class="cta-pair opening-cta"><a class="btn" href={APPLY_URL} target="_blank" rel="noopener">Apply to work with me <Fragment set:html={arrow} /></a><a class="text-link alt-link" href={QUIZ_PAGE}>Not ready to apply? Take my mini quiz <Fragment set:html={arrow} /></a></div>
+      <div class="cta-pair opening-cta"><a class="btn" href={APPLY_URL} target="_blank" rel="noopener">Apply to work with me <Fragment set:html={arrow} /></a></div>
     </div>
   </section>
 
@@ -101,7 +95,7 @@ const faqs = [
         <h2>You Carry Authority in Every Room You Walk Into. It’s Time the Online Space Felt It Too.</h2>
         <hr class="rule" />
         <p class="lede">I’m Naomi Shaffer, Prophet and Marketplace Strategist. I help professional Christian women turn what they know into coaching businesses that attract clients and generate income, and I teach them to show up online with confidence.</p>
-        <div class="cta-pair"><a class="btn" href={APPLY_URL} target="_blank" rel="noopener">Apply to work with me <Fragment set:html={arrow} /></a><a class="text-link alt-link" href={QUIZ_PAGE}>Not ready to apply? Take my mini quiz <Fragment set:html={arrow} /></a></div>
+        <div class="cta-pair"><a class="btn" href={APPLY_URL} target="_blank" rel="noopener">Apply to work with me <Fragment set:html={arrow} /></a></div>
       </div>
       <div class="portrait">
         <img src="/images/naomi.jpg" alt="Prophet Naomi Shaffer, Marketplace Strategist" width="900" height="1080" />
@@ -195,7 +189,7 @@ const faqs = [
           <div><dt>Cohort begins</dt><dd>{COHORT.begins}, <small>at {COHORT.time}</small></dd></div>
           <div><dt>Seats</dt><dd>{COHORT.seats}</dd></div>
         </dl>
-        <div class="cta-pair"><a class="btn" href={APPLY_URL} target="_blank" rel="noopener">Apply to work with me <Fragment set:html={arrow} /></a><a class="text-link alt-link" href={QUIZ_PAGE}>Not ready to apply? Take my mini quiz <Fragment set:html={arrow} /></a></div>
+        <div class="cta-pair"><a class="btn" href={APPLY_URL} target="_blank" rel="noopener">Apply to work with me <Fragment set:html={arrow} /></a></div>
         <p class="fine">Results vary based on individual effort and circumstances.</p>
       </div>
     </div>
@@ -225,38 +219,6 @@ const faqs = [
     </div>
   </section>
 
-  <!-- Quiz -->
-  <section class="band" id="quiz">
-    <div class="wrap">
-      <div class="quiz-card">
-        <div class="quiz-grid">
-          <div class="stack">
-            <p class="eyebrow">Not ready for six months? Start here</p>
-            <h2 class="h-md">Which Daughter Are You?</h2>
-            <hr class="rule" />
-            <p class="italic">Discover your spiritual identity, so you can step into your God-given assignment with confidence.</p>
-            <p>You know you’re called. You know you’re gifted. People already come to you for wisdom, prayer and counsel. But when it’s time to step out and offer a service, you hesitate. It’s not that you have nothing to offer. You have many gifts, but naming what to offer and who to offer it to feels unclear. My mini quiz reveals your Spiritual Daughter Archetype, who you are called to serve and the offers that fit you.</p>
-          </div>
-          <div class="stack">
-            <p class="eyebrow">Your results</p>
-            <ul class="checks">
-              <li><b>Your spiritual identity:</b> which of the three Daughters you are, with a profile that reads like it was written about you.</li>
-              <li><b>Who you’re called to serve:</b> the type of person God has assigned to you.</li>
-              <li><b>What to offer them:</b> five products and services that fit your identity and gifts.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="daughters">
-          {daughters.map(([n, d]) => (<div class="daughter"><h3>{n}</h3><p>{d}</p></div>))}
-        </div>
-        <div class="quiz-cta">
-          <p class="italic">In just a few minutes, you’ll stop guessing at your assignment and start building from your identity.</p>
-          <a class="btn" href={QUIZ_PAGE}>Take the quiz for $7 <Fragment set:html={arrow} /></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- FAQ -->
   <section class="band" id="faq">
     <div class="wrap narrow-wrap">
@@ -281,7 +243,7 @@ const faqs = [
         <p class="eyebrow">The Called Method™ 6-Month Cohort</p>
         <h2>You Were Called to Make Impact and Income</h2>
         <p class="lede">Bring me what you know, along with your spiritual gifts, and let me help you turn it into a coaching offer that attracts the right clients and aligns with God’s call on your life. Registration closes {COHORT.registrationCloses}.</p>
-        <div class="cta-pair"><a class="btn" href={APPLY_URL} target="_blank" rel="noopener">Apply to work with me <Fragment set:html={arrow} /></a><a class="text-link alt-link" href={QUIZ_PAGE}>Not ready to apply? Take my mini quiz <Fragment set:html={arrow} /></a></div>
+        <div class="cta-pair"><a class="btn" href={APPLY_URL} target="_blank" rel="noopener">Apply to work with me <Fragment set:html={arrow} /></a></div>
       </div>
     </div>
   </section>
@@ -338,18 +300,10 @@ const faqs = [
   blockquote { margin: 0; padding-left: 34px; position: relative; font-style: italic; font-size: 17px; color: var(--ink); }
   blockquote::before { content: "”"; position: absolute; left: 0; top: -8px; font-family: var(--display); font-size: 44px; color: var(--pink); font-style: normal; }
 
-  .quiz-card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--line); padding: 64px; display: grid; gap: 48px; }
-  .quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
   .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
   .checks li { padding-left: 34px; position: relative; }
   .checks li::before { content: "✓"; position: absolute; left: 4px; color: var(--pink); font-weight: 700; }
   .checks b { color: var(--ink); }
-  .daughters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .daughter { border-top: 2px solid var(--pink-line); padding-top: 22px; }
-  .daughter h3 { font-family: var(--sans); font-size: 18px; font-weight: 700; }
-  .daughter p { font-size: 13px; color: var(--muted); margin-top: 6px; }
-  .quiz-cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding-top: 32px; border-top: 1px solid #f3d7e6; }
-  .quiz-cta p { max-width: 520px; }
 
   .narrow-wrap { max-width: 840px; }
   .faq details { border-top: 1px solid var(--pink-line); padding-block: 22px; }
@@ -372,13 +326,11 @@ const faqs = [
   .mono { position: absolute; right: 0; bottom: -40px; font-family: var(--display); font-size: 260px; font-weight: 600; color: var(--pink-faint); line-height: 1; pointer-events: none; }
 
   @media (max-width: 900px) {
-    .hero-grid, .two-col, .quiz-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-grid, .two-col { grid-template-columns: 1fr; gap: 40px; }
     .portrait { justify-self: start; width: calc(100% - 28px); max-width: 360px; }
     .grid-3 { grid-template-columns: 1fr 1fr; }
     .phases { grid-template-columns: 1fr 1fr; }
-    .quiz-card { padding: 40px 24px; }
-    .daughters { grid-template-columns: 1fr; gap: 20px; }
-  }
+      }
   @media (max-width: 600px) {
     .opening { padding-block: 64px 40px; }
     .grid-3, .phases { grid-template-columns: 1fr; }

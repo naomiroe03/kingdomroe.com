@@ -29,7 +29,6 @@ export const NAV = [
   { label: 'Method', href: '/#method' },
   { label: 'Cohort', href: '/#cohort' },
   { label: 'Testimonies', href: '/#testimonies' },
-  { label: 'Quiz', href: '/#quiz' },
   { label: 'FAQ', href: '/#faq' },
 ];
 
