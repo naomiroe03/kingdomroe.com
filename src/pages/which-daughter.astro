@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import { QUIZ_CHECKOUT_URL } from '../site';
 
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -26,7 +25,7 @@ const how = ['7 questions', 'Just a few minutes', 'Your results appear instantly
 ---
 <Base
   title="Which Daughter Are You? Mini Quiz | Kingdom Roe Coaching & Consulting"
-  description="Discover your Spiritual Daughter Archetype, who you're called to serve and five services and products that fit your gifts. A $7 mini quiz from Naomi Shaffer."
+  description="Discover your Spiritual Daughter Archetype, who you're called to serve and five services and products that fit your gifts. A free mini quiz from Naomi Shaffer."
 >
   <section class="hero">
     <div class="wrap hero-grid">
@@ -36,9 +35,7 @@ const how = ['7 questions', 'Just a few minutes', 'Your results appear instantly
         <hr class="rule" />
         <p class="lede">Discover your spiritual identity, the people God has called you to serve, and the services and products you were made to offer.</p>
         <div class="buy">
-          {QUIZ_CHECKOUT_URL
-            ? <a class="btn" href={QUIZ_CHECKOUT_URL}>Take the Quiz for $7 <Fragment set:html={arrow} /></a>
-            : <span class="btn off" aria-disabled="true">Coming Soon · $7</span>}
+          <a class="btn" href="/mini-quiz/">Take the Free Quiz <Fragment set:html={arrow} /></a>
         </div>
       </div>
       <div class="product">
@@ -135,11 +132,9 @@ const how = ['7 questions', 'Just a few minutes', 'Your results appear instantly
         </ul>
         <h2>Your Identity Is Not a Small Thing. It Is the Foundation You Step Out On.</h2>
         <p class="lede">Discover who God made you to be, who you’re called to serve and what you were made to offer.</p>
-        <p class="price"><span>The Which Daughter Are You? Mini Quiz</span><b>$7</b></p>
+        <p class="price"><span>The Which Daughter Are You? Mini Quiz</span><b>Free</b></p>
         <div>
-          {QUIZ_CHECKOUT_URL
-            ? <a class="btn" href={QUIZ_CHECKOUT_URL}>Take the Quiz for $7 <Fragment set:html={arrow} /></a>
-            : <span class="btn off" aria-disabled="true">Coming Soon · $7</span>}
+          <a class="btn" href="/mini-quiz/">Take the Free Quiz <Fragment set:html={arrow} /></a>
         </div>
       </div>
     </div>

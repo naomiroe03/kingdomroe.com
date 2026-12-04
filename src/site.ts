@@ -10,7 +10,8 @@ export const QUIZ_CHECKOUT_URL = '';
 // "Take My Quiz" button in the delivery email. kingdomroe.com/mini-quiz sends people to the sales page.
 export const QUIZ_UNLOCKED_URL = 'https://kingdomroe.com/which-daughter-quiz-irwphk9q/';
 
-// The sales page for the mini quiz, here on the website.
+// The landing page for the FREE mini quiz (kingdomroe.com/which-daughter). Its button opens the free quiz at kingdomroe.com/mini-quiz.
+// The 8-Day Shift version of the quiz is QUIZ_UNLOCKED_URL above: it ends with "You're done" and a download button, no offers.
 export const QUIZ_PAGE = '/which-daughter/';
 
 export const EMAIL = 'naomi@kingdomroe.com';
