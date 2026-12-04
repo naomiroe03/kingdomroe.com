@@ -1,91 +1,75 @@
 ---
-// The step between "Join the Cohort" and Stripe. Every box must be checked, and her name and email
-// typed in, before the payment button opens. A copy of what she agreed to is emailed to Naomi.
+// The checkout landing page for the Visible & Launched™ 6-Month Cohort.
+// Naomi sends this link after the 20-minute call. She reads the terms, checks the one box,
+// and then the payment button opens Stripe. A copy of her agreement is emailed to Naomi.
 import Base from '../layouts/Base.astro';
 import { COHORT, EMAIL } from '../site';
 
 const TERMS_VERSION = 'December 4, 2026';
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-const items = [
-  {
-    key: 'Read the terms',
-    title: 'I read the terms',
-    text: 'I have read the full <a href="/terms/#called-method" target="_blank" rel="noopener">Visible &amp; Launched™ Terms</a> and the <a href="/terms/" target="_blank" rel="noopener">Terms of Use</a>, and I understand them.',
-  },
-  {
-    key: 'Payment commitment',
-    title: 'My payment commitment',
-    text: 'This is not a pay-as-you-go program. By joining, I commit to the full investment of ' + COHORT.price + '. If I choose a payment plan, I still owe the full balance, even if I miss sessions or stop taking part.',
-  },
-  {
-    key: 'Klarna and Affirm',
-    title: 'Klarna and Affirm',
-    text: 'If I choose Klarna or Affirm, that loan is between me and that company, and their terms apply. Choosing them does not change my commitment to the program.',
-  },
-  {
-    key: 'Digital products',
-    title: 'Digital products',
-    text: 'I get immediate access to the digital portal and its products when I pay. Because they are digital, they cannot be returned.',
-  },
-  {
-    key: 'Cancellation and refunds',
-    title: 'Cancellation and refunds',
-    text: 'I may cancel within three (3) calendar days of my payment. If I do, twenty-five percent (25%) to forty percent (40%) of what I paid is kept. After 3 days, any refund is at the sole discretion of Naomi Roe LLC. If I cancel, my access to the portal ends within twenty-four (24) hours.',
-  },
-  {
-    key: 'Earnings disclaimer',
-    title: 'Earnings disclaimer',
-    text: 'Any income I earn is based upon my experience, expertise and work ethic. Earning potential and amount is not promised or guaranteed.',
-  },
-  {
-    key: 'Not professional advice',
-    title: 'Coaching, not professional advice',
-    text: 'Coaching is not therapy, counseling, medical care, or legal, financial or tax advice. I am responsible for my own decisions and results.',
-  },
-  {
-    key: 'Content and confidentiality',
-    title: 'Content and confidentiality',
-    text: 'All program materials belong to Naomi Roe LLC. I will not copy, share, sell or teach them. I will keep what other members share confidential and treat everyone with respect.',
-  },
-  {
-    key: 'Mississippi law and electronic signature',
-    title: 'Mississippi law and my signature',
-    text: 'I am at least 18. This agreement is governed by Mississippi law, in the courts of Lowndes County, Mississippi. Checking these boxes and typing my name below is my electronic signature.',
-  },
+// Each section has a bold black heading. Edit the wording here.
+const terms = [
+  ['The Program', `The Visible &amp; Launched™ 6-Month Cohort (the “Program”), built on The Called Method™, is offered by Naomi Roe LLC, doing business as Kingdom Roe Coaching &amp; Consulting. The Program includes live group trainings and co-working labs held by video in our private online community, access to the Kingdom Roe digital portal, and a full year in the private online community. Dates and times may change, and we will let you know as soon as possible if a session must be rescheduled.`],
+  ['Your Investment and Payment Commitment', `The total investment for the Program is ${COHORT.price}. The Program is not a pay-as-you-go program. By enrolling, you commit to the full investment. If you choose a payment plan, the full balance remains due and payable to Naomi Roe LLC, regardless of your attendance, participation or withdrawal from the Program.`],
+  ['Klarna and Affirm', `Klarna and Affirm are independent third-party financing services. If you choose one of them, your loan is between you and that provider and is governed by its terms. Choosing a financing provider does not change your commitment to the Program or the cancellation terms below.`],
+  ['Digital Products and Portal Access', `Upon payment, you receive immediate access to the Kingdom Roe digital portal and the digital products in it. Because digital products can be accessed and downloaded right away, they cannot be returned.`],
+  ['Cancellation Within 3 Days', `You may cancel within three (3) calendar days of your payment date. Because of the immediate access to digital products and the administrative costs of enrollment, a non-refundable portion of twenty-five percent (25%) to forty percent (40%) of the amount paid will be retained by Naomi Roe LLC. Any refund issued will be the amount paid, minus the retained portion.`],
+  ['Cancellation After 3 Days', `After the three (3) day cancellation period, all refunds are at the sole discretion of Naomi Roe LLC. A request for a refund before the Program start date must be made in writing. Naomi Roe LLC will respond by email or schedule a call to review the request. Any approved refund remains subject to the retained portion described above.`],
+  ['Loss of Access', `Upon cancellation, your access to the digital portal and all products in it will end within twenty-four (24) hours.`],
+  ['How to Cancel', `Email <a href="mailto:${EMAIL}">${EMAIL}</a> with “Cancel” in the subject line. Your cancellation date is the date Naomi Roe LLC receives your email.`],
+  ['Earnings Disclaimer', `Any income or earnings you receive is based upon your experience, expertise and work ethic. Earning potential and amount is not promised or guaranteed. Kingdom Roe Coaching &amp; Consulting, Naomi Roe LLC and Naomi Shaffer do not promise that you will earn a specific amount of income, gain a specific number of clients or reach a specific result. Testimonials and examples are the experiences of others and are not a promise of your results.`],
+  ['Coaching, Not Professional Advice', `Coaching is not therapy, counseling, medical care, or legal, financial or tax advice, and it does not replace the advice of a licensed professional. You are responsible for your own decisions, actions and results.`],
+  ['Your Participation', `You agree to attend live sessions or review the replays, complete your faith-performing actions, and take part in the community with honor and respect. Your results depend on the work you put in.`],
+  ['Our Content Belongs to Us', `All Program materials, including teachings, workbooks, templates, recordings, the portal and the names The Called Method™ and Visible &amp; Launched™, belong to Naomi Roe LLC. They are for your personal use only. You may not copy, record, share, sell, teach or create products from them without written permission.`],
+  ['Community and Confidentiality', `Please keep what other members share confidential, and treat everyone with respect. Anyone who is disruptive or disrespectful may be removed from the Program and the community without a refund.`],
+  ['Governing Law', `This agreement is governed by the laws of the State of Mississippi. Any dispute will be brought in the state or federal courts located in or serving Lowndes County, Mississippi. Before filing any claim, you agree to first contact us in writing and allow thirty (30) days to resolve it in good faith.`],
+  ['Entire Agreement', `These terms, your invoice, the terms shown at checkout and the <a href="/terms/" target="_blank" rel="noopener">Terms of Use</a> are the entire agreement between you and Naomi Roe LLC. If any part is found to be invalid, the rest remains in full effect.`],
+  ['Your Electronic Signature', `You confirm that you are at least 18 years old. Checking the box below and typing your name counts as your electronic signature, which Mississippi law recognizes under the Uniform Electronic Transactions Act.`],
 ];
 ---
 <Base
   focused
   noindex
-  title="Your Cohort Agreement | Kingdom Roe"
-  description="Read and agree to the Visible & Launched™ 6-Month Cohort terms before you complete your payment."
+  title="Complete Your Enrollment | Kingdom Roe"
+  description="Complete your enrollment in the Visible & Launched™ 6-Month Cohort."
 >
   <section class="band agree">
     <div class="wrap">
       <div class="card">
         <p class="eyebrow">{COHORT.name}</p>
-        <h1>Before You Join, Please Read and Agree</h1>
+        <h1>Great! I’m So Excited to Get Started With You</h1>
         <hr class="rule" />
-        <p class="lede">Please read each one and check the box. When every box is checked and you type your name and email, your payment button will open.</p>
+        <div class="welcome">
+          <p>Thousands of women have taken the step to anchor themselves in their spiritual identity and birth their true purpose, so they can walk in alignment with the call on their lives. <strong>And now, you are next in that number.</strong></p>
+          <p>I believe women not only have a voice in ministry, but also a seat at the table in the marketplace. I can’t wait to get started with you.</p>
+          <p class="sig">Naomi</p>
+        </div>
+
+        <div class="step">
+          <h2>Before You Complete Your Enrollment</h2>
+          <p>Please take a few quiet moments to carefully read the terms and conditions below. When you reach the end, check the box to confirm that you have read and agree to them. Then your payment button will open.</p>
+        </div>
 
         <form id="agree-form" novalidate>
-          <ol class="items">
-            {items.map((it, i) => (
-              <li>
-                <label class="item">
-                  <input type="checkbox" class="cb" name={it.key} required />
-                  <span class="box" aria-hidden="true"></span>
-                  <span class="copy">
-                    <span class="t">{i + 1}. {it.title}</span>
-                    <span class="d" set:html={it.text}></span>
-                  </span>
-                </label>
-              </li>
-            ))}
-          </ol>
+          <details class="terms" id="terms">
+            <summary>Read the Terms and Conditions <span class="hint">Tap to open</span></summary>
+            <div class="scroll" id="scroll" tabindex="0">
+              {terms.map(([h, body]) => (
+                <section>
+                  <h3>{h}</h3>
+                  <p set:html={body}></p>
+                </section>
+              ))}
+              <p class="end">End of the terms and conditions. Last updated {TERMS_VERSION}.</p>
+            </div>
+          </details>
 
-          <p class="count" id="count" aria-live="polite">0 of {items.length} checked</p>
+          <label class="agreebox" id="agreebox">
+            <input type="checkbox" id="cb" disabled />
+            <span>I have read and agree to the Visible &amp; Launched™ Terms and Conditions, including the Earnings Disclaimer.</span>
+          </label>
+          <p class="note" id="cbnote">Open the terms and read to the end to check the box.</p>
 
           <div class="fields">
             <label>Your full legal name<input type="text" id="f-name" autocomplete="name" required /></label>
@@ -93,36 +77,47 @@ const items = [
           </div>
           <input type="text" id="f-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-          <button type="submit" class="btn off" id="go" aria-disabled="true">I Agree. Continue to Payment <Fragment set:html={arrow} /></button>
-          <p class="note" id="note">Check every box and type your name and email to continue.</p>
+          <button type="submit" class="btn off" id="go" aria-disabled="true">Complete My Payment <Fragment set:html={arrow} /></button>
+          <p class="note" id="note">Check the box and type your name and email to continue.</p>
         </form>
-        <p class="fine">Terms last updated {TERMS_VERSION}. Questions first? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+        <p class="fine">Your payment is completed securely through Stripe. Questions first? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
       </div>
     </div>
   </section>
 </Base>
 
-<script is:inline define:vars={{ payUrl: COHORT.open && COHORT.url ? COHORT.url : '/cohort-full/', recordUrl: `https://formsubmit.co/ajax/${EMAIL}`, version: TERMS_VERSION, total: items.length }}>
+<script is:inline define:vars={{ payUrl: COHORT.open && COHORT.url ? COHORT.url : '/cohort-full/', recordUrl: `https://formsubmit.co/ajax/${EMAIL}`, version: TERMS_VERSION }}>
   (function () {
     var form = document.getElementById('agree-form');
-    var boxes = [].slice.call(form.querySelectorAll('.cb'));
+    var terms = document.getElementById('terms');
+    var scroll = document.getElementById('scroll');
+    var cb = document.getElementById('cb');
+    var cbnote = document.getElementById('cbnote');
     var nameEl = document.getElementById('f-name');
     var emailEl = document.getElementById('f-email');
     var go = document.getElementById('go');
     var note = document.getElementById('note');
-    var count = document.getElementById('count');
     var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
 
+    // The box unlocks once she has opened the terms and scrolled to the end.
+    function checkEnd() {
+      if (!terms.open || !cb.disabled) return;
+      if (scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 24) {
+        cb.disabled = false;
+        cbnote.textContent = 'Thank you for reading. You may now check the box.';
+      }
+    }
+    terms.addEventListener('toggle', function () { if (terms.open) setTimeout(checkEnd, 50); });
+    scroll.addEventListener('scroll', checkEnd);
+
     function ready() {
-      var n = boxes.filter(function (b) { return b.checked; }).length;
-      count.textContent = n + ' of ' + total + ' checked';
-      var ok = n === total && nameEl.value.trim().length > 1 && emailOk(emailEl.value.trim());
+      var ok = cb.checked && nameEl.value.trim().length > 1 && emailOk(emailEl.value.trim());
       go.classList.toggle('off', !ok);
       go.setAttribute('aria-disabled', ok ? 'false' : 'true');
-      note.textContent = ok ? 'Thank you. You may continue to your secure payment.' : 'Check every box and type your name and email to continue.';
+      note.textContent = ok ? 'Thank you. You may now complete your payment.' : 'Check the box and type your name and email to continue.';
       return ok;
     }
-    boxes.forEach(function (b) { b.addEventListener('change', ready); });
+    cb.addEventListener('change', ready);
     nameEl.addEventListener('input', ready);
     emailEl.addEventListener('input', ready);
     ready();
@@ -142,14 +137,13 @@ const items = [
         email: email,
         'Agreed on': when,
         'Terms version': version,
+        'Read to the end and checked the box': 'Yes: I have read and agree to the Visible & Launched Terms and Conditions, including the Earnings Disclaimer.',
       };
-      boxes.forEach(function (b) { data['Agreed: ' + b.name] = 'Yes'; });
-
       var dest = payUrl;
       if (/^https:\/\/buy\.stripe\.com\//.test(payUrl)) dest += (payUrl.indexOf('?') < 0 ? '?' : '&') + 'prefilled_email=' + encodeURIComponent(email);
       var done = false;
       function leave() { if (!done) { done = true; window.location.href = dest; } }
-      setTimeout(leave, 4000); // never keep her waiting if the record is slow
+      setTimeout(leave, 4000);
       fetch(recordUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
         .then(leave, leave);
     });
@@ -158,36 +152,47 @@ const items = [
 
 <style>
   .agree { padding-block: 72px 96px; }
-  .card { max-width: 780px; margin: 0 auto; background: var(--white); border-radius: var(--radius); border-top: 6px solid var(--pink); box-shadow: 0 10px 40px rgba(40, 15, 10, .06); padding: 48px 28px; display: grid; gap: 18px; }
-  .card > .eyebrow, .card > h1, .card > .rule, .card > .lede { text-align: center; justify-self: center; }
-  .card h1 { font-size: clamp(30px, 4.4vw, 44px); max-width: 640px; }
-  .card .lede { max-width: 600px; }
-  form { display: grid; gap: 18px; margin-top: 8px; }
-  .items { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  .item { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 14px; align-items: start; padding: 18px 18px; border: 1px solid var(--pink-line); border-radius: 14px; cursor: pointer; transition: background .2s, border-color .2s; }
-  .item:hover { background: #fdf6fa; }
-  .cb { position: absolute; opacity: 0; width: 28px; height: 28px; margin: 0; left: 18px; top: 18px; cursor: pointer; }
-  .box { width: 28px; height: 28px; border: 2px solid var(--pink); border-radius: 8px; display: grid; place-items: center; background: #fff; }
-  .cb:checked + .box { background: var(--pink); }
-  .cb:checked + .box::after { content: ''; width: 8px; height: 14px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-1px, -1px); }
-  .cb:focus-visible + .box { outline: 3px solid var(--pink-deep); outline-offset: 2px; }
-  .item:has(.cb:checked) { background: #fdf6fa; border-color: var(--pink); }
-  .copy { display: grid; gap: 4px; }
-  .t { font-weight: 600; color: var(--ink); font-size: 16px; }
-  .d { font-size: 15px; line-height: 1.6; color: var(--muted); }
-  .d a { color: var(--pink-deep); }
-  .count { text-align: center; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pink-deep); }
+  .card { max-width: 780px; margin: 0 auto; background: var(--white); border-radius: var(--radius); border-top: 6px solid var(--pink); box-shadow: 0 10px 40px rgba(40, 15, 10, .06); padding: 52px 32px; display: grid; gap: 20px; }
+  .card > .eyebrow, .card > h1, .card > .rule { text-align: center; justify-self: center; }
+  .card h1 { font-size: clamp(32px, 4.6vw, 48px); max-width: 640px; }
+  .welcome { display: grid; gap: 14px; max-width: 620px; justify-self: center; text-align: center; font-size: 18px; line-height: 1.7; }
+  .welcome strong { color: #111; }
+  .sig { font-family: var(--display); font-size: 24px; }
+  .step { border-top: 1px solid var(--pink-line); padding-top: 26px; display: grid; gap: 10px; }
+  .step h2 { font-size: clamp(24px, 3.2vw, 30px); color: #111; }
+  .step p { color: #333; }
+  form { display: grid; gap: 16px; }
+  .terms { border: 1px solid #222; border-radius: 10px; background: #fff; }
+  .terms summary { cursor: pointer; list-style: none; padding: 16px 18px; font-weight: 700; color: #111; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .terms summary::-webkit-details-marker { display: none; }
+  .terms summary::after { content: '+'; font-size: 22px; font-weight: 400; line-height: 1; }
+  .terms[open] summary::after { content: '−'; }
+  .terms[open] .hint { display: none; }
+  .hint { font-weight: 400; font-size: 13px; color: #555; margin-left: auto; }
+  .scroll { max-height: 420px; overflow-y: auto; padding: 4px 18px 18px; border-top: 1px solid #ddd; color: #222; }
+  .scroll section { padding-top: 16px; }
+  .scroll h3 { font-family: inherit; font-size: 16px; font-weight: 700; color: #000; margin-bottom: 6px; }
+  .scroll p { font-size: 15px; line-height: 1.65; color: #222; }
+  .scroll a { color: #000; }
+  .end { margin-top: 18px; font-size: 13px !important; color: #555 !important; font-style: italic; }
+  .agreebox { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; color: #111; cursor: pointer; }
+  .agreebox input { width: 20px; height: 20px; margin: 3px 0 0; flex: none; accent-color: #111; cursor: pointer; }
+  .agreebox input:disabled { cursor: not-allowed; }
+  .agreebox input:disabled + span { color: #888; }
   .fields { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
-  .fields label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; color: var(--ink); }
-  .fields input { font: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid var(--pink-line); border-radius: 10px; background: #fff; }
-  .fields input:focus { outline: 2px solid var(--pink); border-color: var(--pink); }
+  .fields label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: #111; }
+  .fields input { font: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid #bbb; border-radius: 8px; background: #fff; }
+  .fields input:focus { outline: 2px solid #111; border-color: #111; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
   #go { justify-self: center; font: inherit; font-size: 16px; font-weight: 500; }
-  .note { text-align: center; font-size: 14px; color: var(--muted); }
+  .note { font-size: 14px; color: #555; }
+  #note { text-align: center; }
   .fine { text-align: center; font-size: 12px; color: var(--muted); }
   .fine a { color: var(--pink-deep); }
   @media (max-width: 600px) {
+    .card { padding: 44px 20px; }
     .fields { grid-template-columns: 1fr; }
-    #go { width: 100%; justify-content: center; padding-inline: 20px; }
+    #go { width: 100%; justify-content: center; }
+    .welcome { font-size: 17px; }
   }
 </style>
