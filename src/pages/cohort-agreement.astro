@@ -1,0 +1,193 @@
+---
+// The step between "Join the Cohort" and Stripe. Every box must be checked, and her name and email
+// typed in, before the payment button opens. A copy of what she agreed to is emailed to Naomi.
+import Base from '../layouts/Base.astro';
+import { COHORT, EMAIL } from '../site';
+
+const TERMS_VERSION = 'December 4, 2026';
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+const items = [
+  {
+    key: 'Read the terms',
+    title: 'I read the terms',
+    text: 'I have read the full <a href="/terms/#called-method" target="_blank" rel="noopener">Visible &amp; Launched™ Terms</a> and the <a href="/terms/" target="_blank" rel="noopener">Terms of Use</a>, and I understand them.',
+  },
+  {
+    key: 'Payment commitment',
+    title: 'My payment commitment',
+    text: 'This is not a pay-as-you-go program. By joining, I commit to the full investment of ' + COHORT.price + '. If I choose a payment plan, I still owe the full balance, even if I miss sessions or stop taking part.',
+  },
+  {
+    key: 'Klarna and Affirm',
+    title: 'Klarna and Affirm',
+    text: 'If I choose Klarna or Affirm, that loan is between me and that company, and their terms apply. Choosing them does not change my commitment to the program.',
+  },
+  {
+    key: 'Digital products',
+    title: 'Digital products',
+    text: 'I get immediate access to the digital portal and its products when I pay. Because they are digital, they cannot be returned.',
+  },
+  {
+    key: 'Cancellation and refunds',
+    title: 'Cancellation and refunds',
+    text: 'I may cancel within three (3) calendar days of my payment. If I do, twenty-five percent (25%) to forty percent (40%) of what I paid is kept. After 3 days, any refund is at the sole discretion of Naomi Roe LLC. If I cancel, my access to the portal ends within twenty-four (24) hours.',
+  },
+  {
+    key: 'Earnings disclaimer',
+    title: 'Earnings disclaimer',
+    text: 'Any income I earn is based upon my experience, expertise and work ethic. Earning potential and amount is not promised or guaranteed.',
+  },
+  {
+    key: 'Not professional advice',
+    title: 'Coaching, not professional advice',
+    text: 'Coaching is not therapy, counseling, medical care, or legal, financial or tax advice. I am responsible for my own decisions and results.',
+  },
+  {
+    key: 'Content and confidentiality',
+    title: 'Content and confidentiality',
+    text: 'All program materials belong to Naomi Roe LLC. I will not copy, share, sell or teach them. I will keep what other members share confidential and treat everyone with respect.',
+  },
+  {
+    key: 'Mississippi law and electronic signature',
+    title: 'Mississippi law and my signature',
+    text: 'I am at least 18. This agreement is governed by Mississippi law, in the courts of Lowndes County, Mississippi. Checking these boxes and typing my name below is my electronic signature.',
+  },
+];
+---
+<Base
+  focused
+  noindex
+  title="Your Cohort Agreement | Kingdom Roe"
+  description="Read and agree to the Visible & Launched™ 6-Month Cohort terms before you complete your payment."
+>
+  <section class="band agree">
+    <div class="wrap">
+      <div class="card">
+        <p class="eyebrow">{COHORT.name}</p>
+        <h1>Before You Join, Please Read and Agree</h1>
+        <hr class="rule" />
+        <p class="lede">Please read each one and check the box. When every box is checked and you type your name and email, your payment button will open.</p>
+
+        <form id="agree-form" novalidate>
+          <ol class="items">
+            {items.map((it, i) => (
+              <li>
+                <label class="item">
+                  <input type="checkbox" class="cb" name={it.key} required />
+                  <span class="box" aria-hidden="true"></span>
+                  <span class="copy">
+                    <span class="t">{i + 1}. {it.title}</span>
+                    <span class="d" set:html={it.text}></span>
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ol>
+
+          <p class="count" id="count" aria-live="polite">0 of {items.length} checked</p>
+
+          <div class="fields">
+            <label>Your full legal name<input type="text" id="f-name" autocomplete="name" required /></label>
+            <label>Your email<input type="email" id="f-email" autocomplete="email" required /></label>
+          </div>
+          <input type="text" id="f-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <button type="submit" class="btn off" id="go" aria-disabled="true">I Agree. Continue to Payment <Fragment set:html={arrow} /></button>
+          <p class="note" id="note">Check every box and type your name and email to continue.</p>
+        </form>
+        <p class="fine">Terms last updated {TERMS_VERSION}. Questions first? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ payUrl: COHORT.open && COHORT.url ? COHORT.url : '/cohort-full/', recordUrl: `https://formsubmit.co/ajax/${EMAIL}`, version: TERMS_VERSION, total: items.length }}>
+  (function () {
+    var form = document.getElementById('agree-form');
+    var boxes = [].slice.call(form.querySelectorAll('.cb'));
+    var nameEl = document.getElementById('f-name');
+    var emailEl = document.getElementById('f-email');
+    var go = document.getElementById('go');
+    var note = document.getElementById('note');
+    var count = document.getElementById('count');
+    var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
+
+    function ready() {
+      var n = boxes.filter(function (b) { return b.checked; }).length;
+      count.textContent = n + ' of ' + total + ' checked';
+      var ok = n === total && nameEl.value.trim().length > 1 && emailOk(emailEl.value.trim());
+      go.classList.toggle('off', !ok);
+      go.setAttribute('aria-disabled', ok ? 'false' : 'true');
+      note.textContent = ok ? 'Thank you. You may continue to your secure payment.' : 'Check every box and type your name and email to continue.';
+      return ok;
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', ready); });
+    nameEl.addEventListener('input', ready);
+    emailEl.addEventListener('input', ready);
+    ready();
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!ready() || document.getElementById('f-hp').value) return;
+      go.classList.add('off');
+      note.textContent = 'One moment. Opening your secure payment...';
+      var name = nameEl.value.trim(), email = emailEl.value.trim();
+      var when = new Date().toLocaleString('en-US', { timeZone: 'America/Chicago', dateStyle: 'long', timeStyle: 'short' }) + ' Central';
+      var data = {
+        _subject: 'Cohort Agreement Signed: ' + name,
+        _template: 'table',
+        _captcha: 'false',
+        'Full legal name': name,
+        email: email,
+        'Agreed on': when,
+        'Terms version': version,
+      };
+      boxes.forEach(function (b) { data['Agreed: ' + b.name] = 'Yes'; });
+
+      var dest = payUrl;
+      if (/^https:\/\/buy\.stripe\.com\//.test(payUrl)) dest += (payUrl.indexOf('?') < 0 ? '?' : '&') + 'prefilled_email=' + encodeURIComponent(email);
+      var done = false;
+      function leave() { if (!done) { done = true; window.location.href = dest; } }
+      setTimeout(leave, 4000); // never keep her waiting if the record is slow
+      fetch(recordUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+        .then(leave, leave);
+    });
+  })();
+</script>
+
+<style>
+  .agree { padding-block: 72px 96px; }
+  .card { max-width: 780px; margin: 0 auto; background: var(--white); border-radius: var(--radius); border-top: 6px solid var(--pink); box-shadow: 0 10px 40px rgba(40, 15, 10, .06); padding: 48px 28px; display: grid; gap: 18px; }
+  .card > .eyebrow, .card > h1, .card > .rule, .card > .lede { text-align: center; justify-self: center; }
+  .card h1 { font-size: clamp(30px, 4.4vw, 44px); max-width: 640px; }
+  .card .lede { max-width: 600px; }
+  form { display: grid; gap: 18px; margin-top: 8px; }
+  .items { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .item { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 14px; align-items: start; padding: 18px 18px; border: 1px solid var(--pink-line); border-radius: 14px; cursor: pointer; transition: background .2s, border-color .2s; }
+  .item:hover { background: #fdf6fa; }
+  .cb { position: absolute; opacity: 0; width: 28px; height: 28px; margin: 0; left: 18px; top: 18px; cursor: pointer; }
+  .box { width: 28px; height: 28px; border: 2px solid var(--pink); border-radius: 8px; display: grid; place-items: center; background: #fff; }
+  .cb:checked + .box { background: var(--pink); }
+  .cb:checked + .box::after { content: ''; width: 8px; height: 14px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-1px, -1px); }
+  .cb:focus-visible + .box { outline: 3px solid var(--pink-deep); outline-offset: 2px; }
+  .item:has(.cb:checked) { background: #fdf6fa; border-color: var(--pink); }
+  .copy { display: grid; gap: 4px; }
+  .t { font-weight: 600; color: var(--ink); font-size: 16px; }
+  .d { font-size: 15px; line-height: 1.6; color: var(--muted); }
+  .d a { color: var(--pink-deep); }
+  .count { text-align: center; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pink-deep); }
+  .fields { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+  .fields label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; color: var(--ink); }
+  .fields input { font: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid var(--pink-line); border-radius: 10px; background: #fff; }
+  .fields input:focus { outline: 2px solid var(--pink); border-color: var(--pink); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  #go { justify-self: center; font: inherit; font-size: 16px; font-weight: 500; }
+  .note { text-align: center; font-size: 14px; color: var(--muted); }
+  .fine { text-align: center; font-size: 12px; color: var(--muted); }
+  .fine a { color: var(--pink-deep); }
+  @media (max-width: 600px) {
+    .fields { grid-template-columns: 1fr; }
+    #go { width: 100%; justify-content: center; padding-inline: 20px; }
+  }
+</style>

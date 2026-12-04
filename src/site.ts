@@ -37,7 +37,7 @@ export const COHORT = {
   time: '5:00 PM Central',
   seats: 'An intimate cohort of no more than 12 women',
   price: '$5,997',
-  // OPEN or CLOSED. true: the Join buttons on kingdomroe.com/visible-and-launched go to Stripe.
+  // OPEN or CLOSED. true: the Join buttons go to kingdomroe.com/cohort-agreement, then Stripe.
   // false: they go to kingdomroe.com/cohort-full. Stripe also turns the link off by itself after 12 sales.
   open: true,
   // The Stripe payment link for the cohort ($5,997, Naomi Roe Coaching Materials account).

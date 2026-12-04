@@ -6,7 +6,8 @@ import { COHORT, APPLY_URL } from '../site';
 
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-const joinHref = COHORT.open && COHORT.url ? COHORT.url : '/cohort-full/';
+// Join goes to the agreement page first. Every box must be checked there before Stripe opens.
+const joinHref = COHORT.open && COHORT.url ? '/cohort-agreement/' : '/cohort-full/';
 const joinLabel = COHORT.open ? 'Join the Cohort' : 'See the Next Start Date';
 
 const questions = [
