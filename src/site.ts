@@ -36,12 +36,12 @@ export const COHORT = {
   begins: 'Tuesday, January 12, 2027',
   time: '5:00 PM Central',
   seats: 'An intimate cohort of no more than 12 women',
-  price: '$5,997',
+  price: '$3,997',
   // OPEN or CLOSED. true: the Join buttons go to kingdomroe.com/cohort-agreement, then Stripe.
   // false: they go to kingdomroe.com/cohort-full. Stripe also turns the link off by itself after 12 sales.
   open: true,
-  // The Stripe payment link for the cohort ($5,997, Naomi Roe Coaching Materials account).
-  url: 'https://buy.stripe.com/eVqdR9cgbeWs9Gd07bgrS0n',
+  // The Stripe payment link for the cohort ($3,997, Naomi Roe Coaching Materials account).
+  url: 'https://buy.stripe.com/aFabJ1eoj9C87y53jngrS0o',
   // The next start date shown on the Cohort Full page.
   next: 'Monday, July 12, 2027',
   // The Flodesk opt-in link for "Remind me when enrollment opens". While empty, the button opens an email to Naomi.
