@@ -82,58 +82,50 @@ Help [hyper-specific person] go from [exact pain] to [tangible outcome] using [m
 
 Rate my niche for clarity, demand and short-form content potential.`;
 
-const problemPrompt = `You are a content writer for faith-based coaches and consultants. Help me write 20 pieces of problem-driven content from the questions the woman I serve is asking.
+const problemPrompt = `You are a content strategist for faith-based coaches and consultants. Using my niche statement and the questions my ideal client is asking, create 20 problem-solving content ideas I can turn into my own videos and posts.
 
-My name and why she can trust me: [YOUR NAME, PLUS YEARS OF EXPERIENCE, YOUR ROLE OR A RESULT YOU'VE HELPED SOMEONE GET]
+Do not write full scripts. Write the hook for me. Then tell me what to share in the value section, with blanks I can fill in with my own story.
+
 My niche statement: [PASTE YOUR NICHE STATEMENT]
-The woman I serve: [DESCRIBE HER IN 2 OR 3 SENTENCES: WHO SHE IS, WHAT SHE IS STRUGGLING WITH, AND WHAT SHE WANTS]
+My ideal client: [DESCRIBE HER IN 2 OR 3 SENTENCES: WHO SHE IS, WHAT SHE IS STRUGGLING WITH, AND WHAT SHE WANTS]
 Her questions: [PASTE YOUR QUESTIONS FROM DAY 2]
 
-Write 20 pieces of problem-driven content. Each piece speaks to something she is struggling with right now, so she feels seen and understood.
+Create 10 video ideas (for TikTok, Instagram Reels or Facebook Reels) and 10 written post ideas (for Facebook).
 
-Use my video formula for every piece:
-1. Hook: one sentence for the first 3 seconds that names her problem and grabs her attention.
-2. Authority: one sentence with my name and why she can trust me.
-3. Value: solve her problem, give her one tip in 2 or 3 simple steps, or share one surprising truth and what it means for her.
-4. Call to action: one simple step, like "Follow me for more," "Comment YES," or "Send me a message."
-
-For each piece, give me:
-- The number and the question it answers
-- The hook, authority, value and call to action
-- On-screen text: the hook in 8 words or less
-- A short caption for the post
+Use this layout for every idea:
+#[number] · Problem-Solving · [Video or Written Facebook Post]
+Question it answers: [one of her questions]
+Hook: [write the exact hook: one sentence that names her problem and stops her from scrolling]
+Value: [tell me what to share, with blanks for my own story. For example: "Here's where you share a short, relatable story about a time you ___. Then share the one thing that helped: ___."]
+Call to action: Follow this page for more.
 
 Rules:
-- Write the way I talk: warm, clear, faith-filled and confident.
-- Each video script should take 30 to 60 seconds to say out loud.
-- Use simple words. Speak to one woman, not a crowd.
+- Write each hook the way I talk: warm, clear and confident.
+- Keep each value section to 2 or 3 sentences of guidance with blanks I can fill in. Do not write the story for me.
+- Every call to action must be exactly: Follow this page for more.
 - Do not promise income or specific results.`;
 
-const desirePrompt = `You are a content writer for faith-based coaches and consultants. Help me write 20 pieces of desire-driven content from the questions the woman I serve is asking.
+const desirePrompt = `You are a content strategist for faith-based coaches and consultants. Using my niche statement and the questions my ideal client is asking, create 20 desire-driven content ideas I can turn into my own videos and posts.
 
-My name and why she can trust me: [YOUR NAME, PLUS YEARS OF EXPERIENCE, YOUR ROLE OR A RESULT YOU'VE HELPED SOMEONE GET]
+Do not write full scripts. Write the hook for me. Then tell me what to share in the value section, with blanks I can fill in with my own story.
+
 My niche statement: [PASTE YOUR NICHE STATEMENT]
-The woman I serve: [DESCRIBE HER IN 2 OR 3 SENTENCES: WHO SHE IS, WHAT SHE IS STRUGGLING WITH, AND WHAT SHE WANTS]
+My ideal client: [DESCRIBE HER IN 2 OR 3 SENTENCES: WHO SHE IS, WHAT SHE IS STRUGGLING WITH, AND WHAT SHE WANTS]
 Her questions: [PASTE YOUR QUESTIONS FROM DAY 2]
 
-Write 20 pieces of desire-driven content. Each piece speaks to what she wants and is praying for, so she can see what is possible and feels hope.
+Create 10 video ideas (for TikTok, Instagram Reels or Facebook Reels) and 10 written post ideas (for Facebook).
 
-Use my video formula for every piece:
-1. Hook: one sentence for the first 3 seconds that paints the life she wants and grabs her attention.
-2. Authority: one sentence with my name and why she can trust me.
-3. Value: show her one step toward what she wants, give her one tip in 2 or 3 simple steps, or share one truth that gives her hope.
-4. Call to action: one simple step, like "Follow me for more," "Comment YES," or "Send me a message."
-
-For each piece, give me:
-- The number and the question it answers
-- The hook, authority, value and call to action
-- On-screen text: the hook in 8 words or less
-- A short caption for the post
+Use this layout for every idea:
+#[number] · Desire-Driven · [Video or Written Facebook Post]
+Question it answers: [one of her questions]
+Hook: [write the exact hook: one sentence that paints the life she wants and stops her from scrolling]
+Value: [tell me what to share, with blanks for my own story. For example: "Here's where you share a short, relatable story about a time you ___. Then share what changed once you got there: ___."]
+Call to action: Follow this page for more.
 
 Rules:
-- Write the way I talk: warm, clear, faith-filled and confident.
-- Each video script should take 30 to 60 seconds to say out loud.
-- Use simple words. Speak to one woman, not a crowd.
+- Write each hook the way I talk: warm, clear and confident.
+- Keep each value section to 2 or 3 sentences of guidance with blanks I can fill in. Do not write the story for me.
+- Every call to action must be exactly: Follow this page for more.
 - Do not promise income or specific results.`;
 
 const introPost = `1. Hook: "If you're a [WHO YOU SERVE] who [HER STRUGGLE], this page is for you."
@@ -278,36 +270,36 @@ ${idealExample}` },
   {
     title: 'Say It With Purpose',
     date: 'Saturday, December 5', kind: 'class',
-    why: 'Tonight you learn why your niche gives you confidence, how it works for every post you make, and how to convey the right message, whether it is a written post on Facebook or a video on TikTok. You will create 20 problem-driven pieces of content, keep your best 10, and post your introduction video.',
+    why: 'Tonight you learn why your niche gives you confidence, how it works for every post you make, and how to convey the right message, whether it is a written post on Facebook or a video on TikTok. You will create 20 problem-solving content ideas, keep your best 10, and post your introduction video.',
     steps: [
       'Join tonight’s class at 5:00 PM Central. Bring your quiz results and your 25 questions.',
       'Learn how your niche builds your confidence and works for your content.',
       'Use the Niche Statement Prompt to write your ideal client profile and your hyper-specific niche statement.',
       'Learn how to convey the right message in a written post on Facebook and in a video on TikTok.',
       'Learn the video formula: Hook, Authority, Value, Call to Action.',
-      'Use Prompt 4 to create 20 problem-driven pieces of content. Then pick the 10 you will use.',
+      'Use Prompt 4 to create 20 problem-solving content ideas: 10 videos and 10 written Facebook posts. Then pick the 10 you will use, and fill in the value with your own story.',
       'Write your “Hi, my name is” introduction post with the formula below. Practice it in class, and post it tonight on TikTok, Instagram or Facebook.',
     ],
     prompts: [
       { name: 'Niche Statement Prompt', text: nicheStatementPrompt, note: 'If you didn’t take the quiz, describe who you’re called to serve in one sentence. Example niche statement: “I help owners of small cleaning companies go from late-night bookkeeping and tax-season panic to clean monthly books and confident money decisions, using my 30-Minute Monthly Money Check-In.”' },
-      { name: 'Prompt 4: 20 Problem-Driven Pieces', text: problemPrompt, note: 'Problem-driven content speaks to what she is struggling with right now, so she feels understood. Example: “If you’re still doing your books at 11 o’clock at night, this is for you. I’m Monica, a bookkeeper with 12 years of experience helping small cleaning companies get organized. Stop waiting until the end of the year. Try this: 1. Open a separate bank account just for your business. 2. Pick one day each month to match your receipts to your bank statement. 3. Set a 30-minute timer, and stop when it goes off. Small and steady beats a tax-season panic. Follow me for more simple money tips for your business.”' },
+      { name: 'Prompt 4: 20 Problem-Solving Content Ideas', text: problemPrompt, note: 'Problem-solving content speaks to what she is struggling with right now, so she feels understood.\n\nVideo example:\n#1 · Problem-Solving · Video\nQuestion it answers: “How do I stop falling behind on my books?”\nHook: “If you’re still doing your books at 11 o’clock at night, this is for you.”\nValue: Here’s where you share a short, relatable story about a time you or a client fell behind on the books, like ___. Then share the one habit that changed it: ___.\nCall to action: Follow this page for more.\n\nWritten Facebook post example:\n#2 · Problem-Solving · Written Facebook Post\nQuestion it answers: “Do I really need a separate bank account for my business?”\nHook: “One of my clients mixed her business and personal money for 3 years. Here’s what it cost her.”\nValue: Here’s where you tell the short story of what happened when ___ (for example, at tax time). Then share what you’d tell her to do first: ___.\nCall to action: Follow this page for more.' },
       { name: 'Your “Hi, My Name Is” Introduction Post', text: introPost, note: 'Example: “If you own a cleaning company and you’re still doing your books late at night, this page is for you. Hi, my name is Monica, and I help owners of small cleaning companies get their books organized so they can make money decisions with confidence. I’ve been a bookkeeper for 12 years, and I’ve helped dozens of business owners clean up their books before tax season. On this page, I share simple money tips you can use in 30 minutes a month. Follow me so you don’t miss them.”' },
     ],
     howto: [talking],
-    homework: ['A screenshot of the 10 problem-driven pieces you picked', 'The link to your “Hi, my name is” video you posted tonight'],
+    homework: ['A screenshot of the 10 problem-solving content ideas you picked', 'The link to your “Hi, my name is” video you posted tonight'],
   },
   {
     title: 'Twenty Pieces Strong',
     date: 'Sunday, December 6', kind: 'fpa',
-    why: 'Last night you kept 10 problem-driven pieces. Today you create 20 desire-driven pieces and keep your best 10. That gives you 20 pieces of content ready to use. You also get to see the three kinds of videos you can make with them.',
+    why: 'Last night you kept 10 problem-solving content ideas. Today you create 20 desire-driven content ideas and keep your best 10. That gives you 20 content ideas ready to use. You also get to see the three kinds of videos you can make with them.',
     steps: [
-      'Use Prompt 5 to create 20 desire-driven pieces of content.',
-      'Pick the 10 you will use. With your 10 problem-driven pieces from Day 4, you now have 20.',
+      'Use Prompt 5 to create 20 desire-driven content ideas: 10 videos and 10 written Facebook posts.',
+      'Pick the 10 you will use, and fill in the value with your own story. With your 10 problem-solving ideas from Day 4, you now have 20.',
       'Look at the three kinds of videos below: talking head videos, B-roll videos and carousel posts. Think about which of your 20 pieces fits each one.',
     ],
-    prompts: [{ name: 'Prompt 5: 20 Desire-Driven Pieces', text: desirePrompt, note: 'Desire-driven content speaks to what she wants, so she feels hope. Example: “Imagine walking into tax season calm, because your books are already done. I’m Monica, a bookkeeper with 12 years of experience helping small cleaning companies get organized. That peace isn’t only for big companies with an accountant on staff. It starts with 30 minutes a month. When you check your numbers monthly, you always know what you made, what you spent and what you can pay yourself. Comment READY if you want to know your numbers this month.”' }],
+    prompts: [{ name: 'Prompt 5: 20 Desire-Driven Content Ideas', text: desirePrompt, note: 'Desire-driven content speaks to what she wants, so she feels hope.\n\nVideo example:\n#1 · Desire-Driven · Video\nQuestion it answers: “Will tax season ever stop stressing me out?”\nHook: “Imagine walking into tax season calm, because your books are already done.”\nValue: Here’s where you share a short, relatable story about a time you or a client felt that calm, like ___. Then share what changed once you got there: ___.\nCall to action: Follow this page for more.\n\nWritten Facebook post example:\n#2 · Desire-Driven · Written Facebook Post\nQuestion it answers: “How do I know what I can pay myself?”\nHook: “The first month my client paid herself on purpose, she called me in tears.”\nValue: Here’s where you tell the short story of a client who ___. Then share what made the difference: ___.\nCall to action: Follow this page for more.' }],
     styles: true,
-    homework: ['A screenshot of the 10 desire-driven pieces you picked'],
+    homework: ['A screenshot of the 10 desire-driven content ideas you picked'],
   },
   {
     title: 'Show Up Without Saying a Word',
