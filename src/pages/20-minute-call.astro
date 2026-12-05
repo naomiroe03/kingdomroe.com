@@ -1,5 +1,5 @@
 ---
-// 20-minute call landing page. Short summary, who it is for, what they get, then one large booking button.
+// 20-minute call landing page. Short summary, who it is for, the 4 phase promises, then one large booking button.
 import Base from '../layouts/Base.astro';
 
 const CALL_URL = 'https://calendly.com/kingdomroe/new-meeting-1';
@@ -13,20 +13,6 @@ const ready = [
   'You are ready to be coached for greater.',
 ];
 
-const assessment = [
-  'Discover your Spiritual Daughter Archetype.',
-  'Receive a list of the spiritual gifts and skills that match your archetype.',
-  'Know the difference between your crisis self and your higher self.',
-  'Discover your areas of strength and the areas where you need to grow.',
-  'Uncover the zone of genius you may not have realized you had.',
-  'Learn your marketplace path.',
-  'Learn which offers best fit your archetype.',
-  'Find your marketplace match.',
-  'Get a clear picture of who you are called to serve.',
-  'Understand which social media platforms work best for your archetype.',
-  'Have your assessment explained to you in a one-on-one session with Naomi.',
-  'Receive your personalized Offer Overview PDF.',
-];
 
 const phases = [
   ['Phase 1', 'Identity', 'You will walk in confidence, knowing exactly who you are as a daughter of God. You will be anchored in your spiritual identity, clear on your gifts and your story, and free from second-guessing the call on your life.'],
@@ -64,20 +50,8 @@ const phases = [
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="section-head center">
-        <p class="eyebrow">What you will receive</p>
-        <h2>Inside the Full Assessment, You Will:</h2>
-        <hr class="rule" />
-      </div>
-      <ol class="assess">
-        {assessment.map((t, i) => <li><span class="n">{i + 1}</span><p>{t}</p></li>)}
-      </ol>
-    </div>
-  </section>
 
-  <section class="band white">
+  <section class="band">
     <div class="wrap">
       <div class="section-head center">
         <p class="eyebrow">The Called Method™</p>
@@ -92,7 +66,7 @@ const phases = [
     </div>
   </section>
 
-  <section class="band final">
+  <section class="band white final">
     <div class="wrap center final-inner">
       <h2>Are You Ready to Be Coached for Greater?</h2>
       <p class="lede">Pick a time that works for you, and let’s talk.</p>
@@ -109,14 +83,12 @@ const phases = [
   .btn.big { font-size: clamp(20px, 2.6vw, 24px); padding: 24px 56px; font-weight: 600; box-shadow: 0 10px 28px rgba(201, 61, 140, .28); }
   .btn.big :global(svg) { width: 24px; height: 24px; }
   .narrow { max-width: 720px; }
-  .checks, .assess { list-style: none; padding: 0; margin: 0 auto; display: grid; gap: 14px; }
-  .checks li, .assess li { display: flex; gap: 14px; align-items: flex-start; }
-  .checks p, .assess p { margin: 0; font-size: 18px; }
+  .checks { list-style: none; padding: 0; margin: 0 auto; display: grid; gap: 14px; }
+  .checks li { display: flex; gap: 14px; align-items: flex-start; }
+  .checks p { margin: 0; font-size: 18px; }
   .tick { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--pink); position: relative; margin-top: 2px; }
   .tick::after { content: ''; position: absolute; left: 8px; top: 4px; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
   .then { margin-top: 28px; font-family: var(--display); font-style: italic; font-size: clamp(22px, 3vw, 28px); color: var(--pink-deep); }
-  .assess { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 36px; max-width: 980px; }
-  .assess .n { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--pink); color: var(--pink-deep); display: grid; place-items: center; font-weight: 600; font-size: 15px; }
   .phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
   .phase { background: var(--cream, #faf5f2); border-radius: 16px; padding: 26px 22px; }
   .phase .m { margin: 0 0 6px; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: var(--pink-deep); font-weight: 600; }
@@ -127,7 +99,7 @@ const phases = [
   .small { font-size: 14px; color: var(--muted); margin: 0; }
   @media (max-width: 900px) { .phases { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 640px) {
-    .assess, .phases { grid-template-columns: 1fr; }
+    .phases { grid-template-columns: 1fr; }
     .btn.big { padding: 22px 40px; }
   }
 </style>
