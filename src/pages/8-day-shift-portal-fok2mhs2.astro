@@ -65,24 +65,65 @@ Follow this flow:
 
 If it's a video, write it as a script I can speak to the camera in under 60 seconds. Make it warm, simple and real, the way I would talk to a friend.`;
 
-const writePrompt = `You are a content writer for faith-based coaches. Help me write content from questions the woman I serve is asking.
+const problemPrompt = `You are a content writer for faith-based coaches and consultants. Help me write 20 pieces of problem-driven content from the questions the woman I serve is asking.
 
-My name and why she can trust me: [YOUR NAME, PLUS YEARS, ROLE OR A RESULT]
-My purpose statement: [PASTE YOUR PURPOSE STATEMENT]
-The woman I serve: [DESCRIBE HER IN 2 OR 3 SENTENCES]
-My 10 questions and content topics: [PASTE 10 QUESTIONS AND THE TOPIC YOU CHOSE FOR EACH]
+My name and why she can trust me: [YOUR NAME, PLUS YEARS OF EXPERIENCE, YOUR ROLE OR A RESULT YOU'VE HELPED SOMEONE GET]
+My niche (purpose) statement: [PASTE YOUR PURPOSE STATEMENT]
+The woman I serve: [DESCRIBE HER IN 2 OR 3 SENTENCES: WHO SHE IS, WHAT SHE IS STRUGGLING WITH, AND WHAT SHE WANTS]
+Her questions: [PASTE YOUR QUESTIONS FROM DAY 2]
 
-For each one, write a piece of content using this video formula:
-1. Hook: one sentence for the first 3 seconds that grabs her attention.
+Write 20 pieces of problem-driven content. Each piece speaks to something she is struggling with right now, so she feels seen and understood.
+
+Use my video formula for every piece:
+1. Hook: one sentence for the first 3 seconds that names her problem and grabs her attention.
 2. Authority: one sentence with my name and why she can trust me.
-3. Value: help her. Solve her problem, give her one tip in 2 or 3 simple steps, or share one surprising fact and what it means for her.
-4. Call to action: one simple step, like "Follow me for more."
+3. Value: solve her problem, give her one tip in 2 or 3 simple steps, or share one surprising truth and what it means for her.
+4. Call to action: one simple step, like "Follow me for more," "Comment YES," or "Send me a message."
 
 For each piece, give me:
-- A script I can say to the camera in 30 to 60 seconds
-- A caption that tells a short story and ends with the call to action
+- The number and the question it answers
+- The hook, authority, value and call to action
+- On-screen text: the hook in 8 words or less
+- A short caption for the post
 
-Number them 1 to 10. Write the way I would talk to a friend: simple, warm and clear.`;
+Rules:
+- Write the way I talk: warm, clear, faith-filled and confident.
+- Each video script should take 30 to 60 seconds to say out loud.
+- Use simple words. Speak to one woman, not a crowd.
+- Do not promise income or specific results.`;
+
+const desirePrompt = `You are a content writer for faith-based coaches and consultants. Help me write 20 pieces of desire-driven content from the questions the woman I serve is asking.
+
+My name and why she can trust me: [YOUR NAME, PLUS YEARS OF EXPERIENCE, YOUR ROLE OR A RESULT YOU'VE HELPED SOMEONE GET]
+My niche (purpose) statement: [PASTE YOUR PURPOSE STATEMENT]
+The woman I serve: [DESCRIBE HER IN 2 OR 3 SENTENCES: WHO SHE IS, WHAT SHE IS STRUGGLING WITH, AND WHAT SHE WANTS]
+Her questions: [PASTE YOUR QUESTIONS FROM DAY 2]
+
+Write 20 pieces of desire-driven content. Each piece speaks to what she wants and is praying for, so she can see what is possible and feels hope.
+
+Use my video formula for every piece:
+1. Hook: one sentence for the first 3 seconds that paints the life she wants and grabs her attention.
+2. Authority: one sentence with my name and why she can trust me.
+3. Value: show her one step toward what she wants, give her one tip in 2 or 3 simple steps, or share one truth that gives her hope.
+4. Call to action: one simple step, like "Follow me for more," "Comment YES," or "Send me a message."
+
+For each piece, give me:
+- The number and the question it answers
+- The hook, authority, value and call to action
+- On-screen text: the hook in 8 words or less
+- A short caption for the post
+
+Rules:
+- Write the way I talk: warm, clear, faith-filled and confident.
+- Each video script should take 30 to 60 seconds to say out loud.
+- Use simple words. Speak to one woman, not a crowd.
+- Do not promise income or specific results.`;
+
+const introPost = `1. Hook: "If you're a [WHO YOU SERVE] who [HER STRUGGLE], this page is for you."
+2. Hi, my name is: "Hi, my name is [YOUR NAME], and I help [WHO YOU SERVE] [WHAT YOU HELP HER DO] so she can [THE RESULT SHE WANTS]."
+3. Why trust me: "I [YOUR EXPERIENCE, YOUR STORY OR A RESULT]."
+4. What I share here: "On this page, I share [WHAT YOUR CONTENT HELPS HER WITH]."
+5. Call to action: "Follow me so you don't miss what God has for you in this season."`;
 
 type HowTo = { title: string; kind?: 'talking' | 'broll' | 'carousel'; steps: string[] };
 
@@ -220,28 +261,34 @@ ${idealExample}` },
   {
     title: 'Say It With Purpose',
     date: 'Saturday, December 5', kind: 'class',
-    why: 'Tonight you learn the video formula that turns your questions into content that draws her to you, and you write your first 10 pieces.',
+    why: 'Tonight you learn why your niche gives you confidence, how it works for every post you make, and how to convey the right message, whether it is a written post on Facebook or a video on TikTok. You will create 20 problem-driven pieces of content, keep your best 10, and post your introduction video.',
     steps: [
-      'Join tonight’s class at 5:00 PM Central. Bring your 25 questions and your content topics.',
+      'Join tonight’s class at 5:00 PM Central. Bring your purpose statement and your 25 questions.',
+      'Learn how your niche builds your confidence and works for your content.',
+      'Learn how to convey the right message in a written post on Facebook and in a video on TikTok.',
       'Learn the video formula: Hook, Authority, Value, Call to Action.',
-      'Choose 10 of your questions, and use Prompt 4 to write 10 pieces of content.',
-      'Practice your videos in class.',
-      'Tonight, post one video on TikTok, an Instagram video, or a 60-second Facebook reel. Then submit your link below.',
+      'Use Prompt 4 to create 20 problem-driven pieces of content. Then pick the 10 you will use.',
+      'Write your “Hi, my name is” introduction post with the formula below. Practice it in class, and post it tonight on TikTok, Instagram or Facebook.',
     ],
-    prompts: [{ name: 'Prompt 4: Write My Content', text: writePrompt, note: 'Use this prompt again tomorrow for your next 10 pieces.' }],
+    prompts: [
+      { name: 'Prompt 4: 20 Problem-Driven Pieces', text: problemPrompt, note: 'Problem-driven content speaks to what she is struggling with right now, so she feels understood. Example hook: “If you keep missing your prayer time because the kids are up before you are, this is for you.”' },
+      { name: 'Your “Hi, My Name Is” Introduction Post', text: introPost, note: 'Example: “If you’re a busy mom who keeps missing your time with God, this page is for you. Hi, my name is Sarah, and I help busy moms build a morning time with God so they can start their day in peace. I’m a mom of four and a life coach, and I’ve been where you are. On this page, I share simple ways to put God first, even in a full house. Follow me so you don’t miss what God has for you in this season.”' },
+    ],
     howto: [talking],
-    homework: ['A screenshot of your 10 pieces of content', 'The link to the video you posted tonight'],
+    homework: ['A screenshot of the 10 problem-driven pieces you picked', 'The link to your “Hi, my name is” video you posted tonight'],
   },
   {
     title: 'Twenty Pieces Strong',
     date: 'Sunday, December 6', kind: 'fpa',
-    why: 'Today you write 10 more pieces of content, so you have 20 ready. You also get to see the three kinds of videos you can make with them.',
+    why: 'Last night you kept 10 problem-driven pieces. Today you create 20 desire-driven pieces and keep your best 10. That gives you 20 pieces of content ready to use. You also get to see the three kinds of videos you can make with them.',
     steps: [
-      'Choose 10 more of your questions, and use Prompt 4 from yesterday to write 10 more pieces of content. That makes 20.',
+      'Use Prompt 5 to create 20 desire-driven pieces of content.',
+      'Pick the 10 you will use. With your 10 problem-driven pieces from Day 4, you now have 20.',
       'Look at the three kinds of videos below: talking head videos, B-roll videos and carousel posts. Think about which of your 20 pieces fits each one.',
     ],
+    prompts: [{ name: 'Prompt 5: 20 Desire-Driven Pieces', text: desirePrompt, note: 'Desire-driven content speaks to what she wants and is praying for, so she feels hope. Example hook: “Imagine starting your day full of peace before the house wakes up.”' }],
     styles: true,
-    homework: ['A screenshot of your 20 pieces of content'],
+    homework: ['A screenshot of the 10 desire-driven pieces you picked'],
   },
   {
     title: 'Show Up Without Saying a Word',
