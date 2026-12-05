@@ -371,6 +371,8 @@ const HELD: number[] = [];
           <span><b id="cd-h">0</b>hours</span><span><b id="cd-m">0</b>minutes</span><span><b id="cd-s">0</b>seconds</span>
         </div>
         <p class="cd-when" id="cd-when">Live on Zoom at 5:00 PM Central</p>
+        <a class="btn cd-join" href="https://us06web.zoom.us/j/82771938442" target="_blank" rel="noopener">Join on Zoom</a>
+        <p class="cd-note">Same Zoom link every class night.</p>
       </div>
       <div class="reminder due-banner" data-from="2026-12-05T00:00:00-06:00" data-until="2026-12-05T17:00:00-06:00" hidden>
         <p class="due-t">Homework Due Before Class Tonight</p>
@@ -770,6 +772,8 @@ const HELD: number[] = [];
   .cd-nums span { display: grid; gap: 2px; min-width: 78px; padding: 10px 8px; border-radius: 12px; background: rgba(255,255,255,.08); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #e6cdd8; }
   .cd-nums b { font-family: var(--display); font-size: 44px; line-height: 1; color: #fff; font-weight: 600; letter-spacing: 0; }
   .cd-when { font-size: 15px; font-weight: 600; color: #f2a9cf; }
+  .cd-join { justify-self: center; }
+  .cd-note { font-size: 13px; color: #e6cdd8; margin: 0; }
   .board, .guidelines { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 14px; }
   .board h2, .guidelines h2 { font-size: clamp(22px, 3vw, 28px); }
   .msgs { display: grid; gap: 12px; }
