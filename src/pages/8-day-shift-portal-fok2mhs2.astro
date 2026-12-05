@@ -312,6 +312,12 @@ const HELD: number[] = [];
         </div>
         <p class="cd-when" id="cd-when">Live on Zoom at 5:00 PM Central</p>
       </div>
+      <div class="reminder due-banner" data-from="2026-12-05T00:00:00-06:00" data-until="2026-12-05T17:00:00-06:00" hidden>
+        <p class="due-t">Homework Due Before Class Tonight</p>
+        <p>Your Day 2 and Day 3 homework are due before class tonight, Saturday, December 5, at 5:00 PM Central.</p>
+        <p>Please submit your screenshots or a link in the <a href="#homework">Homework Portal</a>.</p>
+        <p>If the Homework Portal is not working, just email me at <a href={`mailto:${EMAIL}?subject=Day 2 and Day 3 Homework`}>{EMAIL}</a> and add your screenshots as an attachment.</p>
+      </div>
       <div class="reminder" data-from="2026-12-02T18:20:00-06:00" data-until="2026-12-03T17:00:00-06:00" hidden>
         <p class="rem-t">Homework Reminder · Day 1</p>
         <p><b>Your Day 1 faith-performing actions (FPA) are due before our next class: Thursday, December 3, at 5:00 PM Central.</b> Don’t wait until the last minute!</p>
@@ -712,6 +718,10 @@ const HELD: number[] = [];
   .reminder { background: var(--pink-faint); border: 2px solid var(--pink); border-radius: var(--radius); padding: 18px 20px; display: grid; gap: 8px; }
   .rem-t { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--pink-deep); }
   .reminder b { color: var(--ink); }
+  .reminder.due-banner { background: var(--brown); border: 0; text-align: center; padding: 22px 22px; gap: 10px; }
+  .due-banner p { margin: 0; color: #ff5fb0; font-weight: 700; font-size: 17px; line-height: 1.5; }
+  .due-banner .due-t { font-size: 20px; text-transform: uppercase; letter-spacing: .08em; }
+  .due-banner a { color: #fff; font-weight: 700; text-decoration: underline; word-break: break-word; }
   .rem-steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
   .msg.latest { background: var(--pink-faint); border-left: 4px solid var(--pink); }
   .msg-t { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pink-deep); }
