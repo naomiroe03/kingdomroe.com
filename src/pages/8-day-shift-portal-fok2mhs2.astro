@@ -65,10 +65,27 @@ Follow this flow:
 
 If it's a video, write it as a script I can speak to the camera in under 60 seconds. Make it warm, simple and real, the way I would talk to a friend.`;
 
+const nicheStatementPrompt = `Here is my ideal client type from my quiz results:
+[PASTE YOUR "WHO YOU'RE CALLED TO SERVE" RESULT]
+
+Now use it with these details:
+- My ideal client is [MALE OR FEMALE]
+- Age range: [AGE RANGE]
+- My ideal client uses [PLATFORM] for [PLEASURE, BUSINESS OR NETWORKING]
+- Their biggest pain point is [THEIR BIGGEST PAIN POINT]
+- Their deepest desire is [THEIR DEEPEST DESIRE]
+
+Based on all of this, write my ideal client profile in one clear paragraph so I know exactly who I'm serving.
+
+Then write my niche statement using this format:
+Help [hyper-specific person] go from [exact pain] to [tangible outcome] using [my unique method or format].
+
+Rate my niche for clarity, demand and short-form content potential.`;
+
 const problemPrompt = `You are a content writer for faith-based coaches and consultants. Help me write 20 pieces of problem-driven content from the questions the woman I serve is asking.
 
 My name and why she can trust me: [YOUR NAME, PLUS YEARS OF EXPERIENCE, YOUR ROLE OR A RESULT YOU'VE HELPED SOMEONE GET]
-My niche (purpose) statement: [PASTE YOUR PURPOSE STATEMENT]
+My niche statement: [PASTE YOUR NICHE STATEMENT]
 The woman I serve: [DESCRIBE HER IN 2 OR 3 SENTENCES: WHO SHE IS, WHAT SHE IS STRUGGLING WITH, AND WHAT SHE WANTS]
 Her questions: [PASTE YOUR QUESTIONS FROM DAY 2]
 
@@ -95,7 +112,7 @@ Rules:
 const desirePrompt = `You are a content writer for faith-based coaches and consultants. Help me write 20 pieces of desire-driven content from the questions the woman I serve is asking.
 
 My name and why she can trust me: [YOUR NAME, PLUS YEARS OF EXPERIENCE, YOUR ROLE OR A RESULT YOU'VE HELPED SOMEONE GET]
-My niche (purpose) statement: [PASTE YOUR PURPOSE STATEMENT]
+My niche statement: [PASTE YOUR NICHE STATEMENT]
 The woman I serve: [DESCRIBE HER IN 2 OR 3 SENTENCES: WHO SHE IS, WHAT SHE IS STRUGGLING WITH, AND WHAT SHE WANTS]
 Her questions: [PASTE YOUR QUESTIONS FROM DAY 2]
 
@@ -263,16 +280,18 @@ ${idealExample}` },
     date: 'Saturday, December 5', kind: 'class',
     why: 'Tonight you learn why your niche gives you confidence, how it works for every post you make, and how to convey the right message, whether it is a written post on Facebook or a video on TikTok. You will create 20 problem-driven pieces of content, keep your best 10, and post your introduction video.',
     steps: [
-      'Join tonight’s class at 5:00 PM Central. Bring your purpose statement and your 25 questions.',
+      'Join tonight’s class at 5:00 PM Central. Bring your quiz results and your 25 questions.',
       'Learn how your niche builds your confidence and works for your content.',
+      'Use the Niche Statement Prompt to write your ideal client profile and your hyper-specific niche statement.',
       'Learn how to convey the right message in a written post on Facebook and in a video on TikTok.',
       'Learn the video formula: Hook, Authority, Value, Call to Action.',
       'Use Prompt 4 to create 20 problem-driven pieces of content. Then pick the 10 you will use.',
       'Write your “Hi, my name is” introduction post with the formula below. Practice it in class, and post it tonight on TikTok, Instagram or Facebook.',
     ],
     prompts: [
-      { name: 'Prompt 4: 20 Problem-Driven Pieces', text: problemPrompt, note: 'Problem-driven content speaks to what she is struggling with right now, so she feels understood. Example hook: “If you keep missing your prayer time because the kids are up before you are, this is for you.”' },
-      { name: 'Your “Hi, My Name Is” Introduction Post', text: introPost, note: 'Example: “If you’re a busy mom who keeps missing your time with God, this page is for you. Hi, my name is Sarah, and I help busy moms build a morning time with God so they can start their day in peace. I’m a mom of four and a life coach, and I’ve been where you are. On this page, I share simple ways to put God first, even in a full house. Follow me so you don’t miss what God has for you in this season.”' },
+      { name: 'Niche Statement Prompt', text: nicheStatementPrompt, note: 'If you didn’t take the quiz, describe who you’re called to serve in one sentence. Example niche statement: “I help owners of small cleaning companies go from late-night bookkeeping and tax-season panic to clean monthly books and confident money decisions, using my 30-Minute Monthly Money Check-In.”' },
+      { name: 'Prompt 4: 20 Problem-Driven Pieces', text: problemPrompt, note: 'Problem-driven content speaks to what she is struggling with right now, so she feels understood. Example: “If you’re still doing your books at 11 o’clock at night, this is for you. I’m Monica, a bookkeeper with 12 years of experience helping small cleaning companies get organized. Stop waiting until the end of the year. Try this: 1. Open a separate bank account just for your business. 2. Pick one day each month to match your receipts to your bank statement. 3. Set a 30-minute timer, and stop when it goes off. Small and steady beats a tax-season panic. Follow me for more simple money tips for your business.”' },
+      { name: 'Your “Hi, My Name Is” Introduction Post', text: introPost, note: 'Example: “If you own a cleaning company and you’re still doing your books late at night, this page is for you. Hi, my name is Monica, and I help owners of small cleaning companies get their books organized so they can make money decisions with confidence. I’ve been a bookkeeper for 12 years, and I’ve helped dozens of business owners clean up their books before tax season. On this page, I share simple money tips you can use in 30 minutes a month. Follow me so you don’t miss them.”' },
     ],
     howto: [talking],
     homework: ['A screenshot of the 10 problem-driven pieces you picked', 'The link to your “Hi, my name is” video you posted tonight'],
@@ -286,7 +305,7 @@ ${idealExample}` },
       'Pick the 10 you will use. With your 10 problem-driven pieces from Day 4, you now have 20.',
       'Look at the three kinds of videos below: talking head videos, B-roll videos and carousel posts. Think about which of your 20 pieces fits each one.',
     ],
-    prompts: [{ name: 'Prompt 5: 20 Desire-Driven Pieces', text: desirePrompt, note: 'Desire-driven content speaks to what she wants and is praying for, so she feels hope. Example hook: “Imagine starting your day full of peace before the house wakes up.”' }],
+    prompts: [{ name: 'Prompt 5: 20 Desire-Driven Pieces', text: desirePrompt, note: 'Desire-driven content speaks to what she wants, so she feels hope. Example: “Imagine walking into tax season calm, because your books are already done. I’m Monica, a bookkeeper with 12 years of experience helping small cleaning companies get organized. That peace isn’t only for big companies with an accountant on staff. It starts with 30 minutes a month. When you check your numbers monthly, you always know what you made, what you spent and what you can pay yourself. Comment READY if you want to know your numbers this month.”' }],
     styles: true,
     homework: ['A screenshot of the 10 desire-driven pieces you picked'],
   },
