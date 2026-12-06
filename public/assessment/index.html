@@ -653,8 +653,6 @@ function vResults(){
   let h = "";
   h += area(1,T(1), `<div class="arch"><p class="arch-t">${esc(x.head[0])}</p><p class="arch-w">${esc(x.head[1])}</p><p>${esc(x.head[2])}</p></div>`+d.identity.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join(""));
   h += area(2,T(2), `<ol>${d.cats.map(c=>`<li><span class="label">${esc(c[0])}:</span> ${esc(c[1])}</li>`).join("")}</ol>
-     <p><span class="label">Your spiritual gifts:</span> ${esc(d.gifts)}</p>
-     <p><em>Gifts all three Daughters share:</em> ${SHARED}.</p>
      <p><em>Your skills and abilities:</em> ${esc(d.skills)}.</p>`);
   h += area(3,T(3), `<p><em>How you show up when you're out of alignment:</em></p>${list(d.crisis)}`);
   h += area(4,T(4), `<p><em>The woman you are becoming:</em></p>${list(d.higher)}`);
@@ -832,7 +830,7 @@ async function setupDownload(){
     const x=X[S.result], L=(n)=>`${String(n).padStart(2,"0")} · ${DIMENSIONS[n-1][0].toUpperCase()}`;
     const parts=[`THE CALLED DAUGHTER IDENTITY CODE™`,`${S.name} · ${S.finishedAt}`,``,`THE 12 DIMENSIONS OF SPIRITUAL IDENTITY & MARKETPLACE ALIGNMENT™`,``,
       L(1),`${NAMES[S.result]}: ${x.head[0]}`,x.head[1],x.head[2],``,d.identity,``,
-      L(2),...d.cats.map(c=>`- ${c[0]}: ${c[1]}`),`Your spiritual gifts: ${d.gifts}`,`Gifts all three Daughters share: ${SHARED}.`,`Your skills and abilities: ${d.skills}.`,``,
+      L(2),...d.cats.map(c=>`- ${c[0]}: ${c[1]}`),`Your skills and abilities: ${d.skills}.`,``,
       L(3),...d.crisis.map(v=>"- "+v),``,L(4),...d.higher.map(v=>"- "+v),``,
       L(5),...d.strengths.map(v=>"- "+v),``,L(6),...d.growth.map(v=>"- "+v),``,L(7),d.genius,``,
       L(8),...(x.focusIntro?[x.focusIntro]:[]),...x.focus.flatMap(f=>[`${f[0]}: ${f[1]}`,...f[2]]),``,
