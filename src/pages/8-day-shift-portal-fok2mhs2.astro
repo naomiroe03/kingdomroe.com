@@ -148,6 +148,8 @@ Rules:
 - Do not write my personal story for me.
 - Do not promise income or specific results.`;
 
+const myNichePrompt = `You are a business coach for faith-based coaches and consultants. Help me write my niche statement in one clear sentence using this formula: I help [WHO I SERVE] [WHAT I HELP THEM BUILD OR DO] through [HOW I HELP THEM] that [THE RESULT THEY GET]. Here is an example: "I help Christian women of color build profitable online coaching businesses through purpose-aligned offers and strategic content marketing that attracts paying clients." Here is who I serve: [DESCRIBE THEM]. Here is what they are struggling with: [THEIR BIGGEST PROBLEM]. Here is what they want: [THE RESULT THEY DESIRE]. Here is how I help them: [YOUR SKILLS, EXPERIENCE OR WHAT YOU TEACH]. Write 5 versions that each start with "I help," use words my ideal client would use, are specific about who I serve, and do not promise income or specific results. Then tell me which one is the clearest and why.`;
+
 const introPost = `1. Hook: "If you're a [WHO YOU SERVE] who [HER STRUGGLE], this page is for you."
 2. Hi, my name is: "Hi, my name is [YOUR NAME], and I help [WHO YOU SERVE] [WHAT YOU HELP HER DO] so she can [THE RESULT SHE WANTS]."
 3. Why trust me: "I [YOUR EXPERIENCE, YOUR STORY OR A RESULT]."
@@ -327,6 +329,7 @@ ${idealExample}` },
       'Your mix: 2 B-roll videos and 1 talking head video, or 2 carousel posts and 1 talking head video, or mix and match.',
     ],
     prompts: [
+      { name: 'Niche Statement Prompt', text: myNichePrompt, note: 'Use this to write your “I help” niche statement. Example: “I help busy moms in ministry plan healthy family meals through simple weekly menus and grocery plans that give them their evenings back.”' },
       { name: 'Content Creator Prompt', text: creatorPrompt, note: 'Example · Desire-Driven Video\nHook: “Imagine waking up to a message from a woman asking how she can work with you.”\nValue: “That’s what happens when your content speaks straight to the woman God sent you to. You need a clear message, one clear offer and the courage to keep showing up.”\nCall to action: “Follow this page for more.”' },
       { name: 'Prompt 5: 20 Desire-Driven Content Ideas', text: desirePrompt, note: 'Desire-driven content speaks to what she wants, so she feels hope.\n\nVideo example:\n#1 · Desire-Driven · Video\nQuestion it answers: “Will tax season ever stop stressing me out?”\nHook: “Imagine walking into tax season calm, because your books are already done.”\nValue: Here’s where you share a short, relatable story about a time you or a client felt that calm, like ___. Then share what changed once you got there: ___.\nCall to action: Follow this page for more.\n\nWritten Facebook post example:\n#2 · Desire-Driven · Written Facebook Post\nQuestion it answers: “How do I know what I can pay myself?”\nHook: “The first month my client paid herself on purpose, she called me in tears.”\nValue: Here’s where you tell the short story of a client who ___. Then share what made the difference: ___.\nCall to action: Follow this page for more.' },
     ],
