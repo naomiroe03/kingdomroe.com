@@ -138,6 +138,21 @@ textarea{width:100%;min-height:150px;background:var(--ink);color:var(--cream-dim
 .adminbar select{background:var(--ink);color:var(--cream);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font:600 12px var(--body)}
 footer{text-align:center;font-size:12px;color:var(--cream-dim);padding-top:36px;letter-spacing:.08em}
 
+.dims{text-align:center;font-family:var(--display);font-style:italic;font-size:clamp(20px,4vw,26px);color:var(--pink);padding-top:8px}
+.arch{display:grid;gap:6px;padding:16px;border:1px solid var(--pink);border-radius:12px;background:var(--pink-soft)}
+.arch-t{font-family:var(--display);font-size:28px;font-weight:700;color:var(--cream)}
+.arch-w{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.card{display:grid;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card-t{font-family:var(--display);font-size:22px;font-weight:600;color:var(--cream)}
+.eyebrow2{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--gold)}
+.sub{font-weight:600;color:var(--gold);letter-spacing:.06em;margin-top:6px}
+table.t3,table.t2{min-width:520px}
+table.t2{min-width:0}
+.clarity h3{font-family:var(--display);font-size:30px;color:var(--pink)}
+.clarity textarea{min-height:64px;color:var(--cream)}
+.clarity label.f{font-weight:600}
+.prog{font-size:13px;color:var(--cream-dim)}
+.prog b{color:var(--pink);font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -154,7 +169,8 @@ footer{text-align:center;font-size:12px;color:var(--cream-dim);padding-top:36px;
 <script>
 /* Links Naomi will add later */
 const APPLY_URL = "https://calendly.com/d/dwcn-cp2-697";      // Apply to Work With Me (strategy session ending)
-const CALL_URL = "";       // Free 20-minute call (cohort ending)
+const CALL_URL = "";
+const BOOK_URL = APPLY_URL;  // Book a Call with Naomi       // Free 20-minute call (cohort ending)
 const NAOMI_EMAIL = "naomi@kingdomroe.com";
 
 const NAMES = {CG:"The Church Girl", M:"The Mystic Daughter", C:"The Called Daughter"};
@@ -306,8 +322,142 @@ C:{desc:"Coach / Ministry Leader",
  letter:["Dearest Called Daughter,","You are proof that profit and purpose can work together under God's covering. You don't need to do more. You need structure, support and one clear offer. Let yourself be led, so you can lead well, and let your journey of surrender become the blueprint the women you serve have been waiting for."]}
 };
 
+/* ---------- 12 Dimensions: new sections 08 to 12 ---------- */
+const DIMENSIONS = [
+ ["Your Spiritual Daughter Archetype","Her spiritual and entrepreneurial personality"],
+ ["Your Spiritual Gifts & Natural Abilities","Three potential spiritual gifts and her transferable skills"],
+ ["Your Crisis Self","How she may operate when her personality is unhealthy or out of alignment"],
+ ["Your Higher Self","How she desires to operate spiritually, professionally, relationally and financially"],
+ ["Your Marketplace Strengths","The natural abilities that may give her a competitive advantage"],
+ ["Your Growth & Development Areas","What she needs to develop to become an effective entrepreneur"],
+ ["Your Zone of Genius","The combination of abilities that may distinguish her in the marketplace"],
+ ["Your Marketplace Areas of Focus","Two recommended markets for her coaching business"],
+ ["Your Top 10 Aligned Coaching Niches","Commercially relevant coaching opportunities within her recommended markets"],
+ ["Your Purpose Audience & Ideal Client","Her potential client's personality, problems, desires and buying motivations"],
+ ["Your Visibility & Communication Strategy","Two recommended social media platforms and how she may best communicate"],
+ ["Your Marketplace Success Strategy","The entrepreneurial behaviors and business practices that support her higher self"]];
+
+const X = {
+M:{
+ head:["The Creative Entrepreneur","Creative · Reflective · Innovative","You may naturally excel at creative problem-solving, meaningful expression, personal development and transforming ideas into experiences that benefit others."],
+ focusIntro:"Based on your spiritual personality, creative abilities and natural entrepreneurial tendencies, you may benefit from exploring the following two marketplace areas.",
+ focus:[
+  ["PRIMARY AREA OF FOCUS","Health & Wellness",["Your reflective personality, compassion and creative approach may make you particularly effective at helping women develop healthier lifestyles, rediscover their identity and navigate personal transitions.","Your coaching business may focus on personal restoration, emotional well-being, creative confidence, lifestyle balance and personal development."]],
+  ["SECONDARY AREA OF FOCUS","Wealth, Business & Entrepreneurship",["Your ability to create, innovate and communicate ideas may also position you to help other creative women develop businesses, brands, digital products and commercially valuable skills.","This may be particularly beneficial if you already have experience in design, writing, marketing, education, entrepreneurship or creative services."]]],
+ niches:[
+  ["Health & Wellness",[
+   ["Christian lifestyle wellness","Difficulty maintaining healthy personal routines","$497 to $997"],
+   ["Burnout prevention and lifestyle balance","Overextension and exhaustion","$797 to $1,500"],
+   ["Midlife personal development","Loss of direction during life transitions","$797 to $1,500"],
+   ["Creative confidence coaching","Fear of expression and creative stagnation","$497 to $1,200"],
+   ["Faith-based habit and self-care coaching","Difficulty prioritizing personal well-being","$497 to $997"]]],
+  ["Wealth, Business & Entrepreneurship",[
+   ["Creative entrepreneurship","Difficulty turning creative abilities into a business","$997 to $2,500"],
+   ["Personal branding","Difficulty communicating professional value","$797 to $2,000"],
+   ["Digital product creation","Not knowing how to package existing knowledge","$997 to $2,500"],
+   ["Writing and authorship coaching","Difficulty completing and organizing a manuscript","$997 to $2,500"],
+   ["Creative career transition","Difficulty translating creative skills into career opportunities","$997 to $2,500"]]]],
+ investigate:"Creative entrepreneurship, personal branding and digital product creation, provided you possess the relevant experience.",
+ clientIntro:"You may be particularly effective with spiritually minded women who are creative, emotionally reflective and navigating a season of personal or professional reinvention.",
+ clients:[
+  ["Health & Wellness","She may be introspective, sensitive, spiritually curious and creative. She values authenticity, personal freedom and meaningful experiences, but may struggle with consistency and direction.",
+   ["She feels exhausted from constantly giving to others and neglecting her personal well-being.","She has lost her sense of identity or direction following a major life transition.","She struggles to establish healthy routines, personal boundaries and sustainable lifestyle habits."],
+   "She wants to feel grounded, confident, purposeful and capable of creating a healthier lifestyle.",
+   "Structured personal development programs, lifestyle accountability, guided reflection and supportive coaching experiences."],
+  ["Wealth, Business & Entrepreneurship","She may be imaginative, independent and full of ideas. She desires financial freedom but struggles with organizing her creativity into a commercially viable business.",
+   ["She has valuable creative abilities but does not know how to monetize them.","She has multiple business ideas but struggles to select and complete one.","She does not know how to communicate her value, package her expertise or price her services."],
+   "She wants a business that generates income while allowing her to maintain her creative freedom and individuality.",
+   "Creative business coaching, branding strategy, product development and structured implementation programs."]],
+ communicator:"The Creative Storyteller",
+ platforms:[
+  ["Instagram","Your creativity and ability to communicate visually may make Instagram a natural platform for attracting creative entrepreneurs and women interested in personal development and wellness.","storytelling Reels, educational carousels, creative demonstrations and reflective posts."],
+  ["YouTube","Your ability to explore subjects in depth may work well through educational videos, tutorials, personal development teachings and thoughtful storytelling.","how-to videos, guided exercises, creative tutorials and problem-solving teachings."]],
+ successIntro:"Your higher self will require more than creativity and spiritual sensitivity. She will require the ability to turn her ideas into completed, commercially valuable solutions.",
+ moves:[["Constantly creating new ideas","Completing one signature offer"],["Hiding behind your creative work","Becoming visible as the expert"],["Pricing according to insecurity","Pricing according to scope and value"],["Waiting until everything is perfect","Testing and improving your offer"],["Depending on creative inspiration","Establishing consistent business routines"],["Creating without understanding demand","Solving a specific client problem"]],
+ principle:"Your creativity becomes commercially valuable when it is structured around a problem that someone needs solved.",
+ assignment:"Become a woman who creates intentionally, completes consistently, communicates confidently and develops a business that supports her desired lifestyle."},
+CG:{
+ head:["The Relational Visionary","Social · Administrative · Influential","You may naturally excel at bringing people together, communicating vision, organizing resources and developing relationships that support collective growth."],
+ focusIntro:"",
+ focus:[
+  ["PRIMARY AREA OF FOCUS","Relationships",["Your relational intelligence, communication abilities and understanding of community may make you particularly effective at helping people develop healthier relationships, stronger communication and greater relational confidence.","Your coaching business may focus on marriage, family, parenting, boundaries, communication or interpersonal development."]],
+  ["SECONDARY AREA OF FOCUS","Wealth, Business & Entrepreneurship",["Your administrative abilities, social intelligence and visionary leadership may position you to help entrepreneurs and professionals develop organized businesses, stronger communication skills and effective communities.","Your experience supporting other people's visions may have equipped you with valuable business and leadership skills that you can now develop into your own coaching services."]]],
+ niches:[
+  ["Relationships",[
+   ["Christian marriage coaching","Unproductive communication and relationship habits","$797 to $2,000"],
+   ["Christian dating and premarital coaching","Difficulty preparing for healthy relationships","$497 to $1,500"],
+   ["Parenting and family coaching","Inconsistent family routines and communication","$797 to $2,000"],
+   ["Boundaries and relational confidence","People-pleasing and difficulty expressing needs","$497 to $1,200"],
+   ["Interpersonal communication coaching","Difficulty navigating conversations and conflict","$797 to $2,000"]]],
+  ["Wealth, Business & Entrepreneurship",[
+   ["Business administration and operations","Disorganized business processes","$1,500 to $3,500"],
+   ["Community and membership development","Difficulty building an engaged paid community","$997 to $2,500"],
+   ["Public speaking and presentation coaching","Lack of confidence communicating expertise","$997 to $2,500"],
+   ["Financial stewardship and budgeting","Lack of financial organization and accountability","$497 to $1,500"],
+   ["Productivity and time management","Difficulty managing responsibilities and completing goals","$797 to $1,500"]]]],
+ investigate:"Business administration, public speaking, community development and marriage coaching, depending on your qualifications and experience.",
+ clientIntro:"You may be particularly effective with women who value relationships, faith, community and personal responsibility but need guidance, structure and accountability.",
+ clients:[
+  ["Relationships","She may be loyal, nurturing, socially connected and family-oriented. She desires healthy relationships but often prioritizes the needs and expectations of others over her own.",
+   ["She struggles to communicate her needs without feeling guilty or creating conflict.","She experiences recurring difficulties in her marriage, family or personal relationships.","She struggles to establish healthy boundaries without fearing rejection or disappointing others."],
+   "She wants stronger relationships, greater confidence in her communication and the ability to maintain her identity while caring for others.",
+   "Relationship coaching, communication workshops, marriage enrichment programs and group accountability experiences."],
+  ["Wealth, Business & Entrepreneurship","She may be ambitious, social and service-oriented. She has a vision for her business but struggles to organize her responsibilities and communicate her expertise effectively.",
+   ["She has a business or ministry vision but lacks the administrative systems to execute it.","She struggles to manage her time, responsibilities and business operations.","She has an audience or community but does not know how to develop it into a structured paid program."],
+   "She wants an organized, financially sustainable business that allows her to lead, serve and build meaningful relationships.",
+   "Business organization coaching, community development programs, communication training and productivity coaching."]],
+ communicator:"The Relational Educator",
+ platforms:[
+  ["Facebook","Your ability to develop relationships and gather people around a common vision may make Facebook particularly suitable for your business.","live teachings, community conversations, written educational posts, personal stories and group discussions."],
+  ["TikTok","Your natural social personality and ability to communicate directly may help you connect with potential clients through short-form videos and live conversations.","practical advice, relatable problem-solving videos, live question-and-answer sessions and communication demonstrations."]],
+ successIntro:"Your higher self is not simply a woman who serves more people. She is a woman who leads intentionally, develops her own vision and establishes a business that compensates her for the professional value she provides.",
+ moves:[["Seeking everyone's approval","Confident decision-making"],["Giving unlimited access to yourself","Clear professional boundaries"],["Supporting everyone else's vision","Developing your own signature program"],["Encouraging without making invitations","Purposeful content and ethical selling"],["Building an audience without an offer","Developing a paid client pathway"],["Confusing service with free labor","Establishing professional compensation"]],
+ principle:"Relationships create trust, but structure, positioning and clear invitations help turn that trust into business opportunities.",
+ assignment:"Become a woman who leads with vision, communicates with authority, organizes with excellence and builds a financially sustainable business without abandoning her heart for people."},
+C:{
+ head:["The Strategic Leader","Analytical · Professional · Strategic","You may naturally excel at evaluating complex problems, developing strategies, leading people and translating vision into structured action."],
+ focusIntro:"",
+ focus:[
+  ["PRIMARY AREA OF FOCUS","Wealth, Business & Entrepreneurship",["Your analytical thinking, leadership abilities and strategic orientation may position you to serve professionals, entrepreneurs, executives and organizations.","You may be particularly effective at helping people develop businesses, advance professionally, strengthen their leadership capabilities and establish systems that support sustainable growth."]],
+  ["SECONDARY AREA OF FOCUS","Health & Wellness",["Your understanding of leadership, responsibility and performance may also position you to help high-performing women develop sustainable lifestyles.","Rather than general wellness, your specialization may focus on executive well-being, burnout prevention, work-life integration and sustainable performance for women in demanding professional or leadership positions."]]],
+ niches:[
+  ["Wealth, Business & Entrepreneurship",[
+   ["Executive leadership coaching","Difficulty leading at a higher professional level","$2,500 to $6,000"],
+   ["Business strategy and growth","Lack of direction and growth systems","$1,500 to $5,000"],
+   ["Organizational and team development","Ineffective leadership and team performance","$3,500 to $10,000+"],
+   ["Career advancement and transition","Difficulty advancing into higher-level opportunities","$997 to $3,000"],
+   ["Christian entrepreneurship","Difficulty developing a structured business","$997 to $3,500"],
+   ["Ministry-to-marketplace transition","Difficulty translating ministry expertise into commercial services","$997 to $3,500"],
+   ["Financial stewardship and business accountability","Lack of financial planning and business discipline","$997 to $2,500"]]],
+  ["Health & Wellness",[
+   ["Executive wellness coaching","Unsustainable professional routines","$1,500 to $3,500"],
+   ["Leadership burnout prevention","Overextension and ineffective workload management","$997 to $2,500"],
+   ["Work-life integration coaching","Difficulty balancing professional and personal responsibilities","$997 to $2,500"]]]],
+ investigate:"Executive leadership, organizational development, business strategy and career advancement, particularly if your professional background supports these specialties.",
+ clientIntro:"You may be particularly effective with ambitious, spiritually minded women who possess experience, education and leadership responsibilities but need direction, strategy and structure for their next level of development.",
+ clients:[
+  ["Wealth, Business & Entrepreneurship","She may be ambitious, analytical, independent and achievement-oriented. She values competence, excellence and results but may struggle to determine her next strategic move.",
+   ["She has considerable knowledge and experience but has reached a professional or financial ceiling.","She has a business or leadership vision but lacks the strategy and systems to execute it.","She is undercompensated for her expertise and does not know how to position herself for higher-value opportunities."],
+   "She wants greater financial stability, professional advancement, business growth and the ability to operate with clarity and strategic direction.",
+   "Premium coaching, strategic consulting, leadership development, professional advancement programs and business mentorship."],
+  ["Health & Wellness","She may be disciplined, responsible and highly driven. She is accustomed to carrying significant responsibilities and may struggle to recognize when her lifestyle has become unsustainable.",
+   ["She is professionally successful but struggles with exhaustion and overcommitment.","She has difficulty delegating, resting and establishing boundaries around her work.","Her professional responsibilities leave little room for her personal well-being and desired lifestyle."],
+   "She wants to maintain her professional effectiveness while developing healthier routines, greater personal freedom and sustainable leadership habits.",
+   "Executive wellness coaching, leadership accountability, lifestyle restructuring and sustainable performance programs."]],
+ communicator:"The Teacher-Strategist",
+ platforms:[
+  ["LinkedIn","Your professional background, analytical thinking and leadership expertise may make LinkedIn particularly suitable for attracting executives, entrepreneurs, professionals and organizational decision-makers.","professional insights, leadership frameworks, case studies, business strategies and industry commentary."],
+  ["YouTube","Your ability to explain complex concepts and develop structured methodologies may work particularly well through educational long-form content.","masterclasses, strategic frameworks, business education, leadership development and professional problem-solving."]],
+ successIntro:"Your higher self is not the woman who works harder than everyone else. She is the woman who understands how to leverage her expertise, develop systems and position herself for higher-value opportunities.",
+ moves:[["Carrying every responsibility","Delegating and developing systems"],["Providing strategy without compensation","Packaging expertise into premium offers"],["Pursuing multiple assignments simultaneously","Establishing one primary business direction"],["Overanalyzing before taking action","Testing, executing and refining"],["Depending entirely on personal effort","Developing scalable business processes"],["Being respected but difficult to hire","Establishing a clear professional client pathway"]],
+ principle:"Your knowledge becomes more commercially valuable when it is organized into a repeatable methodology that addresses a high-value problem.",
+ assignment:"Become a woman who leads strategically, builds sustainably, attracts qualified clients and establishes a business model capable of supporting her financial and professional goals."}
+};
+
+const CLARITY = ["My Daughter Archetype","My preferred marketplace area of focus","My top three potential coaching niches","My strongest professional skills","My most valuable life experiences","The problem I am qualified to solve","The type of person I want to serve","My ideal client's three biggest problems","The outcome my ideal client desires","My potential coaching offer","My desired monthly business revenue","My primary social media platform"];
+
 /* ---------- state ---------- */
-const S = {view:"cover", name:"", email:"", program:"", q:0, answers:Array(Q.length).fill(null), sent:false, result:null, scores:null, finishedAt:null, admin:false, owner:false};
+const S = {view:"cover", name:"", email:"", program:"", q:0, answers:Array(Q.length).fill(null), sent:false, result:null, scores:null, finishedAt:null, admin:false, owner:false, clarity:Array(12).fill("")};
 const STEPS = [["welcome","Welcome"],["quiz","Assessment"],["send","Send Results"],["results","Your Results"]];
 const ORDER = ["cover","welcome","quiz","send","results","next"];
 
@@ -497,27 +647,43 @@ function list(items){ return `<ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}
 function area(n, title, inner){ return `<section class="area"><h3><span class="n">${String(n).padStart(2,"0")}</span>${title}</h3>${inner}</section>`; }
 
 function vResults(){
-  const d = R[S.result], t = S.scores;
+  const d = R[S.result], x = X[S.result], t = S.scores;
   const chips = ["CG","M","C"].map(k=>`<span class="chip ${k===S.result?"win":""}">${SHORT[k]} ${t[k]}</span>`).join("");
-  let n = 0, h = "";
-  h += area(++n,"Your Spiritual Identity", d.identity.split("\n\n").map(x=>`<p>${esc(x)}</p>`).join(""));
-  h += area(++n,"Your Spiritual Gift Categories", `<ol>${d.cats.map(c=>`<li><span class="label">${esc(c[0])}:</span> ${esc(c[1])}</li>`).join("")}</ol>
+  const T = n => DIMENSIONS[n-1][0];
+  let h = "";
+  h += area(1,T(1), `<div class="arch"><p class="arch-t">${esc(x.head[0])}</p><p class="arch-w">${esc(x.head[1])}</p><p>${esc(x.head[2])}</p></div>`+d.identity.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join(""));
+  h += area(2,T(2), `<ol>${d.cats.map(c=>`<li><span class="label">${esc(c[0])}:</span> ${esc(c[1])}</li>`).join("")}</ol>
      <p><span class="label">Your spiritual gifts:</span> ${esc(d.gifts)}</p>
      <p><em>Gifts all three Daughters share:</em> ${SHARED}.</p>
      <p><em>Your skills and abilities:</em> ${esc(d.skills)}.</p>`);
-  h += area(++n,"Your Crisis Self in Business", `<p><em>How you show up when you're out of alignment:</em></p>${list(d.crisis)}`);
-  h += area(++n,"Your Higher Self in Business", `<p><em>The woman you are becoming:</em></p>${list(d.higher)}`);
-  h += area(++n,"Your Strengths in the Marketplace", list(d.strengths));
-  h += area(++n,"Your Growth Areas", list(d.growth));
-  h += area(++n,"Your Zone of Genius", `<p>${esc(d.genius)}</p>`);
-  h += area(++n,"Your Marketplace Gifts", `<div class="tablebox"><table><thead><tr><th>Gift</th><th>Industries and niches</th><th>Business ideas</th><th>Services you'd offer</th><th>Your action step</th></tr></thead><tbody>${d.market.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
-  h += area(++n,"Your Offer Options", Object.entries(d.offers).map(([k,v])=>`<p><span class="label">${k}:</span> ${esc(v)}</p>${k==="Coaching niches"&&d.care?`<p class="note"><em>A note on care:</em> ${esc(d.care)}</p>`:""}`).join(""));
-  h += area(++n,`Your Marketplace Match: ${esc(d.match[0])}`, `<p>${esc(d.match[1])}</p>`);
-  h += area(++n,"Who You're Called to Serve", `<p>${esc(d.serve[0])}</p>${list(d.serve[1])}<p><span class="label">Her core personality:</span> ${esc(d.serve[2])}</p>`);
-  h += area(++n,"Your Purpose Statement Starter", `<p class="lede">${esc(d.purpose)}</p>`);
-  h += area(++n,"Where to Show Up", `<p>${esc(d.where)}</p>`);
-  h += area(++n,"How You're Meant to Show Up", `<p><span class="label">Your communicator type: ${esc(d.show[0])}.</span> ${esc(d.show[1])}</p><ol>${d.show[2].map(v=>`<li><span class="label">${esc(v[0])}:</span> ${esc(v[1])}</li>`).join("")}</ol>`);
-  h += area(++n,"Your Next Steps", `<div class="letter"><span class="sal">${esc(d.letter[0])}</span>${esc(d.letter[1])}</div>`);
+  h += area(3,T(3), `<p><em>How you show up when you're out of alignment:</em></p>${list(d.crisis)}`);
+  h += area(4,T(4), `<p><em>The woman you are becoming:</em></p>${list(d.higher)}`);
+  h += area(5,T(5), list(d.strengths));
+  h += area(6,T(6), list(d.growth));
+  h += area(7,T(7), `<p>${esc(d.genius)}</p>`);
+  h += area(8,T(8), (x.focusIntro?`<p>${esc(x.focusIntro)}</p>`:"")+x.focus.map(f=>`<div class="card"><p class="eyebrow2">${esc(f[0])}</p><p class="card-t">${esc(f[1])}</p>${f[2].map(p=>`<p>${esc(p)}</p>`).join("")}</div>`).join(""));
+  h += area(9,T(9), x.niches.map(([mk,rows])=>`<p class="sub">${esc(mk)}</p><div class="tablebox"><table class="t3"><thead><tr><th>Coaching niche</th><th>Problem you may help solve</th><th>Suggested offer price to test</th></tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("")
+     + `<p><span class="label">Commercial opportunities to investigate first:</span> ${esc(x.investigate)}</p>`);
+  h += area(10,T(10), `<p>${esc(x.clientIntro)}</p>`+x.clients.map(c=>`<div class="card"><p class="card-t">If you choose ${esc(c[0])}</p>
+     <p><span class="label">Her personality:</span> ${esc(c[1])}</p>
+     <p><span class="label">Her three primary problems:</span></p>${list(c[2])}
+     <p><span class="label">Her desired outcome:</span> ${esc(c[3])}</p>
+     <p><span class="label">What she may invest in:</span> ${esc(c[4])}</p></div>`).join(""));
+  h += area(11,T(11), `<p><span class="label">Your communicator type:</span> ${esc(x.communicator)}.</p>`+x.platforms.map(p=>`<div class="card"><p class="card-t">${esc(p[0])}</p><p>${esc(p[1])}</p><p><span class="label">Recommended content:</span> ${esc(p[2])}</p></div>`).join(""));
+  h += area(12,T(12), `<p>${esc(x.successIntro)}</p><div class="tablebox"><table class="t2"><thead><tr><th>Move away from</th><th>Develop instead</th></tr></thead><tbody>${x.moves.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></div>
+     <p><span class="label">Your marketplace success principle:</span> ${esc(x.principle)}</p>
+     <p><span class="label">Your higher-self assignment:</span> ${esc(x.assignment)}</p>`);
+  const clarity = `<section class="clarity panel" aria-labelledby="cmTitle">
+      <p class="eyebrow2">THE CALLED DAUGHTER IDENTITY CODE™</p>
+      <h3 id="cmTitle">My Marketplace Clarity Map</h3>
+      <div class="row between"><p class="small">12 areas of reflection to help you begin developing your coaching business.</p><p class="prog">Reflection progress <b id="cmCount">0/12</b></p></div>
+      ${CLARITY.map((q,i)=>`<label class="f">${String(i+1).padStart(2,"0")} · ${esc(q)}<textarea data-cm="${i}" rows="2">${esc(S.clarity[i]||"")}</textarea></label>`).join("")}
+      <div class="row"><button class="btn ghost" id="cmCopy" type="button">Copy my completed clarity map</button><span class="note" id="cmMsg" role="status"></span></div>
+      <p class="note">Copy your reflections to your personal notes or bring them to your coaching consultation.</p>
+    </section>`;
+  const steps = [["Your Niche","Review your recommended marketplace areas and coaching niches. Identify which opportunities align with your professional expertise, spiritual gifts, personal experiences and the problems you are equipped to solve."],
+    ["Your Ideal Client","Determine who may benefit most from your knowledge and experience. Identify her specific problems, her deepest desires and the transformation she is seeking."],
+    ["Your Offer","Begin developing a structured coaching offer that addresses a specific problem for your ideal client. Consider what you will teach, how you will serve her and what practical outcome your coaching will help her work toward."]];
   return `<section class="page">
     <div class="copy">
       <p class="lede">Blessings, woman of God.</p>
@@ -528,20 +694,48 @@ function vResults(){
     <div class="result-head">
       <p class="eyebrow">Your Spiritual Daughter Archetype Is</p>
       <h2>${NAMES[S.result]}</h2>
-      <p class="desc">${esc(d.desc)}</p>
+      <p class="desc">${esc(x.head[0])}</p>
       <div class="scores">${chips}</div>
     </div>
+    <p class="dims">The 12 Dimensions of Spiritual Identity &amp; Marketplace Alignment™</p>
     ${h}
+    <section class="area"><h3>Your Next Steps</h3>
+      <p class="lede">Now that you know more about who you are, it's time to discover what you can offer.</p>
+      <p>Your assessment has given you insight into your spiritual identity, natural abilities, marketplace strengths, potential audience and the coaching niches that may best align with your personality.</p>
+      <p>Your next assignment is to take this information, write it down and begin mapping out your coaching business.</p>
+      <p>Focus on becoming clear in three essential areas:</p>
+      ${steps.map((s,i)=>`<div class="card"><p class="card-t"><span class="label">0${i+1}.</span> ${s[0]}</p><p>${s[1]}</p></div>`).join("")}
+      <p>You do not need to build everything at once. Your first priority is clarity.</p>
+      <p class="lede">Clarity on your niche. Clarity on your ideal client. Clarity on your offer.</p>
+    </section>
+    ${clarity}
     <div class="row center" style="padding-top:8px">
       <button class="btn ghost" id="dl" hidden>Download My Results</button>
     </div>
     <div class="letter" style="text-align:center;display:grid;gap:14px;justify-items:center">
-      <span class="sal" style="font-size:30px;font-style:normal;font-weight:700">You Know Who You Are. Now Let's Build It.</span>
-      <p style="font-family:var(--body);font-size:15px">Apply to work with me. You'll answer a few short questions and choose a time for a 20-minute call with me, so we can talk about your next step.</p>
-      <a class="btn" href="${APPLY_URL}" target="_blank" rel="noopener">Apply to Work With Me</a>
+      <span class="sal" style="font-size:30px;font-style:normal;font-weight:700">Need help turning your assessment into an aligned coaching business?</span>
+      <p style="font-family:var(--body);font-size:15px">If you are not currently enrolled in one of Naomi Shaffer's coaching programs or mentorships, you are invited to connect with her for further guidance.</p>
+      <p style="font-family:var(--body);font-size:15px">Together, you can explore your assessment results, narrow down your marketplace opportunities and begin developing an offer that aligns with your identity, expertise and financial goals.</p>
+      <a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener">Book a Call with Naomi</a>
+      <p style="font-style:italic">From Spiritual Identity to Marketplace Impact and Income.</p>
+      <p style="font-family:var(--body);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)">Kingdom Roe Coaching &amp; Consulting</p>
     </div>
     <p class="note" id="dlMsg" role="status" style="text-align:center"></p>
   </section>`;
+}
+
+function clarityText(){
+  return ["MY MARKETPLACE CLARITY MAP", ...CLARITY.map((q,i)=>`${String(i+1).padStart(2,"0")} · ${q}: ${(S.clarity[i]||"").trim()}`)].join("\n");
+}
+function setupClarity(){
+  const upd=()=>{ $("#cmCount").textContent = S.clarity.filter(v=>v&&v.trim()).length+"/12"; };
+  document.querySelectorAll("[data-cm]").forEach(el=>el.oninput=()=>{ S.clarity[+el.dataset.cm]=el.value; upd(); });
+  upd();
+  $("#cmCopy").onclick=()=>{
+    const m=$("#cmMsg");
+    try{ navigator.clipboard.writeText(clarityText()).then(()=>m.textContent="Your clarity map was copied.",()=>m.textContent="Copying isn't available here. Select your answers and copy them."); }
+    catch(e){ m.textContent="Copying isn't available here. Select your answers and copy them."; }
+  };
 }
 
 function vNext(){
@@ -622,6 +816,7 @@ function render(){
   }
   if(S.view==="results"){
     setupDownload();
+    setupClarity();
   }
   if(S.view==="next") $("#backRes").onclick=()=>go("results");
 }
@@ -634,15 +829,18 @@ async function setupDownload(){
   b.hidden=false;
   b.onclick = async ()=>{
     const d=R[S.result], msg=document.getElementById("dlMsg");
-    const parts=[`THE SPIRITUAL DAUGHTER ARCHETYPE ASSESSMENT`,`${S.name} · ${S.finishedAt}`,``,`Your Spiritual Daughter Archetype: ${NAMES[S.result]} (${d.desc})`,``,d.identity,``,
-      `SPIRITUAL GIFT CATEGORIES`,...d.cats.map(c=>`- ${c[0]}: ${c[1]}`),`Your spiritual gifts: ${d.gifts}`,``,
-      `CRISIS SELF IN BUSINESS`,...d.crisis.map(x=>"- "+x),``,`HIGHER SELF IN BUSINESS`,...d.higher.map(x=>"- "+x),``,
-      `STRENGTHS`,...d.strengths.map(x=>"- "+x),``,`GROWTH AREAS`,...d.growth.map(x=>"- "+x),``,`ZONE OF GENIUS`,d.genius,``,
-      `MARKETPLACE GIFTS`,...d.market.map(r=>`- ${r[0]}: ${r[1]}. Ideas: ${r[2]}. Services: ${r[3]}. Action step: ${r[4]}.`),``,
-      `OFFER OPTIONS`,...Object.entries(d.offers).map(([k,v])=>`${k}: ${v}`),``,`MARKETPLACE MATCH: ${d.match[0]}`,d.match[1],``,
-      `WHO YOU'RE CALLED TO SERVE`,d.serve[0],...d.serve[1].map(x=>"- "+x),`Her core personality: ${d.serve[2]}`,``,
-      `PURPOSE STATEMENT STARTER`,d.purpose,``,`WHERE TO SHOW UP`,d.where,``,`HOW YOU'RE MEANT TO SHOW UP: ${d.show[0]}`,...d.show[2].map(v=>`- ${v[0]}: ${v[1]}`),``,
-      d.letter[0],d.letter[1]];
+    const x=X[S.result], L=(n)=>`${String(n).padStart(2,"0")} · ${DIMENSIONS[n-1][0].toUpperCase()}`;
+    const parts=[`THE SPIRITUAL DAUGHTER ARCHETYPE ASSESSMENT`,`${S.name} · ${S.finishedAt}`,``,`THE 12 DIMENSIONS OF SPIRITUAL IDENTITY & MARKETPLACE ALIGNMENT™`,``,
+      L(1),`${NAMES[S.result]}: ${x.head[0]}`,x.head[1],x.head[2],``,d.identity,``,
+      L(2),...d.cats.map(c=>`- ${c[0]}: ${c[1]}`),`Your spiritual gifts: ${d.gifts}`,`Gifts all three Daughters share: ${SHARED}.`,`Your skills and abilities: ${d.skills}.`,``,
+      L(3),...d.crisis.map(v=>"- "+v),``,L(4),...d.higher.map(v=>"- "+v),``,
+      L(5),...d.strengths.map(v=>"- "+v),``,L(6),...d.growth.map(v=>"- "+v),``,L(7),d.genius,``,
+      L(8),...(x.focusIntro?[x.focusIntro]:[]),...x.focus.flatMap(f=>[`${f[0]}: ${f[1]}`,...f[2]]),``,
+      L(9),...x.niches.flatMap(([mk,rows])=>[mk,...rows.map(r=>`- ${r[0]}. Problem: ${r[1]}. Suggested offer price to test: ${r[2]}`)]),`Commercial opportunities to investigate first: ${x.investigate}`,``,
+      L(10),x.clientIntro,...x.clients.flatMap(c=>[`If you choose ${c[0]}`,`Her personality: ${c[1]}`,`Her three primary problems:`,...c[2].map(v=>"- "+v),`Her desired outcome: ${c[3]}`,`What she may invest in: ${c[4]}`,``]),
+      L(11),`Your communicator type: ${x.communicator}.`,...x.platforms.flatMap(p=>[p[0],p[1],`Recommended content: ${p[2]}`]),``,
+      L(12),x.successIntro,...x.moves.map(m=>`- Move away from: ${m[0]}. Develop instead: ${m[1]}.`),`Your marketplace success principle: ${x.principle}`,`Your higher-self assignment: ${x.assignment}`,``,
+      clarityText(),``,`Book a Call with Naomi: ${BOOK_URL}`,`From Spiritual Identity to Marketplace Impact and Income.`,`Kingdom Roe Coaching & Consulting`];
     try{ await downloads.save({filename:`Spiritual Daughter Results - ${S.name||"My Results"}.txt`, data:parts.join("\n")}); msg.textContent="Your results were saved."; }
     catch(e){ msg.textContent = e && e.code==="declined" ? "" : "Saving isn't available here. You can copy your results from the Send step."; }
   };
