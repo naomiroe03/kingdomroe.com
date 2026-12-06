@@ -128,6 +128,26 @@ Rules:
 - Every call to action must be exactly: Follow this page for more.
 - Do not promise income or specific results.`;
 
+const creatorPrompt = `You are a content strategist for faith-based coaches. Help me turn my content idea into a ready-to-post video script and captions.
+
+My niche: [I HELP (WHO IT'S FOR) (WHAT I HELP THEM DO)]
+My ideal client: [DESCRIBE HER IN 2 OR 3 SENTENCES: WHO SHE IS, WHAT SHE IS STRUGGLING WITH AND WHAT SHE WANTS]
+My content idea: [PASTE YOUR IDEA OR THE QUESTION IT ANSWERS]
+Content type: [PROBLEM-SOLVING OR DESIRE-DRIVEN]
+Post type: [TALKING HEAD VIDEO, B-ROLL VIDEO OR CAROUSEL POST]
+
+Write:
+1. Hook: one sentence that stops her from scrolling. For problem-solving, name her struggle. For desire-driven, paint the life she wants.
+2. Value: 3 to 5 sentences I can say or show in under 60 seconds. Leave a blank where I share my own short story: ___. For a B-roll video, write it as short lines of text for the screen. For a carousel post, write one short line for each slide (5 to 7 slides).
+3. Call to action: exactly "Follow this page for more."
+4. TikTok caption: 1 to 2 short sentences that tell a mini story and end with a call to action, plus 3 to 5 hashtags.
+5. Instagram caption: 3 to 5 sentences that tell a short story and end with a call to action, plus 5 to 8 hashtags.
+
+Rules:
+- Write the way I talk: warm, clear and confident.
+- Do not write my personal story for me.
+- Do not promise income or specific results.`;
+
 const introPost = `1. Hook: "If you're a [WHO YOU SERVE] who [HER STRUGGLE], this page is for you."
 2. Hi, my name is: "Hi, my name is [YOUR NAME], and I help [WHO YOU SERVE] [WHAT YOU HELP HER DO] so she can [THE RESULT SHE WANTS]."
 3. Why trust me: "I [YOUR EXPERIENCE, YOUR STORY OR A RESULT]."
@@ -292,16 +312,26 @@ ${idealExample}` },
   },
   {
     title: 'Twenty Pieces Strong',
-    date: 'Sunday, December 6', kind: 'fpa',
-    why: 'Last night you kept 10 problem-solving content ideas. Today you create 20 desire-driven content ideas and keep your best 10. That gives you 20 content ideas ready to use. You also get to see the three kinds of videos you can make with them.',
+    date: 'Sunday, December 6', kind: 'class',
+    why: 'Tonight we make your niche simple, learn the two kinds of content that attract the right people, and look at the three kinds of posts you can make on TikTok. Then you get ready to post 3 times tomorrow.',
     steps: [
-      'Use Prompt 5 to create 20 desire-driven content ideas: 10 videos and 10 written Facebook posts.',
-      'Pick the 10 you will use, and fill in the value with your own story. With your 10 problem-solving ideas from Day 4, you now have 20.',
-      'Look at the three kinds of videos below: talking head videos, B-roll videos and carousel posts. Think about which of your 20 pieces fits each one.',
+      'Before class, post your 2 pieces of content for today. Haven’t posted yet? We’ll post them together in class.',
+      'Join tonight’s class at 5:00 PM Central.',
+      'Make your niche simple with this formula: “I help [WHO IT’S FOR] [WHAT I HELP THEM DO].” My niche: “I help Christian women of color build profitable online coaching businesses.”',
+      'Problem-solving content names a struggle she has right now and gives her a quick answer or next step. She feels understood.',
+      'Desire-driven content paints the life she wants and shows her what’s possible. She feels hope.',
+      'Every post follows the same formula: a hook, value and a call to action (“Follow this page for more”).',
+      'Learn the 3 kinds of posts on TikTok: talking head videos, B-roll videos and carousel posts (see below).',
+      'Use Prompt 5 if you need more desire-driven ideas. Then use the Content Creator Prompt to turn any idea into your hook, value, call to action, TikTok caption and Instagram caption.',
+      'Post 3 times tomorrow, before or during class: once in the morning, once in the afternoon, and once at night. Use problem-solving content, desire-driven content or both.',
+      'Your mix: 2 B-roll videos and 1 talking head video, or 2 carousel posts and 1 talking head video, or mix and match.',
     ],
-    prompts: [{ name: 'Prompt 5: 20 Desire-Driven Content Ideas', text: desirePrompt, note: 'Desire-driven content speaks to what she wants, so she feels hope.\n\nVideo example:\n#1 · Desire-Driven · Video\nQuestion it answers: “Will tax season ever stop stressing me out?”\nHook: “Imagine walking into tax season calm, because your books are already done.”\nValue: Here’s where you share a short, relatable story about a time you or a client felt that calm, like ___. Then share what changed once you got there: ___.\nCall to action: Follow this page for more.\n\nWritten Facebook post example:\n#2 · Desire-Driven · Written Facebook Post\nQuestion it answers: “How do I know what I can pay myself?”\nHook: “The first month my client paid herself on purpose, she called me in tears.”\nValue: Here’s where you tell the short story of a client who ___. Then share what made the difference: ___.\nCall to action: Follow this page for more.' }],
-    styles: true,
-    homework: ['A screenshot of the 10 desire-driven content ideas you picked'],
+    prompts: [
+      { name: 'Content Creator Prompt', text: creatorPrompt, note: 'Example · Desire-Driven Video\nHook: “Imagine waking up to a message from a woman asking how she can work with you.”\nValue: “That’s what happens when your content speaks straight to the woman God sent you to. You need a clear message, one clear offer and the courage to keep showing up.”\nCall to action: “Follow this page for more.”' },
+      { name: 'Prompt 5: 20 Desire-Driven Content Ideas', text: desirePrompt, note: 'Desire-driven content speaks to what she wants, so she feels hope.\n\nVideo example:\n#1 · Desire-Driven · Video\nQuestion it answers: “Will tax season ever stop stressing me out?”\nHook: “Imagine walking into tax season calm, because your books are already done.”\nValue: Here’s where you share a short, relatable story about a time you or a client felt that calm, like ___. Then share what changed once you got there: ___.\nCall to action: Follow this page for more.\n\nWritten Facebook post example:\n#2 · Desire-Driven · Written Facebook Post\nQuestion it answers: “How do I know what I can pay myself?”\nHook: “The first month my client paid herself on purpose, she called me in tears.”\nValue: Here’s where you tell the short story of a client who ___. Then share what made the difference: ___.\nCall to action: Follow this page for more.' },
+    ],
+    howto: [talking, broll, carousel],
+    homework: ['Due before class tomorrow, Monday, December 7, at 5:00 PM Central:', 'Post 3 times: in the morning, in the afternoon and at night (before or during class).', 'Use problem-solving content, desire-driven content or both.', 'Your mix: 2 B-roll videos and 1 talking head video, 2 carousel posts and 1 talking head video, or mix and match.', 'Upload the links or screenshots of your 3 posts in the Homework Portal.'],
   },
   {
     title: 'Show Up Without Saying a Word',
@@ -311,7 +341,7 @@ ${idealExample}` },
       'Before class, download the TikTok Studio app.',
       'Join tonight’s class at 5:00 PM Central. We will start with TikTok Studio, then B-roll and carousels.',
       'Learn to write captions that tell a short story and end with a call to action.',
-      'Tonight, make B-roll videos and carousel posts from your 20 pieces, and post them. Post 3 times today.',
+      'Tonight, make B-roll videos and carousel posts from your 20 pieces, and post them. Post 3 times today: in the morning, in the afternoon and at night (before or during class).',
     ],
     howto: [studio, broll, carousel],
     homework: ['Screenshots or links of your 3 posts today'],
@@ -676,6 +706,7 @@ const HELD: number[] = [];
       { at: '2026-12-02T17:00:00-06:00', name: 'Day 1 · It Starts With Identity', day: 'Wednesday, December 2' },
       { at: '2026-12-03T17:00:00-06:00', name: 'Day 2 · Who God Sent You To', day: 'Thursday, December 3' },
       { at: '2026-12-05T17:00:00-06:00', name: 'Day 4 · Say It With Purpose', day: 'Saturday, December 5' },
+      { at: '2026-12-06T17:00:00-06:00', name: 'Day 5 · Twenty Pieces Strong', day: 'Sunday, December 6' },
       { at: '2026-12-07T17:00:00-06:00', name: 'Day 6 · Show Up Without Saying a Word', day: 'Monday, December 7' },
       { at: '2026-12-09T17:00:00-06:00', name: 'Day 8 · Celebration Night', day: 'Wednesday, December 9' }
     ];
