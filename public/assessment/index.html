@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="The Spiritual Daughter Archetype Assessment by Kingdom Roe Coaching & Consulting.">
-<title>Spiritual Daughter Archetype Assessment</title>
+<meta name="description" content="The Called Daughter Identity Code™ by Kingdom Roe Coaching & Consulting.">
+<title>The Called Daughter Identity Code</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap">
@@ -559,14 +559,14 @@ function vCover(){
   return `<section class="cover">
     <div class="photo"><img src="daughters.jpg" alt="Three Christian businesswomen smiling with arms crossed"></div>
     <p class="kicker">Kingdom Roe Coaching &amp; Consulting</p>
-    <h1 class="title">The Spiritual Daughter Archetype Assessment</h1>
+    <h1 class="title">The Called Daughter Identity Code™</h1>
     <div class="ribbon"><span>Full Assessment</span></div>
     <p class="tagline">For women transitioning from ministry into the online space as a coach, consultant or service provider.</p>
     <ul class="inside">
-      <li>Your Spiritual Daughter Archetype and your three spiritual gift categories</li>
-      <li>Your zone of genius, your strengths and your growth areas</li>
-      <li>Your marketplace gifts, with the industries, business ideas and services that fit them</li>
-      <li>Who you're called to serve, what to offer her and how to show up online</li>
+      <li>Your Spiritual Daughter Archetype, your spiritual gifts and your natural abilities</li>
+      <li>Your crisis self, your higher self, your strengths and your zone of genius</li>
+      <li>Your marketplace areas of focus and your top 10 aligned coaching niches</li>
+      <li>Your ideal client, your visibility strategy and your marketplace success strategy</li>
     </ul>
     <form class="panel form" id="coverForm" novalidate>
       <label class="f" for="nm">Your name<input type="text" id="nm" autocomplete="name" value="${esc(S.name)}"></label>
@@ -830,7 +830,7 @@ async function setupDownload(){
   b.onclick = async ()=>{
     const d=R[S.result], msg=document.getElementById("dlMsg");
     const x=X[S.result], L=(n)=>`${String(n).padStart(2,"0")} · ${DIMENSIONS[n-1][0].toUpperCase()}`;
-    const parts=[`THE SPIRITUAL DAUGHTER ARCHETYPE ASSESSMENT`,`${S.name} · ${S.finishedAt}`,``,`THE 12 DIMENSIONS OF SPIRITUAL IDENTITY & MARKETPLACE ALIGNMENT™`,``,
+    const parts=[`THE CALLED DAUGHTER IDENTITY CODE™`,`${S.name} · ${S.finishedAt}`,``,`THE 12 DIMENSIONS OF SPIRITUAL IDENTITY & MARKETPLACE ALIGNMENT™`,``,
       L(1),`${NAMES[S.result]}: ${x.head[0]}`,x.head[1],x.head[2],``,d.identity,``,
       L(2),...d.cats.map(c=>`- ${c[0]}: ${c[1]}`),`Your spiritual gifts: ${d.gifts}`,`Gifts all three Daughters share: ${SHARED}.`,`Your skills and abilities: ${d.skills}.`,``,
       L(3),...d.crisis.map(v=>"- "+v),``,L(4),...d.higher.map(v=>"- "+v),``,
@@ -841,7 +841,7 @@ async function setupDownload(){
       L(11),`Your communicator type: ${x.communicator}.`,...x.platforms.flatMap(p=>[p[0],p[1],`Recommended content: ${p[2]}`]),``,
       L(12),x.successIntro,...x.moves.map(m=>`- Move away from: ${m[0]}. Develop instead: ${m[1]}.`),`Your marketplace success principle: ${x.principle}`,`Your higher-self assignment: ${x.assignment}`,``,
       clarityText(),``,`Book a Call with Naomi: ${BOOK_URL}`,`From Spiritual Identity to Marketplace Impact and Income.`,`Kingdom Roe Coaching & Consulting`];
-    try{ await downloads.save({filename:`Spiritual Daughter Results - ${S.name||"My Results"}.txt`, data:parts.join("\n")}); msg.textContent="Your results were saved."; }
+    try{ await downloads.save({filename:`Called Daughter Identity Code Results - ${S.name||"My Results"}.txt`, data:parts.join("\n")}); msg.textContent="Your results were saved."; }
     catch(e){ msg.textContent = e && e.code==="declined" ? "" : "Saving isn't available here. You can copy your results from the Send step."; }
   };
 }
