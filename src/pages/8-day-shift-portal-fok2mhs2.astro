@@ -632,6 +632,8 @@ const HELD: number[] = [];
     var expanded = [];
     // Day 1 is closed and checked for everyone once Day 2 opens.
     if (Date.now() >= Date.parse('2026-12-03T17:05:00-06:00') && done.indexOf(1) === -1) { done.push(1); save(); }
+    // Days Naomi has opened for everyone, even if the day before isn't marked complete.
+    var OPEN_NOW = [5];
     function render() {
       // A day opens at 5:05 PM Central on its date, and after the day before it is complete.
       var now = Date.now();
@@ -640,7 +642,7 @@ const HELD: number[] = [];
         var n = +el.dataset.day;
         var isDone = done.indexOf(n) !== -1;
         var timeOk = now >= Date.parse(el.dataset.open);
-        var prevOk = n === 1 || done.indexOf(n - 1) !== -1;
+        var prevOk = n === 1 || OPEN_NOW.indexOf(n) !== -1 || done.indexOf(n - 1) !== -1;
         var open = timeOk && prevOk;
         if (open && !isDone && !current) current = n;
         el.classList.toggle('locked', !open);
