@@ -6,7 +6,6 @@ import { COHORT, COHORT_APPLY_URL, STRATEGY } from '../site';
 
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const beginsShort = COHORT.begins.replace(/^[A-Za-z]+, /, '');
 ---
 <Base
   title="Work With Me | Kingdom Roe"
@@ -32,7 +31,6 @@ const beginsShort = COHORT.begins.replace(/^[A-Za-z]+, /, '');
             <li><Fragment set:html={check} />6 months of group sessions and hands-on labs</li>
             <li><Fragment set:html={check} />A full year in our private online community</li>
           </ul>
-          <p class="date">Next cohort begins {beginsShort}</p>
           <div class="cta">
             <a class="btn" href={COHORT_APPLY_URL} target="_blank" rel="noopener">Apply to Work With Me <Fragment set:html={arrow} /></a>
             <p class="note">Answer a few short questions, then choose a time for a 20-minute call with me. We’ll talk about whether the cohort is the right fit for you.</p>

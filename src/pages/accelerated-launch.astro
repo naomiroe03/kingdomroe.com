@@ -1,0 +1,259 @@
+---
+// The 90-Day Accelerated Launch Cohort: the page to enroll. She reads the terms, checks the box,
+// types her full name and email, then picks Pay in Full or Pay Monthly and goes to Stripe.
+// A copy of her signed agreement is saved on the website and emailed to Naomi.
+import Base from '../layouts/Base.astro';
+import { ACCELERATED as A, EMAIL } from '../site';
+
+const TERMS_VERSION = 'December 7, 2026';
+
+// Same terms as Visible & Launched™, changed for the 90 days. Edit the wording here.
+const terms = [
+  ['The Program', `The ${A.name} (the “Program”), built on The Called Method™, is offered by Naomi Roe LLC, doing business as Kingdom Roe Coaching &amp; Consulting. The Program runs from ${A.begins} to ${A.ends} and includes live group coaching held by video in our private online community and access to the Kingdom Roe digital portal. Dates and times may change, and we will let you know as soon as possible if a session must be rescheduled.`],
+  ['Your Investment and Payment Commitment', `The regular investment for the Program is ${A.originalPrice}. The sale investment is ${A.price}. The Program is not a pay-as-you-go program. By enrolling, you commit to the full investment. If you choose a payment plan, the full balance remains due and payable to Naomi Roe LLC, regardless of your attendance, participation or withdrawal from the Program.`],
+  ['Payment Options', `<strong>Pay in Full:</strong> ${A.price}, paid when you enroll. No deposit is needed.<br><strong>Pay Monthly (enroll before January 1, 2027):</strong> a $97 deposit when you enroll, then $300 due January 1 to 5, $300 due February 1 to 5 and $300 due March 1 to 5, 2027.<br><strong>Pay Monthly (enroll January 1 to 10, 2027):</strong> $397 when you enroll (the $97 deposit and your January payment), then $300 due February 1 to 5 and $300 due March 1 to 5, 2027.<br>Monthly payments total ${A.price}. You will receive an email with a link to pay before each payment is due. Enrollment closes ${A.enrollmentCloses}.`],
+  ['Late or Missed Payments', `If a monthly payment is not received by the 5th of the month, your access to the live sessions, the community and the digital portal may be paused until your payment is made. The full balance remains due.`],
+  ['Digital Products and Portal Access', `Upon payment, you receive immediate access to the Kingdom Roe digital portal and the digital products in it. Because digital products can be accessed and downloaded right away, they cannot be returned.`],
+  ['Cancellation Within 3 Days', `You may cancel within three (3) calendar days of your payment date. Because of the immediate access to digital products and the administrative costs of enrollment, a non-refundable portion of twenty-five percent (25%) to forty percent (40%) of the amount paid will be retained by Naomi Roe LLC. Any refund issued will be the amount paid, minus the retained portion. The $97 deposit is non-refundable.`],
+  ['Cancellation After 3 Days', `After the three (3) day cancellation period, all refunds are at the sole discretion of Naomi Roe LLC. A request for a refund before the Program start date must be made in writing. Naomi Roe LLC will respond by email or schedule a call to review the request. Any approved refund remains subject to the retained portion described above.`],
+  ['Loss of Access', `Upon cancellation, your access to the digital portal and all products in it will end within twenty-four (24) hours.`],
+  ['How to Cancel', `Email <a href="mailto:${EMAIL}">${EMAIL}</a> with “Cancel” in the subject line. Your cancellation date is the date Naomi Roe LLC receives your email.`],
+  ['Earnings Disclaimer', `Any income or earnings you receive is based upon your experience, expertise and work ethic. Earning potential and amount is not promised or guaranteed. Kingdom Roe Coaching &amp; Consulting, Naomi Roe LLC and Naomi Shaffer do not promise that you will earn a specific amount of income, gain a specific number of clients or reach a specific result. Testimonials and examples are the experiences of others and are not a promise of your results.`],
+  ['Consulting and Coaching, Not Legal Advice or Therapy', `The Program provides consulting and coaching. It is not legal advice or therapy. Naomi Shaffer is a licensed pastor and minister. Any ministry counseling or emotional support offered is spiritual in nature and is received at your own discretion. You are responsible for your own decisions, actions and results.`],
+  ['Your Participation', `You agree to attend live sessions or review the replays, complete your faith-performing actions, and take part in the community with honor and respect. Your results depend on the work you put in.`],
+  ['Our Content Belongs to Us', `All Program materials, including teachings, workbooks, templates, recordings, the portal and the names The Called Method™ and ${A.name}, belong to Naomi Roe LLC. They are for your personal use only. You may not copy, record, share, sell, teach or create products from them without written permission.`],
+  ['Community and Confidentiality', `Please keep what other members share confidential, and treat everyone with respect. Anyone who is disruptive or disrespectful may be removed from the Program and the community without a refund.`],
+  ['Governing Law', `This agreement is governed by the laws of the State of Mississippi. Any dispute will be brought in the state or federal courts located in or serving Lowndes County, Mississippi. Before filing any claim, you agree to first contact us in writing and allow thirty (30) days to resolve it in good faith.`],
+  ['Entire Agreement', `These terms, your receipt, the terms shown at checkout and the <a href="/terms/" target="_blank" rel="noopener">Terms of Use</a> are the entire agreement between you and Naomi Roe LLC. If any part is found to be invalid, the rest remains in full effect.`],
+  ['Your Electronic Signature', `You confirm that you are at least 18 years old. Checking the box below and typing your name counts as your electronic signature, which Mississippi law recognizes under the Uniform Electronic Transactions Act.`],
+];
+---
+<Base
+  focused
+  title={`${A.name} | Kingdom Roe`}
+  description={`Enroll in the ${A.name}, ${A.begins.replace(/^[A-Za-z]+, /, '')} to ${A.ends.replace(/^[A-Za-z]+, /, '')}.`}
+>
+  <section class="band agree">
+    <div class="wrap">
+      <div class="card">
+        <p class="eyebrow">The Called Method™</p>
+        <h1>{A.name}</h1>
+        <hr class="rule" />
+        <div class="welcome">
+          <p>Many Christian coaches have a hard time anchoring their true self in their coaching. They feel they have to measure up to someone else’s idea of how a coach should be. But if God led you here, there is purpose and truth in what you have to offer.</p>
+          <p>In 90 days, we anchor who you are, align your offer with your calling and create content that attracts paying clients. <strong>It’s time to walk in your truth.</strong></p>
+          <p class="sig">Naomi</p>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Begins</dt><dd>{A.begins}</dd></div>
+          <div><dt>Ends</dt><dd>{A.ends}</dd></div>
+          <div><dt>Enrollment closes</dt><dd>{A.enrollmentCloses}</dd></div>
+        </dl>
+
+        <div class="price">
+          <p class="was">Regular price <s>{A.originalPrice}</s></p>
+          <p class="now">Sale price {A.price}</p>
+          <div class="plans">
+            <div class="plan">
+              <h3>Pay in Full</h3>
+              <p class="amt">{A.price}</p>
+              <p>Paid when you enroll. No deposit needed.</p>
+            </div>
+            <div class="plan">
+              <h3>Pay Monthly</h3>
+              <p class="amt" id="m-amt">$97 deposit</p>
+              <p id="m-desc">Then $300 due January 1 to 5, February 1 to 5 and March 1 to 5, 2027.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step" id="terms-step">
+          <h2>Before You Enroll</h2>
+          <p>Please take a few quiet moments to carefully read the terms and conditions below. When you reach the end, check the box to confirm that you have read and agree to them. Then type your full name and email, and choose how you would like to pay.</p>
+        </div>
+
+        {A.open ? (
+          <form id="agree-form" novalidate>
+            <details class="terms" id="terms">
+              <summary>Read the Terms and Conditions <span class="hint">Tap to open</span></summary>
+              <div class="scroll" id="scroll" tabindex="0">
+                {terms.map(([h, body]) => (
+                  <section>
+                    <h3>{h}</h3>
+                    <p set:html={body}></p>
+                  </section>
+                ))}
+                <p class="end">End of the terms and conditions. Last updated {TERMS_VERSION}.</p>
+              </div>
+            </details>
+
+            <label class="agreebox">
+              <input type="checkbox" id="cb" disabled />
+              <span>I have read and agree to all of the {A.name} Terms and Conditions, including the Earnings Disclaimer and the payment terms.</span>
+            </label>
+            <p class="note" id="cbnote">Open the terms and read to the end to check the box.</p>
+
+            <div class="fields">
+              <label>Your full legal name<input type="text" id="f-name" autocomplete="name" required /></label>
+              <label>Your email<input type="email" id="f-email" autocomplete="email" required /></label>
+            </div>
+            <input type="text" id="f-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="paybtns">
+              <button type="submit" class="btn off" data-plan="full" aria-disabled="true">Pay in Full: {A.price}</button>
+              <button type="submit" class="btn brown off" data-plan="monthly" id="go-monthly" aria-disabled="true">Pay Monthly: $97 Deposit</button>
+            </div>
+            <p class="note" id="note">Check the box and type your name and email to continue.</p>
+          </form>
+        ) : (
+          <p class="closed">Enrollment is closed. Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> to be the first to know when it opens again.</p>
+        )}
+        <p class="closed" id="closed" hidden>Enrollment for this cohort closed {A.enrollmentCloses}. Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> to be the first to know when it opens again.</p>
+        <p class="fine">Your payment is completed securely through Stripe. Questions first? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ links: { full: A.payInFull, deposit: A.monthlyDeposit, january: A.monthlyJanuary }, version: TERMS_VERSION, cohort: A.name }}>
+  (function () {
+    var form = document.getElementById('agree-form');
+    if (!form) return;
+    // Dates are checked in Central time.
+    var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); // YYYY-MM-DD
+    var january = today >= '2027-01-01';
+    if (today > '2027-01-10') {
+      form.hidden = true;
+      document.getElementById('terms-step').hidden = true;
+      document.getElementById('closed').hidden = false;
+      return;
+    }
+    if (january) {
+      document.getElementById('m-amt').textContent = '$397 today';
+      document.getElementById('m-desc').textContent = 'Your $97 deposit and January payment. Then $300 due February 1 to 5 and March 1 to 5, 2027.';
+      document.getElementById('go-monthly').textContent = 'Pay Monthly: $397 Today';
+    }
+    var terms = document.getElementById('terms');
+    var scroll = document.getElementById('scroll');
+    var cb = document.getElementById('cb');
+    var cbnote = document.getElementById('cbnote');
+    var nameEl = document.getElementById('f-name');
+    var emailEl = document.getElementById('f-email');
+    var btns = form.querySelectorAll('button[data-plan]');
+    var note = document.getElementById('note');
+    var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
+
+    // The box unlocks once she has opened the terms and scrolled to the end.
+    function checkEnd() {
+      if (!terms.open || !cb.disabled) return;
+      if (scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 24) {
+        cb.disabled = false;
+        cbnote.textContent = 'Thank you for reading. You may now check the box.';
+      }
+    }
+    terms.addEventListener('toggle', function () { if (terms.open) setTimeout(checkEnd, 50); });
+    scroll.addEventListener('scroll', checkEnd);
+
+    function ready() {
+      var ok = cb.checked && nameEl.value.trim().length > 1 && emailOk(emailEl.value.trim());
+      btns.forEach(function (b) { b.classList.toggle('off', !ok); b.setAttribute('aria-disabled', ok ? 'false' : 'true'); });
+      note.textContent = ok ? 'Thank you. Choose how you would like to pay.' : 'Check the box and type your name and email to continue.';
+      return ok;
+    }
+    cb.addEventListener('change', ready);
+    nameEl.addEventListener('input', ready);
+    emailEl.addEventListener('input', ready);
+    ready();
+
+    var plan = 'full';
+    btns.forEach(function (b) { b.addEventListener('click', function () { plan = b.dataset.plan; }); });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (e.submitter && e.submitter.dataset.plan) plan = e.submitter.dataset.plan;
+      if (!ready() || document.getElementById('f-hp').value) return;
+      btns.forEach(function (b) { b.classList.add('off'); });
+      note.textContent = 'One moment. Opening your secure payment...';
+      var name = nameEl.value.trim(), email = emailEl.value.trim();
+      var url = plan === 'full' ? links.full : (january ? links.january : links.deposit);
+      var planText = plan === 'full' ? 'Pay in Full ($997)' : (january ? 'Pay Monthly ($397 today, then $300 in February and March)' : 'Pay Monthly ($97 deposit, then $300 in January, February and March)');
+      var data = {
+        program: cohort,
+        name: name,
+        email: email,
+        plan: planText,
+        terms_version: version,
+        agreed: 'Yes: read to the end and checked the box. I have read and agree to all of the ' + cohort + ' Terms and Conditions, including the Earnings Disclaimer and the payment terms.',
+      };
+      var dest = url + (url.indexOf('?') < 0 ? '?' : '&') + 'prefilled_email=' + encodeURIComponent(email);
+      var done = false;
+      function leave() { if (!done) { done = true; window.location.href = dest; } }
+      setTimeout(leave, 4000);
+      fetch('/api/agreement', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(leave, leave);
+    });
+  })();
+</script>
+
+<style>
+  .agree { padding-block: 72px 96px; }
+  .card { max-width: 780px; margin: 0 auto; background: var(--white); border-radius: var(--radius); border-top: 6px solid var(--pink); box-shadow: 0 10px 40px rgba(40, 15, 10, .06); padding: 52px 32px; display: grid; gap: 22px; }
+  .card > .eyebrow, .card > h1, .card > .rule { text-align: center; justify-self: center; }
+  .card h1 { font-size: clamp(32px, 4.6vw, 48px); max-width: 640px; }
+  .welcome { display: grid; gap: 14px; max-width: 620px; justify-self: center; text-align: center; font-size: 18px; line-height: 1.7; }
+  .welcome strong { color: #111; }
+  .sig { font-family: var(--display); font-size: 24px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; }
+  .facts div { background: var(--canvas, #faf6f3); border-radius: 10px; padding: 14px 10px; }
+  .facts dt { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--pink-deep, #a0306a); font-weight: 700; }
+  .facts dd { margin: 4px 0 0; color: #111; font-weight: 600; }
+  .price { text-align: center; display: grid; gap: 6px; border-top: 1px solid var(--pink-line); padding-top: 24px; }
+  .was { color: #666; font-size: 16px; }
+  .was s { color: #888; }
+  .now { font-family: var(--display); font-size: clamp(30px, 4vw, 40px); color: #111; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; text-align: left; }
+  .plan { border: 1px solid var(--pink-line); border-radius: 12px; padding: 18px; display: grid; gap: 6px; align-content: start; }
+  .plan h3 { font-size: 18px; color: #111; }
+  .plan .amt { font-size: 24px; font-weight: 700; color: var(--pink-deep, #a0306a); }
+  .plan p { font-size: 15px; color: #333; }
+  .step { border-top: 1px solid var(--pink-line); padding-top: 26px; display: grid; gap: 10px; }
+  .step h2 { font-size: clamp(24px, 3.2vw, 30px); color: #111; }
+  .step p { color: #333; }
+  form { display: grid; gap: 16px; }
+  .terms { border: 1px solid #222; border-radius: 10px; background: #fff; }
+  .terms summary { cursor: pointer; list-style: none; padding: 16px 18px; font-weight: 700; color: #111; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .terms summary::-webkit-details-marker { display: none; }
+  .terms summary::after { content: '+'; font-size: 22px; font-weight: 400; line-height: 1; }
+  .terms[open] summary::after { content: '−'; }
+  .terms[open] .hint { display: none; }
+  .hint { font-weight: 400; font-size: 13px; color: #555; margin-left: auto; }
+  .scroll { max-height: 420px; overflow-y: auto; padding: 4px 18px 18px; border-top: 1px solid #ddd; color: #222; }
+  .scroll section { padding-top: 16px; }
+  .scroll h3 { font-family: inherit; font-size: 16px; font-weight: 700; color: #000; margin-bottom: 6px; }
+  .scroll p { font-size: 15px; line-height: 1.65; color: #222; }
+  .scroll a { color: #000; }
+  .end { margin-top: 18px; font-size: 13px !important; color: #555 !important; font-style: italic; }
+  .agreebox { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; color: #111; cursor: pointer; }
+  .agreebox input { width: 20px; height: 20px; margin: 3px 0 0; flex: none; accent-color: #111; cursor: pointer; }
+  .agreebox input:disabled { cursor: not-allowed; }
+  .agreebox input:disabled + span { color: #888; }
+  .fields { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+  .fields label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: #111; }
+  .fields input { font: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid #bbb; border-radius: 8px; background: #fff; }
+  .fields input:focus { outline: 2px solid #111; border-color: #111; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  .paybtns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .paybtns .btn { font: inherit; font-size: 16px; font-weight: 500; }
+  .note { font-size: 14px; color: #555; }
+  #note { text-align: center; }
+  .closed { text-align: center; font-weight: 600; color: #111; }
+  .fine { text-align: center; font-size: 12px; color: var(--muted); }
+  .fine a, .closed a { color: var(--pink-deep); }
+  @media (max-width: 600px) {
+    .card { padding: 44px 20px; }
+    .fields, .plans, .facts { grid-template-columns: 1fr; }
+    .paybtns .btn { width: 100%; justify-content: center; }
+    .welcome { font-size: 17px; }
+  }
+</style>

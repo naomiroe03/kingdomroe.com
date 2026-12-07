@@ -1,6 +1,7 @@
 // Handles the 8-Day Shift Homework Portal form on kingdomroe.com (replaces FormSubmit).
 // POST /api/homework   saves uploaded files in KV, then sends the homework to Naomi's Gmail through Zapier.
 // GET  /api/hw-file/:k serves an uploaded file so the Zapier email can attach it.
+// POST /api/agreement  saves a signed enrollment agreement and emails Naomi a copy through Zapier.
 // Everything else is the normal static site.
 
 const PORTAL = '/8-day-shift-portal-fok2mhs2/';
@@ -86,6 +87,40 @@ async function handleHomework(request, env) {
   return go(url, ok ? PORTAL + 'homework-sent/' : PORTAL + '?hw=error#homework');
 }
 
+// Saves a signed enrollment agreement and sends Naomi a copy through Zapier.
+async function handleAgreement(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return new Response('Bad request', { status: 400 });
+  }
+  const rec = {
+    type: 'agreement',
+    program: clean(body.program, 200),
+    name: clean(body.name, 200),
+    email: clean(body.email, 200),
+    plan: clean(body.plan, 300),
+    terms_version: clean(body.terms_version, 100),
+    agreed: clean(body.agreed, 1000),
+    submitted_at: new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' }) + ' Central',
+  };
+  if (!rec.name || !rec.email) return new Response('Missing name or email', { status: 400 });
+  await env.HOMEWORK.put('agree:' + Date.now() + ':' + randomKey(), JSON.stringify(rec));
+  let ok = false;
+  try {
+    const r = await fetch(env.HOMEWORK_WEBHOOK, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(rec),
+    });
+    ok = r.ok;
+  } catch {
+    ok = false;
+  }
+  return new Response(JSON.stringify({ saved: true, emailed: ok }), { headers: { 'content-type': 'application/json' } });
+}
+
 async function serveFile(path, env) {
   const key = decodeURIComponent(path.slice('/api/hw-file/'.length));
   if (!/^[0-9a-f]{32}\//.test(key)) return new Response('Not found', { status: 404 });
@@ -107,6 +142,9 @@ export default {
     if (url.pathname === '/api/homework') {
       if (request.method !== 'POST') return go(url, PORTAL + '#homework');
       return handleHomework(request, env);
+    }
+    if (url.pathname === '/api/agreement' && request.method === 'POST') {
+      return handleAgreement(request, env);
     }
     if (url.pathname.startsWith('/api/hw-file/') && request.method === 'GET') {
       return serveFile(url.pathname, env);

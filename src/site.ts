@@ -48,6 +48,25 @@ export const COHORT = {
   reminderUrl: '',
 };
 
+// The 90-Day Accelerated Launch Cohort. Its page is kingdomroe.com/accelerated-launch (terms, checkbox, then Stripe).
+// Stripe account: Naomi Roe Coaching Materials. Product prod_VlSdYxts5a634h.
+export const ACCELERATED = {
+  name: '90-Day Accelerated Launch Cohort',
+  begins: 'Tuesday, January 12, 2027',
+  ends: 'Friday, April 9, 2027',
+  enrollmentCloses: 'Sunday, January 10, 2027',
+  originalPrice: '$2,500',
+  price: '$997',
+  // OPEN or CLOSED. false shows "Enrollment is closed" instead of the payment buttons.
+  open: true,
+  // Pay in Full: $997, no deposit.
+  payInFull: 'https://buy.stripe.com/dRm9ATeojaGc19H1bfgrS0p',
+  // Pay Monthly, before January 1: $97 deposit. Then $300 due Jan 1 to 5, Feb 1 to 5 and Mar 1 to 5.
+  monthlyDeposit: 'https://buy.stripe.com/5kQdR9gwrcOkaKhcTXgrS0q',
+  // Pay Monthly, January 1 to 10: $397 (deposit and January). Then $300 due Feb 1 to 5 and Mar 1 to 5.
+  monthlyJanuary: 'https://buy.stripe.com/4gM00jbc7g0wcSpdY1grS0r',
+};
+
 export const NAV = [
   { label: 'About', href: '/about/' },
   { label: 'Method', href: '/#method' },

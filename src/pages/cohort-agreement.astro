@@ -1,7 +1,7 @@
 ---
 // The checkout landing page for the Visible & Launched™ 6-Month Cohort.
 // Naomi sends this link after the 20-minute call. She reads the terms, checks the one box,
-// and then the payment button opens Stripe. A copy of her agreement is emailed to Naomi.
+// and then the payment button opens Stripe. A copy of her agreement is saved on the website and emailed to Naomi.
 import Base from '../layouts/Base.astro';
 import { COHORT, EMAIL } from '../site';
 
@@ -86,7 +86,7 @@ const terms = [
   </section>
 </Base>
 
-<script is:inline define:vars={{ payUrl: COHORT.open && COHORT.url ? COHORT.url : '/cohort-full/', recordUrl: `https://formsubmit.co/ajax/${EMAIL}`, version: TERMS_VERSION }}>
+<script is:inline define:vars={{ payUrl: COHORT.open && COHORT.url ? COHORT.url : '/cohort-full/', recordUrl: '/api/agreement', version: TERMS_VERSION, cohort: COHORT.name, planText: `Pay in Full (${COHORT.price})` }}>
   (function () {
     var form = document.getElementById('agree-form');
     var terms = document.getElementById('terms');
@@ -128,23 +128,20 @@ const terms = [
       go.classList.add('off');
       note.textContent = 'One moment. Opening your secure payment...';
       var name = nameEl.value.trim(), email = emailEl.value.trim();
-      var when = new Date().toLocaleString('en-US', { timeZone: 'America/Chicago', dateStyle: 'long', timeStyle: 'short' }) + ' Central';
       var data = {
-        _subject: 'Cohort Agreement Signed: ' + name,
-        _template: 'table',
-        _captcha: 'false',
-        'Full legal name': name,
+        program: cohort,
+        name: name,
         email: email,
-        'Agreed on': when,
-        'Terms version': version,
-        'Read to the end and checked the box': 'Yes: I have read and agree to the Visible & Launched Terms and Conditions, including the Earnings Disclaimer.',
+        plan: planText,
+        terms_version: version,
+        agreed: 'Yes: read to the end and checked the box. I have read and agree to the Visible & Launched Terms and Conditions, including the Earnings Disclaimer.',
       };
       var dest = payUrl;
       if (/^https:\/\/buy\.stripe\.com\//.test(payUrl)) dest += (payUrl.indexOf('?') < 0 ? '?' : '&') + 'prefilled_email=' + encodeURIComponent(email);
       var done = false;
       function leave() { if (!done) { done = true; window.location.href = dest; } }
       setTimeout(leave, 4000);
-      fetch(recordUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+      fetch(recordUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
         .then(leave, leave);
     });
   })();
