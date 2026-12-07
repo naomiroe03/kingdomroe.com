@@ -586,6 +586,7 @@ const HELD: number[] = [];
           <button class="btn" type="submit">Send My Homework to Naomi</button>
           <p class="tip">Files up to 10 MB each.</p>
           <div class="hw-backup">
+            <p class="hw-fail" id="hw-fail" role="alert" hidden>Your homework did not go through. Please submit it through email. Tap the <b>Email My Homework Instead</b> button below. 👇</p>
             <p class="tip"><b>Seeing an error after you tap Send?</b> Come back to this page and tap the button below. It opens your email with your name, day and links already filled in. If you have a screenshot or PDF, attach it to that email before you send it.</p>
             <button class="btn brown" type="button" id="hw-mail">Email My Homework Instead</button>
           </div>
@@ -769,19 +770,32 @@ const HELD: number[] = [];
         document.getElementById('hw-file').focus();
         return;
       }
-      // Send only what she filled in: empty file and link boxes can make the form service return an error.
-      ['hw-file', 'hw-file2'].forEach(function (id) { var el = document.getElementById(id); if (!el.files.length) el.disabled = true; });
-      ['hw-link', 'hw-link2', 'hw-link3'].forEach(function (id) {
-        var el = document.getElementById(id); var v = el.value.trim();
-        if (!v) { el.disabled = true; return; }
-        // Add https:// when a link is pasted without it.
-        if (!/^https?:\/\//i.test(v)) el.value = 'https://' + v.replace(/^\/+/, '');
-      });
-      // Turn the boxes back on if she comes back to this page.
-      window.addEventListener('pageshow', function () { hwF.querySelectorAll('input[disabled]').forEach(function (el) { el.disabled = false; }); });
-      // Let her know it's working while the file uploads.
+      // Send it from this page so, if it fails, she stays here and sees what to do.
+      if (!window.fetch || !window.FormData) return;
+      e.preventDefault();
+      var fd = new FormData(hwF);
+      ['attachment', 'attachment2'].forEach(function (k) { var f = fd.get(k); if (f && typeof f !== 'string' && !f.size) fd.delete(k); });
       var btn = hwF.querySelector('button[type="submit"]');
-      setTimeout(function () { btn.disabled = true; btn.textContent = 'Sending your homework… please wait'; }, 0);
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Sending your homework… please wait';
+      document.getElementById('hw-fail').hidden = true;
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 90000);
+      fetch(hwF.action, { method: 'POST', body: fd, signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) {
+          clearTimeout(timer);
+          if (r.ok && /homework-sent/.test(r.url)) { location.href = r.url; return; }
+          if (/hw=toobig/.test(r.url)) { hwFail('That file is bigger than 10 MB. Please send a smaller screenshot or PDF, paste a link instead, or tap the <b>Email My Homework Instead</b> button below. 👇'); return; }
+          hwFail();
+        })
+        .catch(function () { clearTimeout(timer); hwFail(); });
+      function hwFail(msg) {
+        btn.disabled = false; btn.textContent = label;
+        var box = document.getElementById('hw-fail');
+        if (msg) box.innerHTML = msg;
+        box.hidden = false;
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     });
     // Backup: when the homework service is down, open her email app with the homework filled in.
     var hwMail = document.getElementById('hw-mail');
@@ -809,6 +823,8 @@ const HELD: number[] = [];
     if (hwMsg) {
       var errBox = document.getElementById('hw-err');
       if (errBox) { errBox.textContent = hwMsg; errBox.hidden = false; }
+      var failBox = document.getElementById('hw-fail');
+      if (failBox && /hw=error/.test(location.search)) failBox.hidden = false;
     }
 
     // Timed links (the Day 1 quiz): locked until the class time, then they open on their own.
@@ -920,6 +936,8 @@ const HELD: number[] = [];
   .req { font-size: 12px; font-weight: 600; color: var(--pink-deep); margin-left: 6px; }
   @media (max-width: 640px) { .pdf-cols { grid-template-columns: 1fr; } }
   .sent-note { background: var(--pink-faint); border-left: 4px solid var(--pink); padding: 14px 16px; border-radius: 10px; font-weight: 600; color: var(--ink); }
+  .hw-fail { background: #fdecea; border: 2px solid #b3261e; color: #b3261e; padding: 14px 16px; border-radius: 10px; font-weight: 700; margin: 0; }
+  .hw-fail b { color: #b3261e; }
   .sent-note.err { background: #fdecea; border-left-color: #b3261e; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   #hw-form input[type=file] { padding: 10px; background: var(--white); }
