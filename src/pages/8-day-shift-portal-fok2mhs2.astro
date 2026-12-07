@@ -231,7 +231,29 @@ const questions25Prompt = `List 25 of the most Googled questions people search f
 const purposePrompt = `Help [hyper-specific person] go from [exact pain] to [tangible outcome] using [my unique method or format]. Rate it for clarity, demand, and short-form content potential.`;
 
 type Prompt = { name: string; text: string; note?: string };
-type Day = { title: string; date: string; kind: 'class' | 'fpa' | 'final'; why: string; steps: string[]; prompts?: Prompt[]; link?: { label: string; href: string; unlockAt?: string; unlockLabel?: string }; howto?: HowTo[]; styles?: boolean; worksheet?: { label: string; href: string; note: string }; homework: string[] };
+type Day = { title: string; date: string; kind: 'class' | 'fpa' | 'final'; why: string; steps: string[]; prompts?: Prompt[]; link?: { label: string; href: string; unlockAt?: string; unlockLabel?: string }; howto?: HowTo[]; styles?: boolean; worksheet?: { label: string; href: string; note: string }; examples?: Examples; homework: string[] };
+
+type Examples = { intro: string; defs: { term: string; text: string }[]; format: { name: string; example: string }[]; length: string; groups: { title: string; links: { label: string; href: string }[] }[] };
+
+const day6Examples: Examples = {
+  intro: 'Tonight, watch the example videos below, then make your own B-roll and carousel posts.',
+  defs: [
+    { term: 'What is B-roll content?', text: 'Short clips of your everyday life, like your coffee, your Bible or your hands writing. You add text on screen and music, and you don’t talk to the camera.' },
+    { term: 'What is a carousel post?', text: 'A post with several photos or slides that people swipe through, one point on each slide.' },
+  ],
+  format: [
+    { name: 'Hook', example: '“If you keep starting over every January, this is for you.”' },
+    { name: 'Value', example: '“Write one goal, one Scripture and one step for this week, and put it where you see it every morning.”' },
+    { name: 'Call to action: Follow me', example: '“Follow me for more simple steps to finish what God gave you.”' },
+  ],
+  length: 'There are no limits on your videos. They can be 60 seconds, 3 minutes, 5 minutes or 10 minutes. Just get to the point quickly, and always end with your call to action.',
+  groups: [
+    { title: 'Hook, Value, Call to action: Follow me', links: [{ label: 'Example', href: 'https://www.tiktok.com/t/ZPN7HGU7o/' }] },
+    { title: 'Download TikTok Studio', links: [{ label: 'How to schedule post', href: 'https://www.tiktok.com/t/ZPN7fqyqp/' }] },
+    { title: 'A carousel', links: [{ label: 'A carousel', href: 'https://www.tiktok.com/t/ZPN7Pr2pf/' }, { label: 'Naomi’s video', href: 'https://www.tiktok.com/t/ZPN7PEXjU/' }] },
+    { title: 'B Roll content', links: [{ label: 'B Roll content', href: 'https://www.tiktok.com/t/ZPN7P6eNU/' }, { label: 'Coach Naomi’s video', href: 'https://www.tiktok.com/t/ZPN7P8VVd/' }] },
+  ],
+};
 
 const days: Day[] = [
   {
@@ -346,6 +368,7 @@ ${idealExample}` },
       'Tonight, make B-roll videos and carousel posts from your 20 pieces, and post them. Post 3 times today: in the morning, in the afternoon and at night (before or during class).',
     ],
     howto: [studio, broll, carousel],
+    examples: day6Examples,
     homework: ['Screenshots or links of your 3 posts today'],
   },
   {
@@ -520,6 +543,24 @@ const HELD: number[] = [];
                 </div>
               </div>
             ))}
+            {d.examples && (
+              <div class="examples">
+                <h3>Tonight’s Homework and Examples</h3>
+                <p>{d.examples.intro}</p>
+                {d.examples.defs.map((x) => <p><b>{x.term}</b> {x.text}</p>)}
+                <p class="ex-t">Every video follows this format:</p>
+                <ol>{d.examples.format.map((f) => <li><b>{f.name}:</b> <em>{f.example}</em></li>)}</ol>
+                <p>{d.examples.length}</p>
+                <div class="ex-groups">
+                  {d.examples.groups.map((g) => (
+                    <div class="ex-group">
+                      <p class="ex-t">{g.title}</p>
+                      <div class="ex-links">{g.links.map((l) => <a class="btn" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             <div class="homework">
               <h3>Your faith-performing actions (FPA) to submit</h3>
               <ul>{d.homework.map((h) => <li>{h}</li>)}</ul>
@@ -928,6 +969,12 @@ const HELD: number[] = [];
   .ask { background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--pink); border-radius: var(--radius); padding: 28px; display: grid; gap: 14px; }
   .ask h2 { font-size: clamp(26px, 3.4vw, 34px); }
   .worksheet { display: grid; gap: 8px; justify-items: start; }
+  .examples { background: var(--pink-faint); border: 1px solid var(--pink-line); border-radius: 12px; padding: 20px; display: grid; gap: 10px; }
+  .examples ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+  .ex-t { font-weight: 600; margin: 0; }
+  .ex-groups { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .ex-group { display: grid; gap: 8px; }
+  .ex-links { display: flex; flex-wrap: wrap; gap: 8px; }
   .homework { border-top: 6px solid var(--pink); }
   .pdf-steps { background: var(--canvas); border-radius: 12px; padding: 16px 18px; margin: 14px 0 18px; font-size: 15px; }
   .pdf-t { font-weight: 600; margin-bottom: 8px; }
