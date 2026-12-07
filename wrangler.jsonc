@@ -16,5 +16,5 @@
   "kv_namespaces": [
     { "binding": "HOMEWORK", "id": "dcce710d74984f60ae54485e9468224b" }
   ]
-  // HOMEWORK_WEBHOOK (the Zapier address) is a secret set in the Cloudflare dashboard, not stored here.
+  // ZAPIER_WEBHOOK (the Zapier address) is a secret set in the Cloudflare dashboard, not stored here.
 }

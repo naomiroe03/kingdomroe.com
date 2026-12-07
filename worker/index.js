@@ -9,6 +9,12 @@ const PORTAL = '/8-day-shift-portal-fok2mhs2/';
 const MAX_FILE = 10 * 1024 * 1024;
 const KEEP_SECONDS = 60 * 60 * 24 * 120; // keep uploads about 4 months
 
+// The Zapier address. ZAPIER_WEBHOOK is the secret set in the Cloudflare dashboard.
+function hook(env) {
+  const w = env.ZAPIER_WEBHOOK || env.HOMEWORK_WEBHOOK || '';
+  return typeof w === 'string' ? w.trim() : '';
+}
+
 function clean(v, max = 2000) {
   return typeof v === 'string' ? v.trim().slice(0, max) : '';
 }
@@ -74,7 +80,7 @@ async function handleHomework(request, env) {
   let ok = false;
   for (let i = 0; i < 2 && !ok; i++) {
     try {
-      const r = await fetch(env.HOMEWORK_WEBHOOK, {
+      const r = await fetch(hook(env), {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(payload),
@@ -110,7 +116,7 @@ async function handleAgreement(request, env, type = 'agreement') {
   await env.HOMEWORK.put((type === 'agreement' ? 'agree:' : 'call:') + Date.now() + ':' + randomKey(), JSON.stringify(rec));
   let ok = false;
   try {
-    const r = await fetch(env.HOMEWORK_WEBHOOK, {
+    const r = await fetch(hook(env), {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(rec),
@@ -149,7 +155,7 @@ export default {
     }
     if (url.pathname === '/api/hw-check') {
       // Safe check of the saved Zapier address: shape only, never the address itself.
-      const w = typeof env.HOMEWORK_WEBHOOK === 'string' ? env.HOMEWORK_WEBHOOK : '';
+      const w = hook(env);
       return new Response(JSON.stringify({
         set: !!w,
         length: w.length,
