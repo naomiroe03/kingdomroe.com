@@ -15,6 +15,8 @@
   },
   "kv_namespaces": [
     { "binding": "HOMEWORK", "id": "dcce710d74984f60ae54485e9468224b" }
-  ]
-  // ZAPIER_WEBHOOK (the Zapier address) is a secret set in the Cloudflare dashboard, not stored here.
+  ],
+  // ZAPIER_WEBHOOK (the Zapier address) is set in the Cloudflare dashboard, not stored here.
+  // keep_vars stops each deploy from erasing it.
+  "keep_vars": true
 }
