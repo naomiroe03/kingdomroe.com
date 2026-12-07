@@ -583,8 +583,8 @@ const HELD: number[] = [];
           <label>Upload your homework (PDF or screenshot)<input type="file" name="attachment" id="hw-file" accept=".pdf,image/*" /></label>
           <label>Upload another file (optional)<input type="file" name="attachment2" id="hw-file2" accept=".pdf,image/*" /></label>
           <label>Link to your post or Google Doc<input type="text" name="Link" id="hw-link" placeholder="Paste your TikTok, Facebook, Instagram or Google Doc link" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" /></label>
-          <label>Link 2 (optional)<input type="text" name="Link 2" id="hw-link2" placeholder="Paste your second post link" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" /></label>
-          <label>Link 3 (optional)<input type="text" name="Link 3" id="hw-link3" placeholder="Paste your third post link" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" /></label>
+          <label>Link 2 (optional)<input type="text" name="Link_2" id="hw-link2" placeholder="Paste your second post link" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" /></label>
+          <label>Link 3 (optional)<input type="text" name="Link_3" id="hw-link3" placeholder="Paste your third post link" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" /></label>
           <label>Notes for Naomi (optional)<textarea name="Notes" id="hw-notes" rows="3"></textarea></label>
           <button class="btn" type="submit">Send My Homework to Naomi</button>
           <p class="tip">Files up to 10 MB each. Having trouble? Email your homework to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
@@ -768,6 +768,16 @@ const HELD: number[] = [];
         document.getElementById('hw-file').focus();
         return;
       }
+      // Send only what she filled in: empty file and link boxes can make the form service return an error.
+      ['hw-file', 'hw-file2'].forEach(function (id) { var el = document.getElementById(id); if (!el.files.length) el.disabled = true; });
+      ['hw-link', 'hw-link2', 'hw-link3'].forEach(function (id) {
+        var el = document.getElementById(id); var v = el.value.trim();
+        if (!v) { el.disabled = true; return; }
+        // Add https:// when a link is pasted without it.
+        if (!/^https?:\/\//i.test(v)) el.value = 'https://' + v.replace(/^\/+/, '');
+      });
+      // Turn the boxes back on if she comes back to this page.
+      window.addEventListener('pageshow', function () { hwF.querySelectorAll('input[disabled]').forEach(function (el) { el.disabled = false; }); });
       // Let her know it's working while the file uploads.
       var btn = hwF.querySelector('button[type="submit"]');
       setTimeout(function () { btn.disabled = true; btn.textContent = 'Sending your homework… please wait'; }, 0);
