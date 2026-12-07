@@ -587,7 +587,11 @@ const HELD: number[] = [];
           <label>Link 3 (optional)<input type="text" name="Link_3" id="hw-link3" placeholder="Paste your third post link" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" /></label>
           <label>Notes for Naomi (optional)<textarea name="Notes" id="hw-notes" rows="3"></textarea></label>
           <button class="btn" type="submit">Send My Homework to Naomi</button>
-          <p class="tip">Files up to 10 MB each. Having trouble? Email your homework to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+          <p class="tip">Files up to 10 MB each.</p>
+          <div class="hw-backup">
+            <p class="tip"><b>Seeing “Web server is down” or another error after you tap Send?</b> The homework service is having trouble, not you. Come back to this page and tap the button below. It opens your email with your name, day and links already filled in. If you have a screenshot or PDF, attach it to that email before you send it.</p>
+            <button class="btn brown" type="button" id="hw-mail">Email My Homework Instead</button>
+          </div>
         </form>
       </section>
 
@@ -782,6 +786,18 @@ const HELD: number[] = [];
       var btn = hwF.querySelector('button[type="submit"]');
       setTimeout(function () { btn.disabled = true; btn.textContent = 'Sending your homework… please wait'; }, 0);
     });
+    // Backup: when the homework service is down, open her email app with the homework filled in.
+    var hwMail = document.getElementById('hw-mail');
+    if (hwMail) hwMail.addEventListener('click', function () {
+      var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+      var links = ['hw-link', 'hw-link2', 'hw-link3'].map(v).filter(Boolean);
+      var day = v('hw-day');
+      var body = 'Name: ' + v('hw-name') + '\nEmail: ' + v('hw-email') + '\nDay: ' + day +
+        (links.length ? '\n\nMy links:\n' + links.join('\n') : '') +
+        (v('hw-notes') ? '\n\nNotes: ' + v('hw-notes') : '') +
+        '\n\n(If you have a screenshot or PDF, attach it to this email.)';
+      window.location.href = 'mailto:naomi@kingdomroe.com?subject=' + encodeURIComponent('8-Day Shift Homework (' + day + ')') + '&body=' + encodeURIComponent(body);
+    });
     // Homework Portal: show the thank-you note after a submission comes back.
     if (/[?&]sent=homework/.test(location.search)) {
       var note = document.getElementById('hw-sent');
@@ -904,6 +920,7 @@ const HELD: number[] = [];
   #hw-form input, #hw-form select, #hw-form textarea { font: 16px/1.5 var(--sans); padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); color: var(--body); width: 100%; }
   #hw-form input:focus, #hw-form select:focus, #hw-form textarea:focus { outline: 2px solid var(--pink); outline-offset: 1px; }
   #hw-form .btn { justify-self: start; }
+  .hw-backup { display: grid; gap: 10px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
   #ask-form { display: grid; gap: 14px; }
   #ask-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
   #ask-form input, #ask-form select, #ask-form textarea { font: 16px/1.5 var(--sans); padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); color: var(--body); width: 100%; }
