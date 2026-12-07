@@ -147,6 +147,18 @@ export default {
     if (url.pathname === '/api/agreement' && request.method === 'POST') {
       return handleAgreement(request, env);
     }
+    if (url.pathname === '/api/hw-check') {
+      // Safe check of the saved Zapier address: shape only, never the address itself.
+      const w = typeof env.HOMEWORK_WEBHOOK === 'string' ? env.HOMEWORK_WEBHOOK : '';
+      return new Response(JSON.stringify({
+        set: !!w,
+        length: w.length,
+        trimmed_same: w === w.trim(),
+        starts_right: w.startsWith('https://hooks.zapier.com/hooks/catch/'),
+        ends_with_slash: w.endsWith('/'),
+        has_kv: !!env.HOMEWORK,
+      }), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+    }
     if (url.pathname === '/api/discovery' && request.method === 'POST') {
       return handleAgreement(request, env, 'discovery');
     }
