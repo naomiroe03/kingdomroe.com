@@ -5,8 +5,16 @@
   // through the extra workers.dev or preview addresses.
   "workers_dev": false,
   "preview_urls": false,
+  // Small script that handles the Homework Portal form (/api/*). Everything else is the static site.
+  "main": "./worker/index.js",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    { "binding": "HOMEWORK", "id": "dcce710d74984f60ae54485e9468224b" }
+  ]
+  // HOMEWORK_WEBHOOK (the Zapier address) is a secret set in the Cloudflare dashboard, not stored here.
 }

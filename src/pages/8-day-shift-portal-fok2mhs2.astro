@@ -566,11 +566,8 @@ const HELD: number[] = [];
           </div>
         </div>
         <p class="sent-note" id="hw-sent" hidden>Received! Thank you for turning in your FPA, woman of God. Keep going. 🤍</p>
-        <form id="hw-form" action={`https://formsubmit.co/${EMAIL}`} method="POST" enctype="multipart/form-data">
-          <input type="hidden" name="_subject" value="8-Day Shift Homework" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_next" value={`https://kingdomroe.com${CHALLENGE.portal}homework-sent/`} />
-          <input type="hidden" name="_captcha" value="false" />
+        <p class="sent-note err" id="hw-err" hidden></p>
+        <form id="hw-form" action="/api/homework" method="POST" enctype="multipart/form-data">
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <label>Your name<input type="text" name="Name" id="hw-name" required autocomplete="name" /></label>
           <label>Your email<input type="email" name="email" id="hw-email" required autocomplete="email" /></label>
@@ -589,7 +586,7 @@ const HELD: number[] = [];
           <button class="btn" type="submit">Send My Homework to Naomi</button>
           <p class="tip">Files up to 10 MB each.</p>
           <div class="hw-backup">
-            <p class="tip"><b>Seeing “Web server is down” or another error after you tap Send?</b> The homework service is having trouble, not you. Come back to this page and tap the button below. It opens your email with your name, day and links already filled in. If you have a screenshot or PDF, attach it to that email before you send it.</p>
+            <p class="tip"><b>Seeing an error after you tap Send?</b> Come back to this page and tap the button below. It opens your email with your name, day and links already filled in. If you have a screenshot or PDF, attach it to that email before you send it.</p>
             <button class="btn brown" type="button" id="hw-mail">Email My Homework Instead</button>
           </div>
         </form>
@@ -803,6 +800,16 @@ const HELD: number[] = [];
       var note = document.getElementById('hw-sent');
       if (note) note.hidden = false;
     }
+    // Homework Portal: explain a problem if the form sends them back.
+    var hwMsg = {
+      error: 'Something went wrong sending your homework. Please tap Send again, or tap Email My Homework Instead below.',
+      toobig: 'That file is bigger than 10 MB. Please send a smaller screenshot or PDF, or paste a link instead.',
+      empty: 'Please upload a file or paste a link before you tap Send.'
+    }[(location.search.match(/[?&]hw=(\w+)/) || [])[1]];
+    if (hwMsg) {
+      var errBox = document.getElementById('hw-err');
+      if (errBox) { errBox.textContent = hwMsg; errBox.hidden = false; }
+    }
 
     // Timed links (the Day 1 quiz): locked until the class time, then they open on their own.
     function checkTimed() {
@@ -913,6 +920,7 @@ const HELD: number[] = [];
   .req { font-size: 12px; font-weight: 600; color: var(--pink-deep); margin-left: 6px; }
   @media (max-width: 640px) { .pdf-cols { grid-template-columns: 1fr; } }
   .sent-note { background: var(--pink-faint); border-left: 4px solid var(--pink); padding: 14px 16px; border-radius: 10px; font-weight: 600; color: var(--ink); }
+  .sent-note.err { background: #fdecea; border-left-color: #b3261e; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   #hw-form input[type=file] { padding: 10px; background: var(--white); }
   #hw-form { display: grid; gap: 14px; }
