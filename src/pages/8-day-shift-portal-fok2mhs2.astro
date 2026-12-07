@@ -188,6 +188,15 @@ const carousel: HowTo = {
     'Write a caption that tells a short story and ends with your call to action, then post it.',
   ],
 };
+const followers: HowTo = {
+  title: 'How to check your followers on TikTok',
+  steps: [
+    'Open TikTok and go to your profile.',
+    'Tap the three lines at the top right, then tap TikTok Studio.',
+    'Tap Analytics, then Followers to see your total and how many you gained.',
+    'To check one video, open it on your profile, tap the three dots, then tap Analytics (or More insights). Look at New followers.',
+  ],
+};
 const studio: HowTo = {
   title: 'How to schedule in TikTok Studio',
   steps: [
@@ -374,26 +383,33 @@ ${idealExample}` },
   {
     title: 'Faith in Motion',
     date: 'Tuesday, December 8', kind: 'fpa',
-    why: 'Faith moves. Today you make your talking head video, schedule your content, and keep showing up.',
+    why: 'Faith moves. Today you keep showing up, then look back at what God has done through your posts.',
     steps: [
-      'Make a talking head video from one of your 20 pieces, and submit it below.',
-      'Save or schedule at least 5 pieces of content in TikTok Studio. Screenshot them and submit them below.',
-      'Post 3 times today.',
-      'Keep scheduling. You need at least 10 posts scheduled by tomorrow’s final class.',
+      'Post 3 videos today: one in the morning, one in the afternoon and one at night.',
+      'Check your TikTok followers with the steps below.',
+      'Answer the questions in your homework, and type your answers in the Notes for Naomi box when you turn in your homework.',
     ],
-    howto: [talking, studio],
-    homework: ['Your talking head video', 'A screenshot of at least 5 saved or scheduled posts', 'Screenshots or links of your 3 posts today'],
+    howto: [followers],
+    homework: [
+      'Links or screenshots of your 3 posts today',
+      'Your answers to these questions:',
+      '1. When you signed up, did you have a TikTok account? If so, how many followers did you have?',
+      '2. Did you gain any followers from your videos? How many?',
+      '3. Did you do the assignments every day?',
+      '4. If you did, did you see a change in your content?',
+      '5. Has anyone messaged you, or reached out to thank you for a video or tell you it blessed them?',
+      '6. Did you get any positive feedback on your videos?',
+      '7. Have you booked any calls or made any sales?',
+    ],
   },
   {
     title: 'You Shifted: Celebration Night',
     date: 'Wednesday, December 9', kind: 'final',
     why: 'You came in posting to encourage. You leave knowing who you are, who God sent you to, and what to say to her. Tonight, we celebrate what God has done, we thank Him, and we let Him lead us.',
     steps: [
-      'Have at least 10 posts scheduled in TikTok Studio, and submit a screenshot below before class.',
-      'Post 3 times today.',
       'Join our final class at 5:00 PM Central. Come ready to share your wins. We will celebrate, thank God, and pray together.',
     ],
-    homework: ['A screenshot of your 10 scheduled posts', 'Screenshots or links of your 3 posts today'],
+    homework: [],
   },
 ];
 
@@ -562,16 +578,21 @@ const HELD: number[] = [];
               </div>
             )}
             <div class="homework">
-              <h3>Your faith-performing actions (FPA) to submit</h3>
-              <ul>{d.homework.map((h) => <li>{h}</li>)}</ul>
+              {d.homework.length ? (<>
+                <h3>Your faith-performing actions (FPA) to submit</h3>
+                <ul>{d.homework.map((h) => <li>{h}</li>)}</ul>
+              </>) : (<>
+                <h3>No homework tonight</h3>
+                <p>This is our last day. Come celebrate what God has done!</p>
+              </>)}
               {d.worksheet && (
                 <div class="worksheet">
                   <a class="btn" href={d.worksheet.href} target="_blank" rel="noopener">{d.worksheet.label}</a>
                   <p class="tip">{d.worksheet.note}</p>
                 </div>
               )}
-              <a class="btn brown" href="#homework">{i === 0 ? 'Upload My Day 1 PDF Homework' : `Upload My Day ${i + 1} Homework`}</a>
-              <label class="confirm"><input type="checkbox" class="done-check" /> I submitted my Day {i + 1} FPA and screenshots.</label>
+              {d.homework.length > 0 && <a class="btn brown" href="#homework">{i === 0 ? 'Upload My Day 1 PDF Homework' : `Upload My Day ${i + 1} Homework`}</a>}
+              <label class="confirm"><input type="checkbox" class="done-check" /> {d.homework.length ? `I submitted my Day ${i + 1} FPA and screenshots.` : `I attended our final class.`}</label>
               <button class="btn complete" type="button" disabled>{i === 7 ? 'Complete the Challenge' : `Complete Day ${i + 1} and Unlock Day ${i + 2}`}</button>
             </div>
           </div>
