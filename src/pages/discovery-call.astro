@@ -1,0 +1,187 @@
+---
+// The Free Discovery Call page (the link in Naomi's bio). She types her first name and email, answers
+// five questions, then books the call. Anyone who isn't ready gets a kind "not yet" message and the free guide.
+// Every answer is saved on the website and emailed to Naomi.
+import Base from '../layouts/Base.astro';
+
+// The call link on Calendly. Naomi renames the event "Discovery Call" there.
+const CALL_URL = 'https://calendly.com/kingdomroe/new-meeting-1';
+// 7 Keys to Online Authority (free guide) in Google Drive, shared so anyone with the link can view it.
+const GUIDE_URL = 'https://drive.google.com/file/d/14pAz-hE3RrXPp8YolW8H8Ce1nLbc_pVS/view';
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+// [question, [[answer, ready?], ...]]. An answer marked false shows the "not yet" message.
+const questions: [string, [string, boolean][]][] = [
+  ['Are you currently coaching or consulting, with clients you serve?', [['Yes', true], ['No', false]]],
+  ['What does your coaching business bring in each month right now?', [['$800 to $2,500', true], ['$3,000 to $5,000', true], ['Over $5,000', true], ['Under $800', false]]],
+  ['Are you ready to start today?', [['Yes, I’m ready to pay in full', true], ['Yes, I’m ready for a payment arrangement', true], ['Not right now', false]]],
+  ['The cohort begins Tuesday, January 12, 2027, with classes every other Tuesday and homework every two weeks. Are you ready to commit your time for the full 90 days?', [['Yes', true], ['No', false]]],
+  ['Are you ready to follow a full launch plan and use your content to attract the clients who are ready to invest?', [['Yes', true], ['No', false]]],
+];
+---
+<Base
+  focused
+  title="Free Discovery Call | Kingdom Roe"
+  description="Let's talk about your next level. Answer five quick questions and book your free Discovery Call with Naomi Shaffer."
+>
+  <section class="band dc">
+    <div class="wrap">
+      <div class="card">
+        <div id="intro">
+          <p class="eyebrow">Free Discovery Call</p>
+          <h1>Let’s Talk About Your Next Level</h1>
+          <hr class="rule" />
+          <div class="lead">
+            <p>So, you’re ready to take your coaching to the next level.</p>
+            <p>Before we start, simply answer the five questions below. Once you’re done, you’ll be able to book your free Discovery Call, and we’ll talk about how my 90-Day Accelerated Launch Cohort is the right fit for you as an online coach.</p>
+          </div>
+        </div>
+
+        <form id="dc-form" novalidate>
+          <div class="fields">
+            <label>Your first name<input type="text" id="f-name" autocomplete="given-name" required /></label>
+            <label>Your email<input type="email" id="f-email" autocomplete="email" required /></label>
+          </div>
+          <input type="text" id="f-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          {questions.map(([q, answers], i) => (
+            <fieldset class="q">
+              <legend><span class="num">{i + 1}.</span> {q}</legend>
+              <div class="answers">
+                {answers.map(([a, ok]) => (
+                  <label class="ans">
+                    <input type="radio" name={`q${i + 1}`} value={a} data-ok={ok ? '1' : '0'} required />
+                    <span>{a}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+
+          <button type="submit" class="btn big off" id="go" aria-disabled="true">Continue <Fragment set:html={arrow} /></button>
+          <p class="note" id="note">Type your first name and email, and answer all five questions to continue.</p>
+        </form>
+
+        <div class="result" id="ready" hidden>
+          <p class="eyebrow">Free Discovery Call</p>
+          <h2>Your Next Level Starts Here</h2>
+          <hr class="rule" />
+          <p>Thank you, <span class="who"></span>. You’re ready. Choose a time that works for you, and I’ll see you on our free Discovery Call, where we’ll talk about how my 90-Day Accelerated Launch Cohort is the right fit for you as an online coach.</p>
+          <a class="btn big" id="book" href={CALL_URL} target="_blank" rel="noopener">Book My Discovery Call <Fragment set:html={arrow} /></a>
+        </div>
+
+        <div class="result" id="notyet" hidden>
+          <h2>Thank You for Your Honesty</h2>
+          <hr class="rule" />
+          <p>Based on your answers, the 90-Day Accelerated Launch Cohort isn’t the right fit for you at this time. That isn’t a no to your calling. It’s simply not your season for this program yet.</p>
+          <p><strong>In the meantime, I have a gift for you.</strong> Download my free guide, <em>7 Keys to Online Authority</em>, and learn the 7 keys that turn your amens into opt-ins, so your online presence carries the same authority you carry in the room.</p>
+          <a class="btn big" href={GUIDE_URL} target="_blank" rel="noopener">Download My Free Guide <Fragment set:html={arrow} /></a>
+          <p>I have your email, and I’ll be in touch when I’m hosting something that fits where you are right now. Watch your inbox for my smaller offers, created to help coaches take their online coaching business to the next level.</p>
+          <p>Keep going. What God placed in you still matters.</p>
+          <p class="sig">Naomi</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ callUrl: CALL_URL, total: questions.length }}>
+  (function () {
+    var form = document.getElementById('dc-form');
+    var nameEl = document.getElementById('f-name');
+    var emailEl = document.getElementById('f-email');
+    var go = document.getElementById('go');
+    var note = document.getElementById('note');
+    var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
+
+    function picked() {
+      var out = [];
+      for (var i = 1; i <= total; i++) {
+        var el = form.querySelector('input[name="q' + i + '"]:checked');
+        if (!el) return null;
+        out.push(el);
+      }
+      return out;
+    }
+    function ready() {
+      var ok = nameEl.value.trim().length > 0 && emailOk(emailEl.value.trim()) && !!picked();
+      go.classList.toggle('off', !ok);
+      go.setAttribute('aria-disabled', ok ? 'false' : 'true');
+      note.textContent = ok ? 'Thank you. Tap Continue.' : 'Type your first name and email, and answer all five questions to continue.';
+      return ok;
+    }
+    form.addEventListener('input', ready);
+    form.addEventListener('change', ready);
+    ready();
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!ready() || document.getElementById('f-hp').value) return;
+      var answers = picked();
+      var qualified = answers.every(function (el) { return el.dataset.ok === '1'; });
+      var name = nameEl.value.trim(), email = emailEl.value.trim();
+
+      // Save the answers and send Naomi a copy. The page moves on right away either way.
+      var data = {
+        program: 'Free Discovery Call',
+        name: name,
+        email: email,
+        plan: qualified ? 'Ready: shown the Book My Discovery Call button' : 'Not yet: shown the free guide',
+        agreed: answers.map(function (el, i) {
+          return (i + 1) + '. ' + el.closest('fieldset').querySelector('legend').textContent.replace(/^\s*\d+\.\s*/, '') + ' ' + el.value;
+        }).join('\n'),
+      };
+      try { fetch('/api/discovery', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), keepalive: true }); } catch (err) {}
+
+      document.getElementById('intro').hidden = true;
+      form.hidden = true;
+      if (qualified) {
+        document.querySelector('#ready .who').textContent = name;
+        document.getElementById('book').href = callUrl + '?name=' + encodeURIComponent(name) + '&email=' + encodeURIComponent(email);
+        document.getElementById('ready').hidden = false;
+      } else {
+        document.getElementById('notyet').hidden = false;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>
+
+<style>
+  .dc { padding-block: 72px 96px; }
+  .card { max-width: 760px; margin: 0 auto; background: var(--white); border-radius: var(--radius); border-top: 6px solid var(--pink); box-shadow: 0 10px 40px rgba(40, 15, 10, .06); padding: 52px 32px; display: grid; gap: 24px; }
+  #intro, .result { display: grid; gap: 16px; justify-items: center; text-align: center; }
+  #intro[hidden], .result[hidden], form[hidden] { display: none; }
+  .card h1 { font-size: clamp(34px, 5vw, 52px); }
+  .card h2 { font-size: clamp(30px, 4.2vw, 42px); }
+  .rule { margin: 0 auto; }
+  .lead { display: grid; gap: 14px; max-width: 600px; font-size: 18px; line-height: 1.7; }
+  .lead p:first-child { font-family: var(--display); font-size: 26px; color: var(--ink); line-height: 1.3; }
+  .result p { max-width: 600px; font-size: 17px; line-height: 1.7; }
+  .sig { font-family: var(--display); font-size: 24px; }
+  form { display: grid; gap: 22px; border-top: 1px solid var(--pink-line); padding-top: 28px; }
+  .fields { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+  .fields label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
+  .fields input { font: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid #bbb; border-radius: 8px; background: #fff; }
+  .fields input:focus { outline: 2px solid var(--pink); border-color: var(--pink); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  .q { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .q legend { font-weight: 600; color: var(--ink); font-size: 17px; line-height: 1.5; margin-bottom: 12px; padding: 0; }
+  .num { color: var(--pink-deep); }
+  .answers { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .ans { position: relative; cursor: pointer; }
+  .ans input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ans span { display: block; padding: 14px 16px; border: 1px solid var(--pink-line); border-radius: 10px; background: #fff; color: var(--ink); font-size: 15px; transition: background .15s, border-color .15s; }
+  .ans:hover span { border-color: var(--pink); }
+  .ans input:checked + span { background: var(--pink); border-color: var(--pink); color: #fff; font-weight: 600; }
+  .ans input:focus-visible + span { outline: 2px solid var(--pink-deep); outline-offset: 2px; }
+  .btn.big { padding: 19px 40px; font-size: 17px; }
+  #go { justify-self: center; font: inherit; font-size: 17px; }
+  .note { font-size: 14px; color: var(--muted); text-align: center; }
+  @media (max-width: 600px) {
+    .card { padding: 44px 20px; }
+    .fields { grid-template-columns: 1fr; }
+    .answers { grid-template-columns: 1fr; }
+    #go, .result .btn { width: 100%; justify-content: center; }
+  }
+</style>

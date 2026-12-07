@@ -1,6 +1,7 @@
 // Handles the 8-Day Shift Homework Portal form on kingdomroe.com (replaces FormSubmit).
 // POST /api/homework   saves uploaded files in KV, then sends the homework to Naomi's Gmail through Zapier.
 // GET  /api/hw-file/:k serves an uploaded file so the Zapier email can attach it.
+// POST /api/discovery  saves Discovery Call answers the same way.
 // POST /api/agreement  saves a signed enrollment agreement and emails Naomi a copy through Zapier.
 // Everything else is the normal static site.
 
@@ -88,7 +89,7 @@ async function handleHomework(request, env) {
 }
 
 // Saves a signed enrollment agreement and sends Naomi a copy through Zapier.
-async function handleAgreement(request, env) {
+async function handleAgreement(request, env, type = 'agreement') {
   let body;
   try {
     body = await request.json();
@@ -96,17 +97,17 @@ async function handleAgreement(request, env) {
     return new Response('Bad request', { status: 400 });
   }
   const rec = {
-    type: 'agreement',
+    type,
     program: clean(body.program, 200),
     name: clean(body.name, 200),
     email: clean(body.email, 200),
     plan: clean(body.plan, 300),
     terms_version: clean(body.terms_version, 100),
-    agreed: clean(body.agreed, 1000),
+    agreed: clean(body.agreed, 3000),
     submitted_at: new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' }) + ' Central',
   };
   if (!rec.name || !rec.email) return new Response('Missing name or email', { status: 400 });
-  await env.HOMEWORK.put('agree:' + Date.now() + ':' + randomKey(), JSON.stringify(rec));
+  await env.HOMEWORK.put((type === 'agreement' ? 'agree:' : 'call:') + Date.now() + ':' + randomKey(), JSON.stringify(rec));
   let ok = false;
   try {
     const r = await fetch(env.HOMEWORK_WEBHOOK, {
@@ -145,6 +146,9 @@ export default {
     }
     if (url.pathname === '/api/agreement' && request.method === 'POST') {
       return handleAgreement(request, env);
+    }
+    if (url.pathname === '/api/discovery' && request.method === 'POST') {
+      return handleAgreement(request, env, 'discovery');
     }
     if (url.pathname.startsWith('/api/hw-file/') && request.method === 'GET') {
       return serveFile(url.pathname, env);
