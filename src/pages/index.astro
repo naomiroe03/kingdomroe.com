@@ -21,10 +21,10 @@ const whereYouAre = [
 ];
 
 const phases = [
-  ['I', 'Identity Centering', 'Come into alignment with who you are. Discover your spiritual identity, your gifts, and your talents, so you speak and serve from what you truly carry.'],
-  ['II', 'Purpose Birthing', 'Clarify the purpose already inside you. Know who you are called to serve and what you are called to offer them.'],
-  ['III', 'Building Your Offer', 'Turn your purpose and expertise into a clear offer that people understand and want to say yes to.'],
-  ['IV', 'Launching Into the Online Marketplace', 'Take your offer to market with a sales campaign that invites the right people in.'],
+  ['I', 'Identify', 'Discover who you are spiritually and in the marketplace.'],
+  ['II', 'Align', 'Birth your purpose and align with the assignment God has given you.'],
+  ['III', 'Build', 'Build your offers with ease and understand the clients you are called to serve.'],
+  ['IV', 'Launch', 'Launch your offers and create a sustainable online coaching business that attracts clients and makes sales.'],
 ];
 
 const testimonies = [
@@ -157,17 +157,17 @@ const faqs = [
   <section class="band" id="method">
     <div class="wrap">
       <div class="section-head center">
-        <p class="eyebrow">Signature methodology</p>
+        <p class="eyebrow">My signature method</p>
         <h2>The Called Method™</h2>
         <hr class="rule" />
-        <p class="lede narrow">The methodology I teach inside the Visible &amp; Launched™ 6-Month Cohort. Four phases to take what God has placed inside of you and bring it into the online marketplace, so you can create impact while making income.</p>
+        <p class="lede narrow">This is the method I use in my programs. It takes you from knowing who you are to building a sustainable online coaching business that attracts clients and makes sales.</p>
       </div>
       <div class="phases">
         {phases.map(([n, t, d]) => (
           <div class="phase"><span class="num">{n}</span><h3>{t}</h3><p>{d}</p></div>
         ))}
       </div>
-      <p class="phases-tag">Identified. Purposed. Built. Launched. One Called Daughter at a Time.</p>
+      <p class="phases-tag">Identified. Aligned. Built. Launched. One Called Daughter at a Time.</p>
     </div>
   </section>
 
@@ -287,7 +287,9 @@ const faqs = [
   .where-item p { font-size: 15px; }
 
   .narrow { max-width: 600px; margin-inline: auto; }
-  .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; }
+  .phase { position: relative; }
+  .phase:not(:last-child)::after { content: "→"; position: absolute; right: -38px; top: 10px; font-size: 26px; color: var(--pink); }
   .phase { border-top: 2px solid var(--pink-line); padding-top: 22px; display: grid; gap: 8px; align-content: start; }
   .phase .num { font-family: var(--display); font-size: 28px; color: var(--pink); line-height: 1; }
   .phase h3 { font-family: var(--sans); font-size: 17px; font-weight: 700; }
@@ -340,7 +342,8 @@ const faqs = [
     .hero .portrait { max-width: 310px; }
     .hero { padding-top: 56px; }
     .grid-3 { grid-template-columns: 1fr 1fr; }
-    .phases { grid-template-columns: 1fr 1fr; }
+    .phases { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; gap: 56px; }
+    .phase:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -46px; transform: translateX(-50%); }
       }
   @media (max-width: 600px) {
     .opening { padding-block: 64px 40px; }
