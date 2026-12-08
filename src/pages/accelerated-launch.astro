@@ -27,13 +27,89 @@ const terms = [
   ['Entire Agreement', `These terms, your receipt, the terms shown at checkout and the <a href="/terms/" target="_blank" rel="noopener">Terms of Use</a> are the entire agreement between you and Naomi Roe LLC. If any part is found to be invalid, the rest remains in full effect.`],
   ['Your Electronic Signature', `You confirm that you are at least 18 years old. Checking the box below and typing your name counts as your electronic signature, which Mississippi law recognizes under the Uniform Electronic Transactions Act.`],
 ];
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+// Sales stories from the Proof Bank. Initials only.
+const sales = [
+  { initials: 'K', label: 'K. · From a Corporate Career', title: 'From the Corporate World to Her Own Offer',
+    quote: 'I had worked in the corporate world right out of high school. I knew it was in me, but little did I know it was my purpose. On day 7, I posted my offer and got someone wanting to hear more about what I do, and also job offers. Now it’s not “I’m here to make money.” I’m here to walk in my purpose and also get wealth.' },
+  { initials: 'L', label: 'L. · Brand New to Business', title: '“I Wasn’t an Entrepreneur”',
+    quote: 'I wasn’t an entrepreneur and didn’t think I had anything to offer. I made my post. Not even 12 hours later, I received my first inquiry. Then 24 hours later, that inquiry turned into a paid booking!' },
+  { initials: 'KG', label: 'K.G. · Service Provider', title: 'From 21 Followers to Her Best Month',
+    body: 'She came in with 21 TikTok followers. We built her offer and her content strategy. One post brought over 1,100 followers and more than 100 messages in a single day, and she booked new clients straight from TikTok.' },
+  { initials: 'PH', label: 'P.H. · Pastor', title: 'From a Blank Page to a Full Program',
+    body: 'She had no photo, no posts and nothing to offer. After she began creating content around her offer, she filled her first coaching program in just a few weeks.' },
+  { initials: 'JA', label: 'J.A. · Cohort Client', title: 'Two Inquiries in One Week',
+    quote: 'I felt like my life was very bland and I didn’t have anything to offer. I was able to pinpoint a business, and within that same week, I was blessed to have two inquiries. This was not just information being tossed at me. This was application.' },
+];
 ---
 <Base
   focused
   title={`${A.name} | Kingdom Roe`}
   description={`Enroll in the ${A.name}, ${A.begins.replace(/^[A-Za-z]+, /, '')} to ${A.ends.replace(/^[A-Za-z]+, /, '')}.`}
 >
-  <section class="band agree">
+  <!-- Opening hook -->
+  <section class="opening">
+    <div class="wrap center">
+      <p class="eyebrow">Christian Content Sales Strategist</p>
+      <h1>Turn Your Calling Into an Offer and Your Content Into Sales.</h1>
+      <hr class="rule" />
+      <p class="opening-sub">I help minority Christian women create purpose-aligned coaching offers and develop strategic content that attracts the right clients and generates online sales.</p>
+      <div class="cta-pair opening-cta"><a class="btn" href="#enroll">Let’s Build Your Coaching Business <Fragment set:html={arrow} /></a></div>
+    </div>
+  </section>
+
+  <!-- Deeper than content -->
+  <section class="band white">
+    <div class="wrap narrow-copy">
+      <p class="big">Sis, you were obedient. You created the coaching program. Then you came online, hoping to get more visible and attract more people to your business. But for some reason, it’s not working.</p>
+      <p class="big"><strong>Sis, it’s deeper than content.</strong> It’s about your identity, your purpose, your alignment with the assignment on your life, and knowing how to attract clients to your offer.</p>
+    </div>
+  </section>
+
+  <!-- Who I am -->
+  <section class="band">
+    <div class="wrap two-col">
+      <div class="portrait">
+        <img src="/images/naomi.jpg" alt="Naomi Shaffer, Christian Content Sales Strategist" width="900" height="1080" />
+      </div>
+      <div class="stack">
+        <p class="eyebrow">Meet your strategist</p>
+        <h2 class="h-md">I’m Naomi Shaffer, a Christian Content Sales Strategist</h2>
+        <hr class="rule" />
+        <p class="lede">I teach women how to align their coaching offers with their God-given purpose and create strategic content around those offers that attracts their ideal clients and generates online sales.</p>
+        <p>I don’t just teach you how to create content. I teach you how to use content to attract clients and make sales through an offer that aligns with your calling.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sales stories -->
+  <section class="band white">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Real results</p>
+        <h2>They Came Online and Started Making Sales</h2>
+        <hr class="rule" />
+        <p class="narrow-copy">Even if you’re a beginner, or you’re coming from a career and ready to start your online coaching business, I can help you too.</p>
+      </div>
+      <div class="testimonies">
+        {sales.map((t) => (
+          <article class="testimony">
+            <div class="avatar" aria-hidden="true">{t.initials}</div>
+            <div class="stack">
+              <p class="eyebrow">{t.label}</p>
+              <h3>{t.title}</h3>
+              {t.body && <p>{t.body}</p>}
+              {t.quote && <blockquote>“{t.quote}”</blockquote>}
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="fine center results">Results vary based on each woman’s effort and season.</p>
+    </div>
+  </section>
+
+  <section class="band agree" id="enroll">
     <div class="wrap">
       <div class="card">
         <p class="eyebrow">The Called Method™</p>
@@ -197,6 +273,35 @@ const terms = [
 </script>
 
 <style>
+  .opening { padding-block: 96px 64px; }
+  .opening h1 { font-size: clamp(38px, 6vw, 64px); max-width: 860px; margin-inline: auto; margin-top: 14px; }
+  .opening-cta { justify-content: center; margin-top: 32px; }
+  .opening-sub { max-width: 720px; margin: 28px auto 0; font-style: italic; font-size: 18px; color: var(--muted); }
+  .narrow-copy { max-width: 760px; margin-inline: auto; display: grid; gap: 20px; }
+  .big { font-size: 19px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
+  .h-md { font-size: clamp(30px, 3.6vw, 40px); }
+  .stack { display: grid; gap: 18px; min-width: 0; }
+  .portrait { position: relative; max-width: 420px; width: 100%; }
+  .portrait::before { content: ""; position: absolute; inset: 48px -28px -28px 48px; background: var(--tan); border-radius: var(--radius); }
+  .portrait img { position: relative; width: 100%; height: auto; border-radius: var(--radius); }
+  .testimonies { max-width: 880px; margin: 0 auto; }
+  .testimony { display: grid; grid-template-columns: 72px 1fr; gap: 32px; padding-block: 44px; border-top: 1px solid var(--line); }
+  .testimony:first-child { border-top-color: var(--pink-line); }
+  .avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--pink-faint); border: 1px solid var(--pink-line); display: grid; place-items: center; font-family: var(--display); font-size: 22px; color: var(--pink-deep); }
+  .testimony h3 { font-family: var(--sans); font-size: 22px; font-weight: 700; }
+  blockquote { margin: 0; padding-left: 34px; position: relative; font-style: italic; font-size: 17px; color: var(--ink); }
+  blockquote::before { content: "”"; position: absolute; left: 0; top: -8px; font-family: var(--display); font-size: 44px; color: var(--pink); font-style: normal; }
+  .results { margin-top: 24px; }
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; gap: 40px; }
+    .portrait { width: calc(100% - 28px); max-width: 360px; }
+  }
+  @media (max-width: 600px) {
+    .opening { padding-block: 64px 40px; }
+    .opening-cta .btn { white-space: normal; text-align: center; padding: 16px 24px; font-size: 15px; }
+    .testimony { grid-template-columns: 1fr; gap: 16px; }
+  }
   .agree { padding-block: 72px 96px; }
   .card { max-width: 780px; margin: 0 auto; background: var(--white); border-radius: var(--radius); border-top: 6px solid var(--pink); box-shadow: 0 10px 40px rgba(40, 15, 10, .06); padding: 52px 32px; display: grid; gap: 22px; }
   .card > .eyebrow, .card > h1, .card > .rule { text-align: center; justify-self: center; }
