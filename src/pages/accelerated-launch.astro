@@ -55,20 +55,13 @@ const sales = [
       <h1>Turn Your Calling Into an Offer and Your Content Into Sales.</h1>
       <hr class="rule" />
       <p class="opening-sub">Align your offer with your purpose and create content that attracts paying clients in just 90 days.</p>
-      <div class="cta-pair opening-cta"><a class="btn" href="#enroll">Let’s Build Your Coaching Business <Fragment set:html={arrow} /></a></div>
-    </div>
-  </section>
-
-  <!-- Deeper than content -->
-  <section class="band white">
-    <div class="wrap narrow-copy">
-      <p class="big">Sis, you were obedient. You created the coaching program. Then you came online, hoping to get more visible and attract more people to your business. But for some reason, it’s not working.</p>
-      <p class="big"><strong>Sis, it’s deeper than content.</strong> It’s about your identity, your purpose, your alignment with the assignment on your life, and knowing how to attract clients to your offer.</p>
+      <img class="flyer" src="/images/90-day-accelerated-launch-flyer.jpg" width="1704" height="923" alt="90-Day Accelerated Launch Cohort: 90 days online, live group coaching, a private Telegram cohort, The Called Coach Workbook and direct access and support with Naomi. Starts January 12, 2027, ends April 9, 2027. Enrollment closes January 10, 2027. Regular price $2,500, now $997." />
+      <div class="cta-pair opening-cta"><a class="btn" href="#enroll">Let’s Launch Your Coaching Program Together <Fragment set:html={arrow} /></a></div>
     </div>
   </section>
 
   <!-- Who I am -->
-  <section class="band">
+  <section class="band white">
     <div class="wrap two-col">
       <div class="portrait">
         <img src="/images/naomi.jpg" alt="Naomi Shaffer, Christian Content Sales Strategist" width="900" height="1080" />
@@ -80,6 +73,14 @@ const sales = [
         <p class="lede">I teach women how to align their coaching offers with their God-given purpose and create strategic content around those offers that attracts their ideal clients and generates online sales.</p>
         <p>I don’t just teach you how to create content. I teach you how to use content to attract clients and make sales through an offer that aligns with your calling.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- Deeper than content -->
+  <section class="band">
+    <div class="wrap narrow-copy">
+      <p class="big">Sis, you were obedient. You created the coaching program. Then you came online, hoping to get more visible and attract more people to your business. But for some reason, it’s not working.</p>
+      <p class="big"><strong>Sis, it’s deeper than content.</strong> It’s about your identity, your purpose, your alignment with the assignment on your life, and knowing how to attract clients to your offer.</p>
     </div>
   </section>
 
@@ -276,6 +277,7 @@ const sales = [
   .opening { padding-block: 96px 64px; }
   .opening h1 { font-size: clamp(38px, 6vw, 64px); max-width: 860px; margin-inline: auto; margin-top: 14px; }
   .opening-cta { justify-content: center; margin-top: 32px; }
+  .flyer { display: block; width: 100%; max-width: 1100px; height: auto; margin: 40px auto 0; border-radius: var(--radius); box-shadow: 0 14px 44px rgba(40, 15, 10, .18); }
   .opening-sub { max-width: 760px; margin: 28px auto 0; font-style: italic; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.5; font-weight: 500; color: var(--ink); }
   .narrow-copy { max-width: 760px; margin-inline: auto; display: grid; gap: 20px; }
   .big { font-size: 19px; }
