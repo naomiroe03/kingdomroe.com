@@ -47,15 +47,6 @@ const testimonies = [
     quote: 'I realized God loved me. That’s when things started really happening.',
   },
   {
-    initials: 'KG', label: 'K.G. · Service Provider',
-    title: 'From 21 Followers to Her Best Month Since Launching',
-    body: [
-      'K.G. joined The Called Method™ with just 21 TikTok followers. Together, we built her offer, and I introduced her to the Amen to Opt-In™ content strategy to attract the right audience to her offer. Her following grew from 21 followers to over 2,200 in a short period of time.',
-      'In a single day during the program, her inbox filled with more than 100 direct messages from people interested in her offers. In the weeks that followed, she booked over 30 new clients and 60 program consultations from TikTok alone. She came into alignment with who she was, and the rest is history.',
-    ],
-    quote: 'I finally have the language I needed to express what I offer, and I can show up online with confidence.',
-  },
-  {
     initials: 'KP', label: 'K.P. · Cohort Client',
     title: 'Clarity, a Full Offer, and the Confidence to Invite',
     body: [],
@@ -63,6 +54,29 @@ const testimonies = [
   },
 ];
 
+
+const results = [
+  {
+    tag: 'Identity', initials: 'C.',
+    title: 'She Finally Saw Who She Was',
+    quote: 'Prophetess Naomi ministered the analogy of the box, and when I saw that box break in my own mind, I knew it was over. I get to walk in my identity as a whole daughter of the King. I couldn’t see who I was!',
+  },
+  {
+    tag: 'Purpose', initials: 'J.',
+    title: 'Purpose by Day 2, a Business by Day 5',
+    quote: 'I did not think I had purpose or that I could become an entrepreneur. I found my purpose by day 2 and launched a business by day 5. Now I know my true God-given purpose.',
+  },
+  {
+    tag: 'More Clients', initials: 'K.G.', summary: true,
+    title: 'From 21 Followers to 10 New Clients',
+    quote: 'She went from 21 TikTok followers to more than 2,200. One post brought over 100 DMs in a single day, and her content brought her 10 new clients and 3 program consultations. It was her best month since relaunching.',
+  },
+  {
+    tag: 'First Client', initials: 'L.',
+    title: 'From “Nothing to Offer” to a Paid Booking',
+    quote: 'I wasn’t an entrepreneur and didn’t think I had anything to offer. I finally made my post. Not even 12 hours later, I received my first inquiry. Then 24 hours later, that inquiry turned into a paid booking!',
+  },
+];
 
 const faqs = [
   ['Who is the Visible & Launched™ 6-Month Cohort for?', 'Christian coaches, consultants and service providers who have already started in ministry, coaching or a service-based business, and who are ready to take their coaching business to the next level. If you have the calling and the experience but need clarity, an aligned flagship offer, and confidence showing up online, this is for you.'],
@@ -171,6 +185,28 @@ const faqs = [
     </div>
   </section>
 
+  <!-- Results -->
+  <section class="band white" id="results">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Real women. Real results.</p>
+        <h2>Identity, Purpose, Clients and Sales</h2>
+        <hr class="rule" />
+      </div>
+      <div class="results">
+        {results.map((r) => (
+          <article class="result">
+            <p class="result-tag">{r.tag}</p>
+            <h3>{r.title}</h3>
+            {r.summary ? <p class="result-sum">{r.quote}</p> : <blockquote>“{r.quote}”</blockquote>}
+            <p class="result-who">{r.initials}</p>
+          </article>
+        ))}
+      </div>
+      <p class="results-note">Results vary based on each woman’s effort and season.</p>
+    </div>
+  </section>
+
   <!-- Cohort -->
   <section class="band cohort" id="cohort">
     <div class="wrap two-col align-start">
@@ -262,6 +298,15 @@ const faqs = [
   .opening-sub { max-width: 760px; margin: 28px auto 0; font-style: italic; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.5; font-weight: 500; color: var(--ink); }
 
   .hero { padding-block: 80px 110px; }
+  .results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .result { background: var(--pink-faint); border: 1px solid var(--pink-line); border-radius: var(--radius); padding: 28px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .result-tag { align-self: flex-start; background: var(--pink); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; margin: 0; }
+  .result h3 { font-size: 24px; }
+  .result blockquote { margin: 0; font-style: italic; font-size: 15px; line-height: 1.65; color: var(--body); border: 0; padding: 0; flex: 1; }
+  .result blockquote::before, .result blockquote::after { content: none; display: none; }
+  .result-sum { margin: 0; font-size: 15px; line-height: 1.65; flex: 1; }
+  .result-who { margin: 0; font-weight: 700; color: var(--pink-deep); }
+  .results-note { text-align: center; font-size: 13px; color: var(--muted); margin-top: 28px; }
   .story-cue { font-family: var(--display); font-style: italic; font-size: 24px; color: var(--pink-deep); margin: 0; }
   .grid-3.where-grid { grid-template-columns: 1fr 1fr; max-width: 900px; margin-inline: auto; }
   .hero .portrait { max-width: 390px; }
@@ -342,6 +387,7 @@ const faqs = [
     .hero .portrait { max-width: 310px; }
     .hero { padding-top: 56px; }
     .grid-3 { grid-template-columns: 1fr 1fr; }
+    .results { grid-template-columns: 1fr 1fr; }
     .phases { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; gap: 56px; }
     .phase:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -46px; transform: translateX(-50%); }
       }
@@ -351,7 +397,7 @@ const faqs = [
     .banner-grid { grid-template-columns: 1fr; gap: 8px; }
     .banner-copy { padding-bottom: 0; }
     .banner-photo { max-width: 300px; margin-inline: auto; }
-    .grid-3, .phases, .grid-3.where-grid { grid-template-columns: 1fr; }
+    .grid-3, .phases, .grid-3.where-grid, .results { grid-template-columns: 1fr; }
     .testimony { grid-template-columns: 1fr; gap: 16px; }
     .mono { font-size: 160px; }
   }
