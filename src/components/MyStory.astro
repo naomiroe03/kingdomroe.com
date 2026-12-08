@@ -1,0 +1,138 @@
+---
+/* "My Story" section: black band, white text, pink title, with scattered
+   snapshot collages of Naomi's in-person impact beside each part of the story. */
+const p = (n: string) => `/images/story/${n}.jpg`;
+const rows = [
+  {
+    word: 'Purpose',
+    photos: [
+      { src: p('s0105'), alt: 'Naomi with her daughters at Christmas' },
+      { src: p('s0102'), alt: 'Naomi hugging her daughters at home' },
+      { src: p('s0101'), alt: 'Naomi and her daughters at A Seat at the King’s Table' },
+    ],
+    text: [
+      'That was fine while I was learning, but I didn’t know my worth, so I didn’t charge it. When I finally put prices on my coaching, they were low and random: $50 here, $70 there, $100, $200. My sessions were packed, yet I couldn’t keep $1,000 in my account. I had no website and no materials to give anyone.',
+      'I’m also dyslexic, and back then there was no ChatGPT. Even with my errors and nothing polished, people still signed up. Still, there were days I felt like I was going to fail.',
+    ],
+  },
+  {
+    word: 'Grace',
+    photos: [
+      { src: p('s0103'), alt: 'Naomi ministering at the pulpit' },
+      { src: p('s0104'), alt: 'A tearful moment during an ordination service' },
+      { src: p('s0108'), alt: 'Naomi with a woman she ministered to' },
+    ],
+    text: [
+      'But every time I felt like quitting, the Holy Spirit reminded me that He was with me and that this was His purpose. So I kept going. I bumped my head a lot. I taught myself email systems, automations, copywriting and how to build my own website. It was a long road. When I add up all my years, it took me 7 years to make six figures in my business.',
+    ],
+  },
+  {
+    word: 'Alignment',
+    photos: [
+      { src: p('s0112'), alt: 'Kingdom Retreat Warriors on the dock' },
+      { src: p('s0113'), alt: 'A hug at the Kingdom Retreat' },
+      { src: p('s0111'), alt: 'Naomi with women at the retreat cabin' },
+    ],
+    text: [
+      'The turning point came when I stopped focusing only on the problems I solved and the gifts I had. I started talking about my identity, my purpose and alignment. That one shift changed who I was talking to. I went from women who wanted spiritual change to coaches who wanted to make sales. My audience grew, just like I did.',
+      'For the last 3 years, I’ve brought in four figures consistently every month, adding up to five figures every year. Those have been my highest-earning years.',
+    ],
+  },
+  {
+    word: 'Impact',
+    photos: [
+      { src: p('s0097'), alt: 'A full room of women at A Seat at the King’s Table' },
+      { src: p('s0096'), alt: 'Women celebrating under the balloon arch' },
+      { src: p('s0088'), alt: 'Friends smiling together at the event' },
+      { src: p('s0092'), alt: 'Naomi with a friend at the event' },
+    ],
+    text: [
+      'That’s why I serve the way I do. Christian women are visionaries, dreamers and prophetic, and no coaching certification can teach you your spiritual and marketplace identity as a daughter of the King. So I give my clients two in one: business strategy and spiritual identity. God gave me the blueprint, and now I’m here to help you grow.',
+    ],
+  },
+  {
+    word: 'Power',
+    photos: [
+      { src: p('s0077'), alt: 'Graduates holding their certificates' },
+      { src: p('s0085'), alt: 'Women sharing a selfie after a workshop' },
+      { src: p('s0095'), alt: 'Young women at A Seat at the King’s Table' },
+    ],
+    text: [
+      'That’s why I’m a Christian Content Sales Strategist. I coach you to make organic sales consistently through your content by aligning your offer with your purpose and assignment. When you walk in that confidence, you attract the right people.',
+    ],
+  },
+];
+---
+<section class="story" aria-labelledby="my-story-title">
+  <div class="wrap">
+    <div class="intro">
+      <figure class="me snap">
+        <img src="/images/story/s0107.jpg" alt="Naomi Shaffer teaching a room of women" width="680" height="900" loading="lazy" />
+        <figcaption>That’s me!</figcaption>
+      </figure>
+      <div class="copy">
+        <p class="kicker">About Me</p>
+        <h2 id="my-story-title">My Story</h2>
+        <p>When I came online in 2019, I was like every Christian woman. I wanted to help everybody, and I wanted God to use me for His glory. I didn’t care about money. I just wanted to walk in my purpose.</p>
+        <p>So I made content, went live on Facebook, messaged people and invited them to my program. When they asked how much, I told them it was free. I stayed free for the first two and a half years.</p>
+      </div>
+    </div>
+
+    {rows.map((r, i) => (
+      <div class={`row ${i % 2 ? 'flip' : ''}`}>
+        <div class={`cluster n${r.photos.length}`}>
+          {r.photos.map((ph) => (
+            <figure class="snap"><img src={ph.src} alt={ph.alt} loading="lazy" /></figure>
+          ))}
+          <span class="word">{r.word}</span>
+        </div>
+        <div class="copy">
+          {r.text.map((t) => <p>{t}</p>)}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .story { background: #0d0b0c; color: #f4eef0; padding: clamp(64px, 9vw, 120px) 0; overflow: hidden; }
+  .kicker { font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #f2bad8; margin: 0 0 8px; }
+  h2 { font-family: var(--display); color: var(--pink); font-size: clamp(44px, 6vw, 72px); margin: 0 0 22px; }
+  .copy p { font-size: 18px; line-height: 1.75; color: #eee6e9; margin: 0 0 18px; max-width: 560px; }
+  .row:last-child .copy p:last-child { color: #fff; font-weight: 500; }
+
+  .intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(36px, 6vw, 90px); align-items: center; margin-bottom: clamp(56px, 8vw, 100px); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 90px); align-items: center; margin-top: clamp(48px, 7vw, 96px); }
+  .row.flip .cluster { order: 2; }
+
+  /* snapshot look */
+  .snap { margin: 0; background: #fff; padding: 8px 8px 10px; border-radius: 4px; box-shadow: 0 14px 34px rgba(0,0,0,.55); }
+  .snap img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
+  .me { transform: rotate(-2.5deg); padding-bottom: 46px; position: relative; max-width: 440px; justify-self: center; }
+  .me img { aspect-ratio: 3 / 4; }
+  .me::before { content: ''; position: absolute; top: -14px; left: 50%; width: 110px; height: 30px; transform: translateX(-50%) rotate(3deg); background: rgba(242, 186, 216, .85); }
+  .me figcaption { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-family: 'Caveat', cursive; font-size: 28px; color: #b8337a; }
+
+  .cluster { position: relative; height: clamp(320px, 38vw, 460px); max-width: 560px; width: 100%; justify-self: center; }
+  .cluster .snap { position: absolute; width: 46%; aspect-ratio: 3 / 4; transition: transform .3s ease; }
+  .cluster .snap:hover { transform: rotate(0) scale(1.06) !important; z-index: 9; }
+  .cluster .snap::before { content: ''; position: absolute; top: -10px; left: 50%; width: 70px; height: 22px; transform: translateX(-50%) rotate(-4deg); background: rgba(242, 186, 216, .8); z-index: 2; }
+  .n3 .snap:nth-child(1) { left: 0; top: 6%; transform: rotate(-6deg); z-index: 1; }
+  .n3 .snap:nth-child(2) { left: 27%; top: 0; transform: rotate(3deg); z-index: 3; }
+  .n3 .snap:nth-child(3) { right: 0; top: 14%; transform: rotate(8deg); z-index: 2; }
+  .n4 .snap { width: 42%; }
+  .n4 .snap:nth-child(1) { left: 0; top: 0; transform: rotate(-5deg); z-index: 1; }
+  .n4 .snap:nth-child(2) { left: 30%; top: 8%; transform: rotate(4deg); z-index: 3; }
+  .n4 .snap:nth-child(3) { right: 0; top: 0; transform: rotate(7deg); z-index: 2; }
+  .n4 .snap:nth-child(4) { left: 14%; top: 34%; width: 34%; transform: rotate(-3deg); z-index: 4; }
+  .word { position: absolute; bottom: 0; right: 6%; font-family: 'Caveat', cursive; font-size: clamp(34px, 4vw, 48px); color: var(--pink); transform: rotate(-6deg); z-index: 10; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+  .flip .word { right: auto; left: 6%; }
+
+  @media (max-width: 820px) {
+    .intro, .row { grid-template-columns: 1fr; }
+    .row.flip .cluster { order: 0; }
+    .me { max-width: 330px; }
+    .cluster { height: 70vw; max-height: 420px; }
+    .copy p { font-size: 17px; }
+  }
+</style>
