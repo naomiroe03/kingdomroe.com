@@ -1,7 +1,7 @@
 // Links and details used across the website. Update them here, in one place.
 // Every "Apply to Work With Me" button opens the Work With Me page (kingdomroe.com/apply),
 // which shows the two offers side by side.
-export const APPLY_URL = '/apply/';
+export const APPLY_URL = '/discovery-call/';
 
 // The cohort application on Calendly: the questions, then a 20-minute call.
 export const COHORT_APPLY_URL = 'https://calendly.com/d/dwcn-cp2-697';
