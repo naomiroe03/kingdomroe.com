@@ -14,10 +14,10 @@ const focus = [
 ];
 
 const whereYouAre = [
-  ['Your income has leveled off', 'You are working hard and serving well, but your monthly income has stayed at the same level.'],
-  ['Clients come, but not consistently', 'You have helped people and even had paying clients, but your bookings rise and fall.'],
-  ['Your offer is hard to explain', 'You carry many gifts, and saying clearly what you offer and who it is for feels harder than it should.'],
-  ['Your content inspires but does not invite', 'You share spiritual and encouraging content, but it is not yet leading people to work with you.'],
+  '“I can’t seem to navigate the online space for my coaching business.”',
+  '“I don’t know how to incorporate my spiritual gifts into my coaching without feeling like I’m doing something wrong.”',
+  '“I can make money with my coaching business, but I’m not making enough online.”',
+  '“I’m not sure what offer I should be offering or how to say it.”',
 ];
 
 const phases = [
@@ -160,8 +160,8 @@ const faqs = [
         <hr class="rule" />
       </div>
       <div class="grid-3 where-grid">
-        {whereYouAre.map(([t, d]) => (
-          <div class="where-item"><h3>{t}</h3><p>{d}</p></div>
+        {whereYouAre.map((t) => (
+          <div class="where-item"><h3>{t}</h3></div>
         ))}
       </div>
     </div>
@@ -329,6 +329,7 @@ const faqs = [
   .where-item { border-top: 1px solid var(--line); padding-top: 22px; display: grid; gap: 8px; }
   .where-item:nth-child(n+4) { border-top-color: var(--pink-line); }
   .where-item h3 { font-family: var(--sans); font-size: 16px; font-weight: 700; }
+  .where-grid .where-item h3 { font-family: var(--display); font-size: 25px; font-weight: 600; font-style: italic; line-height: 1.35; }
   .where-item p { font-size: 15px; }
 
   .narrow { max-width: 600px; margin-inline: auto; }
