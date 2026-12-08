@@ -1,6 +1,7 @@
 ---
 /* "My Story" section: black band, white text, pink title, with scattered
    snapshot collages of Naomi's in-person impact beside each part of the story. */
+const { short = false } = Astro.props;
 const p = (n: string) => `/images/story/${n}.jpg`;
 const rows = [
   {
@@ -62,6 +63,30 @@ const rows = [
     ],
   },
 ];
+const shortRows = [
+  {
+    word: 'Purpose',
+    photos: rows[0].photos,
+    text: [
+      'My sessions were packed, but I couldn’t keep $1,000 in my account. There were days I felt like I was going to fail. But every time I felt like quitting, the Holy Spirit reminded me that He was with me and that this was His purpose. So I kept going.',
+    ],
+  },
+  {
+    word: 'Alignment',
+    photos: rows[2].photos,
+    text: [
+      'The turning point came when I started talking about my identity, my purpose and alignment. My audience shifted from women who wanted spiritual change to coaches who wanted to make sales. For the last 3 years, I’ve brought in four figures consistently every month.',
+    ],
+  },
+  {
+    word: 'Impact',
+    photos: rows[3].photos,
+    text: [
+      'That’s why I’m a Christian Content Sales Strategist. I give my clients two in one: business strategy and spiritual identity. I coach you to make organic sales through your content by aligning your offer with your purpose and assignment.',
+    ],
+  },
+];
+const show = short ? shortRows : rows;
 ---
 <section class="story" aria-labelledby="my-story-title">
   <div class="wrap">
@@ -73,12 +98,16 @@ const rows = [
       <div class="copy">
         <p class="kicker">About Me</p>
         <h2 id="my-story-title">My Story</h2>
+        {short ? (
+          <p>When I came online in 2019, I wanted to help everybody and walk in my purpose. I stayed free for two and a half years, and when I finally charged, my prices were low and random.</p>
+        ) : (<Fragment>
         <p>When I came online in 2019, I was like every Christian woman. I wanted to help everybody, and I wanted God to use me for His glory. I didn’t care about money. I just wanted to walk in my purpose.</p>
         <p>So I made content, went live on Facebook, messaged people and invited them to my program. When they asked how much, I told them it was free. I stayed free for the first two and a half years.</p>
+        </Fragment>)}
       </div>
     </div>
 
-    {rows.map((r, i) => (
+    {show.map((r, i) => (
       <div class={`row ${i % 2 ? 'flip' : ''}`}>
         <div class={`cluster n${r.photos.length}`}>
           {r.photos.map((ph) => (

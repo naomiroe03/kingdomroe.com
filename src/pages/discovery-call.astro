@@ -1,4 +1,5 @@
 ---
+import MyStory from '../components/MyStory.astro';
 // The Free Discovery Call page (the link in Naomi's bio). She types her first name and email, answers
 // five questions, then books the call. Anyone who isn't ready gets a kind "not yet" message and the free guide.
 // Every answer is saved on the website and emailed to Naomi.
@@ -83,6 +84,8 @@ const questions: [string, [string, boolean][]][] = [
       </div>
     </div>
   </section>
+
+  <MyStory short />
 </Base>
 
 <script is:inline define:vars={{ callUrl: CALL_URL, total: questions.length }}>
