@@ -79,12 +79,14 @@ const faqs = [
   description="Kingdom Roe Coaching & Consulting helps Christian women of color build profitable online coaching businesses through purpose-aligned offers and strategic content marketing that attracts paying clients."
 >
   <!-- Opening statement -->
-  <section class="opening">
-    <div class="wrap center">
-      <h1>God Gave You the Gift. I’ll Show You How to Turn It Into an Offer That Sells.</h1>
-      <hr class="rule" />
-      <p class="opening-sub">I help Christian women build profitable online coaching businesses with aligned offers and content that attracts paying clients.</p>
-      <div class="cta-pair opening-cta"><a class="btn" href={APPLY_URL}>Apply to work with me <Fragment set:html={arrow} /></a></div>
+  <section class="opening banner">
+    <div class="wrap banner-grid">
+      <div class="center banner-copy">
+        <h1>God Gave You This Gift. I’ll Show You How to Turn It Into an Offer That Sells</h1>
+        <hr class="rule" />
+        <div class="cta-pair opening-cta"><a class="btn" href={APPLY_URL}>Apply to Work With Me <Fragment set:html={arrow} /></a></div>
+      </div>
+      <img class="banner-photo" src="/images/naomi-banner.jpg" alt="Naomi Shaffer, Christian Content Sales Strategist" width="600" height="724" />
     </div>
   </section>
 
@@ -253,6 +255,11 @@ const faqs = [
 
 <style>
   .opening { padding-block: 96px 64px; }
+  .banner { background: #f6f1f4; padding-block: 40px 0; }
+  .banner-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 40px; align-items: center; }
+  .banner-copy { padding-bottom: 40px; }
+  .banner .rule { margin-inline: auto; }
+  .banner-photo { width: 100%; height: auto; display: block; align-self: end; }
   .opening h1 { font-size: clamp(38px, 6vw, 64px); max-width: 860px; margin-inline: auto; }
   .opening-cta { justify-content: center; margin-top: 32px; flex-direction: column; }
   .opening-sub { max-width: 760px; margin: 28px auto 0; font-style: italic; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.5; font-weight: 500; color: var(--ink); }
@@ -335,6 +342,10 @@ const faqs = [
       }
   @media (max-width: 600px) {
     .opening { padding-block: 64px 40px; }
+    .banner { padding-block: 48px 0; }
+    .banner-grid { grid-template-columns: 1fr; gap: 8px; }
+    .banner-copy { padding-bottom: 0; }
+    .banner-photo { max-width: 300px; margin-inline: auto; }
     .grid-3, .phases { grid-template-columns: 1fr; }
     .testimony { grid-template-columns: 1fr; gap: 16px; }
     .mono { font-size: 160px; }
