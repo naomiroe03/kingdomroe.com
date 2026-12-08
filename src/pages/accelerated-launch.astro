@@ -90,7 +90,7 @@ const notFor = [
       <hr class="rule" />
       <p class="opening-sub">Align your offer with your purpose and create content that attracts paying clients in just 90 days.</p>
       <img class="flyer" src="/images/90-day-accelerated-launch-flyer.jpg" width="1704" height="923" alt="90-Day Accelerated Launch Cohort: 90 days online, live group coaching, a private Telegram cohort, The Called Coach Workbook and direct access and support with Naomi. Starts January 12, 2027, ends April 9, 2027. Enrollment closes January 10, 2027. Regular price $2,500, now $997." />
-      <div class="cta-pair opening-cta"><a class="btn" href="/accelerated-launch/enroll/">Let’s Launch Your Coaching Program Together <Fragment set:html={arrow} /></a></div>
+      <div class="cta-pair opening-cta"><a class="btn" href="#join">Let’s Launch Your Coaching Program Together <Fragment set:html={arrow} /></a></div>
     </div>
   </section>
 
@@ -158,6 +158,7 @@ const notFor = [
           </ul>
         </div>
       </div>
+      <div class="fit-cta"><a class="btn" href="#join">Yes, I’m Ready to Join <Fragment set:html={arrow} /></a></div>
     </div>
   </section>
 
@@ -210,13 +211,13 @@ const notFor = [
   <NetworkCollage />
 
   <!-- Ready to join -->
-  <section class="band join-band">
+  <section class="band join-band" id="join">
     <div class="wrap">
       <div class="join">
         <p class="eyebrow">Your next step</p>
         <h2>Ready to Join the 90-Day Accelerated Launch Cohort?</h2>
         <hr class="rule" />
-        <a class="btn" href="/accelerated-launch/enroll/">Yes, I’m Ready to Join <Fragment set:html={arrow} /></a>
+        <a class="btn" href="/accelerated-launch/enroll/">Join the Cohort Now <Fragment set:html={arrow} /></a>
       </div>
     </div>
   </section>
@@ -307,6 +308,9 @@ const notFor = [
   .talk .btn { white-space: normal; padding-inline: 28px; }
   .nw { white-space: nowrap; }
   .join-band { padding-block: 72px 96px; }
+  #join { scroll-margin-top: 80px; }
+  .fit-cta { text-align: center; margin-top: 48px; }
+  .fit-cta .btn :global(svg) { width: 18px; height: 18px; }
   .join { max-width: 760px; margin: 0 auto; text-align: center; display: grid; gap: 22px; justify-items: center; }
   .join .btn :global(svg) { width: 18px; height: 18px; }
   .ready-bar { background: var(--pink); }
