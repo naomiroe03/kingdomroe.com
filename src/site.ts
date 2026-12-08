@@ -70,7 +70,7 @@ export const ACCELERATED = {
 export const NAV = [
   { label: 'About', href: '/about/' },
   { label: 'Method', href: '/#method' },
-  { label: 'Cohort', href: '/#cohort' },
+  { label: '90-Day Cohort', href: '/accelerated-launch/' },
   { label: 'Testimonies', href: '/#testimonies' },
   { label: 'FAQ', href: '/#faq' },
 ];
