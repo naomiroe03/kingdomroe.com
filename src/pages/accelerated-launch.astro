@@ -243,7 +243,7 @@ const notFor = [
             <div class="plan">
               <h3>Pay Monthly</h3>
               <p class="amt" id="m-amt">$300 a month</p>
-              <p class="dep" id="m-desc">Your deposit is $97 today. You won’t have another payment until January 1 to 5, 2027, when your $300 monthly payments begin (January, February and March).</p>
+              <p class="dep" id="m-desc">Deposit is $97 today. Next payment is due January 1 to 5, 2027.</p>
             </div>
           </div>
         </div>
@@ -311,7 +311,7 @@ const notFor = [
     }
     if (january) {
       document.getElementById('m-amt').textContent = '$300 a month';
-      document.getElementById('m-desc').textContent = 'Today you’ll pay $397: your $97 deposit and your January payment. Your next payment is due February 1 to 5, 2027, and your last is due March 1 to 5.';
+      document.getElementById('m-desc').textContent = 'Today is $397 (deposit and January). Next payment is due February 1 to 5, 2027.';
       document.getElementById('go-monthly').textContent = 'Pay Monthly: $397 Today';
     }
     var terms = document.getElementById('terms');
