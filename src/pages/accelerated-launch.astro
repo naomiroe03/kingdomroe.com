@@ -294,6 +294,11 @@ const notFor = [
         )}
         <p class="closed" id="closed" hidden>Enrollment for this cohort closed {A.enrollmentCloses}. Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> to be the first to know when it opens again.</p>
         <p class="fine">Your payment is completed securely through Stripe. Questions first? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+        <div class="talk">
+          <p class="talk-h">Want to talk first?</p>
+          <p>Jump on a free 20-minute call with me, and let’s talk about you joining the 90-Day Accelerated Launch Cohort.</p>
+          <a class="btn brown" href="https://calendly.com/kingdomroe/new-meeting-1" target="_blank" rel="noopener">Book My Free <span class="nw">20-Minute</span> Call <Fragment set:html={arrow} /></a>
+        </div>
       </div>
     </div>
   </section>
@@ -413,6 +418,11 @@ const notFor = [
   .featured { max-width: 760px; margin: 0 auto; background: var(--white); border-radius: var(--radius); border-top: 6px solid var(--pink); box-shadow: 0 10px 40px rgba(40, 15, 10, .06); padding: 44px 32px; display: grid; gap: 16px; text-align: center; justify-items: center; }
   .featured h3 { font-family: var(--display); font-size: clamp(26px, 3.2vw, 34px); }
   .featured blockquote { text-align: left; }
+  .talk { margin-top: 34px; padding: 28px 24px; border: 1px solid var(--pink-line); border-radius: var(--radius); background: var(--pink-faint); text-align: center; }
+  .talk-h { font-family: var(--display); font-size: 30px; font-weight: 600; color: var(--ink); margin: 0 0 8px; }
+  .talk p { margin: 0 auto 18px; max-width: 520px; }
+  .talk .btn { white-space: normal; padding-inline: 28px; }
+  .nw { white-space: nowrap; }
   .ready-bar { background: var(--pink); }
   .ready-bar a { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 16px 0; color: #fff; text-decoration: none; font-weight: 600; font-size: 17px; letter-spacing: .02em; }
   .ready-bar a:hover { text-decoration: underline; }
