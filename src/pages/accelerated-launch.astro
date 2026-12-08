@@ -5,14 +5,14 @@
 import Base from '../layouts/Base.astro';
 import { ACCELERATED as A, EMAIL } from '../site';
 
-const TERMS_VERSION = 'December 7, 2026';
+const TERMS_VERSION = 'December 8, 2026';
 
 // Same terms as Visible & Launched™, changed for the 90 days. Edit the wording here.
 const terms = [
-  ['The Program', `The ${A.name} (the “Program”), built on The Called Method™, is offered by Naomi Roe LLC, doing business as Kingdom Roe Coaching &amp; Consulting. The Program runs from ${A.begins} to ${A.ends} and includes live group coaching held by video in our private online community and access to the Kingdom Roe digital portal. Dates and times may change, and we will let you know as soon as possible if a session must be rescheduled.`],
+  ['The Program', `The ${A.name} (the “Program”), built on The Called Method™, is offered by Naomi Roe LLC, doing business as Kingdom Roe Coaching &amp; Consulting. The Program runs from ${A.begins} to ${A.ends} and includes live group coaching held on Zoom, access to a private Telegram group for conversations and support with Naomi Shaffer, the Called. Now What? Workbook (PDF) and access to the Kingdom Roe digital portal. Dates and times may change, and we will let you know as soon as possible if a session must be rescheduled.`],
   ['Your Investment and Payment Commitment', `The regular investment for the Program is ${A.originalPrice}. The sale investment is ${A.price}. The Program is not a pay-as-you-go program. By enrolling, you commit to the full investment. If you choose a payment plan, the full balance remains due and payable to Naomi Roe LLC, regardless of your attendance, participation or withdrawal from the Program.`],
   ['Payment Options', `<strong>Pay in Full:</strong> ${A.price}, paid when you enroll. No deposit is needed.<br><strong>Pay Monthly (enroll before January 1, 2027):</strong> a $97 deposit when you enroll, then $300 due January 1 to 5, $300 due February 1 to 5 and $300 due March 1 to 5, 2027.<br><strong>Pay Monthly (enroll January 1 to 10, 2027):</strong> $397 when you enroll (the $97 deposit and your January payment), then $300 due February 1 to 5 and $300 due March 1 to 5, 2027.<br>Monthly payments total ${A.price}. You will receive an email with a link to pay before each payment is due. Enrollment closes ${A.enrollmentCloses}.`],
-  ['Late or Missed Payments', `If a monthly payment is not received by the 5th of the month, your access to the live sessions, the community and the digital portal may be paused until your payment is made. The full balance remains due.`],
+  ['Late or Missed Payments', `If a monthly payment is not received by the 5th of the month, your access to the live Zoom sessions, the Telegram group and the digital portal may be paused until your payment is made. The full balance remains due.`],
   ['Digital Products and Portal Access', `Upon payment, you receive immediate access to the Kingdom Roe digital portal and the digital products in it. Because digital products can be accessed and downloaded right away, they cannot be returned.`],
   ['Cancellation Within 3 Days', `You may cancel within three (3) calendar days of your payment date. Because of the immediate access to digital products and the administrative costs of enrollment, a non-refundable portion of twenty-five percent (25%) to forty percent (40%) of the amount paid will be retained by Naomi Roe LLC. Any refund issued will be the amount paid, minus the retained portion. The $97 deposit is non-refundable.`],
   ['Cancellation After 3 Days', `After the three (3) day cancellation period, all refunds are at the sole discretion of Naomi Roe LLC. A request for a refund before the Program start date must be made in writing. Naomi Roe LLC will respond by email or schedule a call to review the request. Any approved refund remains subject to the retained portion described above.`],
@@ -20,7 +20,7 @@ const terms = [
   ['How to Cancel', `Email <a href="mailto:${EMAIL}">${EMAIL}</a> with “Cancel” in the subject line. Your cancellation date is the date Naomi Roe LLC receives your email.`],
   ['Earnings Disclaimer', `Any income or earnings you receive is based upon your experience, expertise and work ethic. Earning potential and amount is not promised or guaranteed. Kingdom Roe Coaching &amp; Consulting, Naomi Roe LLC and Naomi Shaffer do not promise that you will earn a specific amount of income, gain a specific number of clients or reach a specific result. Testimonials and examples are the experiences of others and are not a promise of your results.`],
   ['Consulting and Coaching, Not Legal Advice or Therapy', `The Program provides consulting and coaching. It is not legal advice or therapy. Naomi Shaffer is a licensed pastor and minister. Any ministry counseling or emotional support offered is spiritual in nature and is received at your own discretion. You are responsible for your own decisions, actions and results.`],
-  ['Your Participation', `You agree to attend live sessions or review the replays, complete your faith-performing actions, and take part in the community with honor and respect. Your results depend on the work you put in.`],
+  ['Your Participation', `You agree to attend live sessions or review the replays, complete your faith-performing actions, and take part in the Telegram group with honor and respect. Your results depend on the work you put in.`],
   ['Our Content Belongs to Us', `All Program materials, including teachings, workbooks, templates, recordings, the portal and the names The Called Method™ and ${A.name}, belong to Naomi Roe LLC. They are for your personal use only. You may not copy, record, share, sell, teach or create products from them without written permission.`],
   ['Community and Confidentiality', `Please keep what other members share confidential, and treat everyone with respect. Anyone who is disruptive or disrespectful may be removed from the Program and the community without a refund.`],
   ['Governing Law', `This agreement is governed by the laws of the State of Mississippi. Any dispute will be brought in the state or federal courts located in or serving Lowndes County, Mississippi. Before filing any claim, you agree to first contact us in writing and allow thirty (30) days to resolve it in good faith.`],
@@ -31,16 +31,40 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 // Sales stories from the Proof Bank. Initials only.
 const sales = [
-  { initials: 'K', label: 'K. · From a Corporate Career', title: 'From the Corporate World to Her Own Offer',
-    quote: 'I had worked in the corporate world right out of high school. I knew it was in me, but little did I know it was my purpose. On day 7, I posted my offer and got someone wanting to hear more about what I do, and also job offers. Now it’s not “I’m here to make money.” I’m here to walk in my purpose and also get wealth.' },
   { initials: 'L', label: 'L. · Brand New to Business', title: '“I Wasn’t an Entrepreneur”',
     quote: 'I wasn’t an entrepreneur and didn’t think I had anything to offer. I made my post. Not even 12 hours later, I received my first inquiry. Then 24 hours later, that inquiry turned into a paid booking!' },
   { initials: 'KG', label: 'K.G. · Service Provider', title: 'From 21 Followers to Her Best Month',
     body: 'She came in with 21 TikTok followers. We built her offer and her content strategy. One post brought over 1,100 followers and more than 100 messages in a single day, and she booked new clients straight from TikTok.' },
-  { initials: 'PH', label: 'P.H. · Pastor', title: 'From a Blank Page to a Full Program',
-    body: 'She had no photo, no posts and nothing to offer. After she began creating content around her offer, she filled her first coaching program in just a few weeks.' },
-  { initials: 'JA', label: 'J.A. · Cohort Client', title: 'Two Inquiries in One Week',
-    quote: 'I felt like my life was very bland and I didn’t have anything to offer. I was able to pinpoint a business, and within that same week, I was blessed to have two inquiries. This was not just information being tossed at me. This was application.' },
+  { initials: 'K', label: 'K. · From a Corporate Career', title: 'From the Corporate World to Her Own Offer',
+    quote: 'I had worked in the corporate world right out of high school. I knew it was in me, but little did I know it was my purpose. On day 7, I posted my offer and got someone wanting to hear more about what I do, and also job offers.' },
+  { initials: 'KP', label: 'K.P. · Cohort Client', title: 'Clarity, a Full Offer and the Confidence to Invite',
+    quote: 'I got clarity on who I’m called to serve and how to speak to her. By the end, I had a full offer mapped out, and the confidence to go live, post consistently, and actually invite people into what I offer.' },
+  { initials: 'Z', label: 'Z. · Cohort Client', title: 'An Offer by Day 5',
+    quote: 'The Holy Spirit gave me vision to launch a business that pertained to something I have already been doing. I actually created that business years ago but never went forward. I was able to come up with a business offer during day 5. I am more confident, excited, and ready to do what God has called me to do.' },
+  { initials: 'TH', label: 'T.H. · Pastor', title: 'An Offer Built From Her Expertise and Ministry',
+    body: 'She came in with business knowledge and years of pastoral experience, but no offer bringing them together. In 90 days, she combined both into an offer for churches and pastors who want home-based businesses like hers.' },
+];
+
+const months = [
+  ['Month 1', 'Foundation', 'Know who you are, what you offer and who it’s for. You’ll take my Marketplace Assessment and align your mindset for wealth.'],
+  ['Month 2', 'Client Attraction', 'Get clear on your client attraction and learn how to create content that attracts the right people.'],
+  ['Month 3', 'Launch', 'Launch your offer with confidence and learn a sales strategy that connects you with the right people.'],
+];
+
+const gets = [
+  ['A sisterhood of like-minded women', 'who will keep you accountable.'],
+  ['A private cohort space on Telegram', 'where we talk, have real conversations, and I walk with you every step of the way.'],
+  ['My Called. Now What? Workbook', 'a PDF download you’ll work through for the full 90 days.'],
+  ['Monthly live sessions on Zoom', 'where we teach, build and review together.'],
+  ['The support you’ve always needed', 'so you can walk through this with ease.'],
+];
+
+const notFor = [
+  'You want overnight results without doing the work.',
+  'You aren’t willing to show up online and post consistently.',
+  'You want the information but won’t complete the homework.',
+  'You don’t want prayer and faith to be part of your business.',
+  'You aren’t ready to make a decision for your business now.',
 ];
 ---
 <Base
@@ -84,12 +108,43 @@ const sales = [
     </div>
   </section>
 
-  <!-- Sales stories -->
+  <!-- The 90 days -->
+  <section class="band white">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">What we’ll do together</p>
+        <h2>Three Months. One Launched Coaching Program.</h2>
+        <hr class="rule" />
+      </div>
+      <div class="months">
+        {months.map(([m, t, d]) => (
+          <div class="month"><p class="num">{m}</p><h3>{t}</h3><p>{d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- What you'll get -->
+  <section class="band">
+    <div class="wrap narrow-copy">
+      <div class="section-head center">
+        <p class="eyebrow">What you’ll get</p>
+        <h2>Everything You Need to Launch</h2>
+        <hr class="rule" />
+      </div>
+      <ul class="checks">
+        {gets.map(([b, t]) => <li><b>{b}</b> {t}</li>)}
+      </ul>
+      <p class="promise">In just 90 days, you’ll launch your first or your revamped coaching program, one that attracts clients to your offer.</p>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
   <section class="band white">
     <div class="wrap">
       <div class="section-head center">
         <p class="eyebrow">Real results</p>
-        <h2>They Came Online and Started Making Sales</h2>
+        <h2>They Came Online and Started Attracting Clients</h2>
         <hr class="rule" />
         <p class="narrow-copy">Even if you’re a beginner, or you’re coming from a career and ready to start your online coaching business, I can help you too.</p>
       </div>
@@ -109,6 +164,54 @@ const sales = [
       <p class="fine center results">Results vary based on each woman’s effort and season.</p>
     </div>
   </section>
+
+  <!-- Who it's not for -->
+  <section class="band">
+    <div class="wrap narrow-copy">
+      <div class="section-head center">
+        <p class="eyebrow">Be honest with yourself</p>
+        <h2>This Cohort Is Not for You If…</h2>
+        <hr class="rule" />
+      </div>
+      <ul class="crosses">
+        {notFor.map((n) => <li>{n}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- What changes -->
+  <section class="band white">
+    <div class="wrap narrow-copy">
+      <div class="section-head center">
+        <p class="eyebrow">What changes</p>
+        <h2>From Amens to “How Do I Join?”</h2>
+        <hr class="rule" />
+      </div>
+      <p class="big">Here’s what happens when you start connecting with the people you’re called to serve. They start asking you questions about how they can join what you have.</p>
+      <p class="big">You start answering questions through your content for people who want what you’ve got. People who are looking for you. People who are ready to work with you.</p>
+      <p class="big">Instead of posting inspiration and collecting hearts that are really just amens, you start attracting people who desire what you have to say. <strong>“I want what you have.”</strong></p>
+      <p class="big"><strong>So let’s get you started now.</strong> Don’t wait until 2027 to make this decision. Make it now, and we’ll get started at the start of the new year.</p>
+    </div>
+  </section>
+
+  <!-- Featured testimonial -->
+  <section class="band">
+    <div class="wrap">
+      <article class="featured">
+        <p class="eyebrow">P.H. · Pastor</p>
+        <h3>From a Blank Page to a Full Program</h3>
+        <p>When she found me on TikTok, she had no photo, no posts and nothing to offer. After she began creating content around her offer, she attracted her right audience and filled her first coaching program in just a few weeks.</p>
+        <blockquote>“I realized God loved me. That’s when things started really happening.”</blockquote>
+      </article>
+    </div>
+  </section>
+
+  <!-- Ready bar -->
+  <div class="ready-bar">
+    <div class="wrap">
+      <a href="#enroll">Yes, I’m Ready Now <Fragment set:html={arrow} /></a>
+    </div>
+  </div>
 
   <section class="band agree" id="enroll">
     <div class="wrap">
@@ -294,9 +397,26 @@ const sales = [
   .testimony h3 { font-family: var(--sans); font-size: 22px; font-weight: 700; }
   blockquote { margin: 0; padding-left: 34px; position: relative; font-style: italic; font-size: 17px; color: var(--ink); }
   blockquote::before { content: "”"; position: absolute; left: 0; top: -8px; font-family: var(--display); font-size: 44px; color: var(--pink); font-style: normal; }
+  .months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .month { border-top: 2px solid var(--pink-line); padding-top: 22px; display: grid; gap: 8px; align-content: start; }
+  .month .num { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--pink-deep); }
+  .month h3 { font-family: var(--display); font-size: 30px; }
+  .checks, .crosses { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; font-size: 18px; }
+  .checks li, .crosses li { padding-left: 34px; position: relative; }
+  .checks li::before { content: "✓"; position: absolute; left: 4px; color: var(--pink); font-weight: 700; }
+  .crosses li::before { content: "✕"; position: absolute; left: 4px; color: var(--pink-deep); font-weight: 700; }
+  .checks b { color: var(--ink); }
+  .promise { margin-top: 12px; text-align: center; font-family: var(--display); font-size: clamp(24px, 3vw, 30px); font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .featured { max-width: 760px; margin: 0 auto; background: var(--white); border-radius: var(--radius); border-top: 6px solid var(--pink); box-shadow: 0 10px 40px rgba(40, 15, 10, .06); padding: 44px 32px; display: grid; gap: 16px; text-align: center; justify-items: center; }
+  .featured h3 { font-family: var(--display); font-size: clamp(26px, 3.2vw, 34px); }
+  .featured blockquote { text-align: left; }
+  .ready-bar { background: var(--pink); }
+  .ready-bar a { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 16px 0; color: #fff; text-decoration: none; font-weight: 600; font-size: 17px; letter-spacing: .02em; }
+  .ready-bar a:hover { text-decoration: underline; }
+  .ready-bar :global(svg) { width: 18px; height: 18px; flex: none; }
   .results { margin-top: 24px; }
   @media (max-width: 900px) {
-    .two-col { grid-template-columns: 1fr; gap: 40px; }
+    .two-col, .months { grid-template-columns: 1fr; gap: 40px; }
     .portrait { width: calc(100% - 28px); max-width: 360px; }
   }
   @media (max-width: 600px) {
