@@ -18,9 +18,6 @@ const whereYouAre = [
   ['Clients come, but not consistently', 'You have helped people and even had paying clients, but your bookings rise and fall.'],
   ['Your offer is hard to explain', 'You carry many gifts, and saying clearly what you offer and who it is for feels harder than it should.'],
   ['Your content inspires but does not invite', 'You share spiritual and encouraging content, but it is not yet leading people to work with you.'],
-  ['Online feels different from the room', 'You lead with ease in person, yet communicating your value on camera and online feels unfamiliar.'],
-  ['Inviting people to buy feels uncomfortable', 'Asking to be paid for your knowledge, or inviting people into your offer, does not come naturally yet.'],
-  ['You are ready for structure', 'You want strategy, accountability and practical guidance to build a business that truly functions.'],
 ];
 
 const phases = [
@@ -122,22 +119,6 @@ const faqs = [
     </div>
   </section>
 
-  <!-- Where you are -->
-  <section class="band">
-    <div class="wrap">
-      <div class="section-head center">
-        <p class="eyebrow">Where you are</p>
-        <h2>Does This Sound Like You?</h2>
-        <hr class="rule" />
-      </div>
-      <div class="grid-3">
-        {whereYouAre.map(([t, d]) => (
-          <div class="where-item"><h3>{t}</h3><p>{d}</p></div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- Meet Naomi -->
   <section class="band white">
     <div class="wrap two-col">
@@ -155,6 +136,22 @@ const faqs = [
   </section>
 
   <MyStory />
+
+  <!-- Where you are -->
+  <section class="band white">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Where you are</p>
+        <h2>Does This Sound Like You?</h2>
+        <hr class="rule" />
+      </div>
+      <div class="grid-3 where-grid">
+        {whereYouAre.map(([t, d]) => (
+          <div class="where-item"><h3>{t}</h3><p>{d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <!-- The Called Method -->
   <section class="band" id="method">
@@ -265,6 +262,7 @@ const faqs = [
   .opening-sub { max-width: 760px; margin: 28px auto 0; font-style: italic; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.5; font-weight: 500; color: var(--ink); }
 
   .hero { padding-block: 80px 110px; }
+  .grid-3.where-grid { grid-template-columns: 1fr 1fr; max-width: 900px; margin-inline: auto; }
   .hero .portrait { max-width: 390px; }
   .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
   .hero-copy { display: grid; gap: 20px; }
@@ -349,7 +347,7 @@ const faqs = [
     .banner-grid { grid-template-columns: 1fr; gap: 8px; }
     .banner-copy { padding-bottom: 0; }
     .banner-photo { max-width: 300px; margin-inline: auto; }
-    .grid-3, .phases { grid-template-columns: 1fr; }
+    .grid-3, .phases, .grid-3.where-grid { grid-template-columns: 1fr; }
     .testimony { grid-template-columns: 1fr; gap: 16px; }
     .mono { font-size: 160px; }
   }
