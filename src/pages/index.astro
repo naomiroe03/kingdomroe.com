@@ -118,18 +118,12 @@ const faqs = [
   </section>
 
   <!-- Core belief -->
-  <section class="band white">
-    <div class="wrap two-col">
-      <div>
-        <p class="eyebrow">Our core belief</p>
-        <h2 class="h-md">At Kingdom Roe Coaching &amp; Consulting, We Believe Your Years of Service Were Not Wasted</h2>
-        <hr class="rule" />
-      </div>
-      <div class="stack">
-        <p class="italic">Your years of service were preparation. What you have learned, developed and carried can become the solution someone else is praying for, with the right strategy and positioning.</p>
-        <p class="eyebrow">Where we focus</p>
-        <ul class="chips">{focus.map((f) => <li>{f}</li>)}</ul>
-      </div>
+  <section class="band white belief">
+    <div class="wrap center">
+      <p class="belief-line">Your years of service were preparation. What you have learned, developed and carried can become the solution someone else is praying for, with the right strategy and positioning.</p>
+      <hr class="rule" />
+      <p class="eyebrow">What we focus on at Kingdom Roe Coaching &amp; Consulting</p>
+      <ul class="chips focus-chips">{focus.map((f) => <li>{f}</li>)}</ul>
     </div>
   </section>
 
@@ -322,6 +316,10 @@ const faqs = [
   .h-md { font-size: clamp(30px, 3.6vw, 40px); margin-top: 12px; }
   .stack { display: grid; gap: 18px; min-width: 0; }
   .big { font-size: 18px; }
+  .belief { padding-block: 80px; }
+  .belief-line { font-family: var(--display); font-style: italic; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.35; color: var(--ink); max-width: 1000px; margin: 0 auto; }
+  .belief .rule { margin: 32px auto 30px; }
+  .chips.focus-chips { justify-content: center; max-width: 1000px; margin: 20px auto 0; }
   .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .chips li { background: var(--pink-soft); color: var(--pink-deep); font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; border-radius: 4px; }
 
