@@ -161,7 +161,26 @@ const notFor = [
     </div>
   </section>
 
-  <NetworkCollage />
+  <!-- What changes -->
+  <section class="band white">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">What changes</p>
+        <h2>From Amens to “How Do I Join?”</h2>
+        <hr class="rule" />
+      </div>
+      {changes.map((r, i) => (
+        <div class={`change-row ${i % 2 ? 'flip' : ''}`}>
+          <div class={`pile p${i + 1}`}>
+            {r.shots.map((src) => <figure class="shot"><img src={`/images/story/${src}.jpg`} alt="A client message sharing her results" loading="lazy" /></figure>)}
+            <span class="pile-word">{r.word}</span>
+          </div>
+          <p class="big" set:html={r.text} />
+        </div>
+      ))}
+      <p class="big change-close"><strong>So let’s get you started now.</strong> Don’t wait until 2027 to make this decision. Make it now, and we’ll get started at the start of the new year.</p>
+    </div>
+  </section>
 
   <!-- Testimonials -->
   <section class="band white">
@@ -188,26 +207,7 @@ const notFor = [
     </div>
   </section>
 
-  <!-- What changes -->
-  <section class="band white">
-    <div class="wrap">
-      <div class="section-head center">
-        <p class="eyebrow">What changes</p>
-        <h2>From Amens to “How Do I Join?”</h2>
-        <hr class="rule" />
-      </div>
-      {changes.map((r, i) => (
-        <div class={`change-row ${i % 2 ? 'flip' : ''}`}>
-          <div class={`pile p${i + 1}`}>
-            {r.shots.map((src) => <figure class="shot"><img src={`/images/story/${src}.jpg`} alt="A client message sharing her results" loading="lazy" /></figure>)}
-            <span class="pile-word">{r.word}</span>
-          </div>
-          <p class="big" set:html={r.text} />
-        </div>
-      ))}
-      <p class="big change-close"><strong>So let’s get you started now.</strong> Don’t wait until 2027 to make this decision. Make it now, and we’ll get started at the start of the new year.</p>
-    </div>
-  </section>
+  <NetworkCollage />
 
   <!-- Ready to join -->
   <section class="band join-band">
