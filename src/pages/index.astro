@@ -264,7 +264,8 @@ const faqs = [
   .opening-cta { justify-content: center; margin-top: 32px; flex-direction: column; }
   .opening-sub { max-width: 760px; margin: 28px auto 0; font-style: italic; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.5; font-weight: 500; color: var(--ink); }
 
-  .hero { padding-block: 24px 110px; }
+  .hero { padding-block: 80px 110px; }
+  .hero .portrait { max-width: 390px; }
   .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
   .hero-copy { display: grid; gap: 20px; }
   .hero-copy h2 { font-size: clamp(34px, 4.2vw, 46px); }
@@ -337,6 +338,8 @@ const faqs = [
   @media (max-width: 900px) {
     .hero-grid, .two-col { grid-template-columns: 1fr; gap: 40px; }
     .portrait { justify-self: start; width: calc(100% - 28px); max-width: 360px; }
+    .hero .portrait { max-width: 310px; }
+    .hero { padding-top: 56px; }
     .grid-3 { grid-template-columns: 1fr 1fr; }
     .phases { grid-template-columns: 1fr 1fr; }
       }
