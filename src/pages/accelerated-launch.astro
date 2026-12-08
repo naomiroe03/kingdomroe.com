@@ -90,7 +90,7 @@ const notFor = [
       <hr class="rule" />
       <p class="opening-sub">Align your offer with your purpose and create content that attracts paying clients in just 90 days.</p>
       <img class="flyer" src="/images/90-day-accelerated-launch-flyer.jpg" width="1704" height="923" alt="90-Day Accelerated Launch Cohort: 90 days online, live group coaching, a private Telegram cohort, The Called Coach Workbook and direct access and support with Naomi. Starts January 12, 2027, ends April 9, 2027. Enrollment closes January 10, 2027. Regular price $2,500, now $997." />
-      <div class="cta-pair opening-cta"><a class="btn" href="#enroll">Let’s Launch Your Coaching Program Together <Fragment set:html={arrow} /></a></div>
+      <div class="cta-pair opening-cta"><a class="btn" href="/accelerated-launch/enroll/">Let’s Launch Your Coaching Program Together <Fragment set:html={arrow} /></a></div>
     </div>
   </section>
 
@@ -221,180 +221,18 @@ const notFor = [
     </div>
   </section>
 
-  <!-- Ready bar -->
-  <div class="ready-bar">
+  <!-- Ready to join -->
+  <section class="band join-band">
     <div class="wrap">
-      <a href="#enroll">Yes, I’m Ready Now <Fragment set:html={arrow} /></a>
-    </div>
-  </div>
-
-  <section class="band agree" id="enroll">
-    <div class="wrap">
-      <div class="card">
-        <p class="eyebrow">The Called Method™</p>
-        <h1>{A.name}</h1>
+      <div class="join">
+        <p class="eyebrow">Your next step</p>
+        <h2>Ready to Join the 90-Day Accelerated Launch Cohort?</h2>
         <hr class="rule" />
-        <div class="welcome">
-          <p>Many Christian coaches have a hard time anchoring their true self in their coaching. They feel they have to measure up to someone else’s idea of how a coach should be. But if God led you here, there is purpose and truth in what you have to offer.</p>
-          <p>In 90 days, we anchor who you are, align your offer with your calling and create content that attracts paying clients. <strong>It’s time to walk in your truth.</strong></p>
-          <p class="sig">Naomi</p>
-        </div>
-
-        <dl class="facts">
-          <div><dt>Begins</dt><dd>{A.begins}</dd></div>
-          <div><dt>Ends</dt><dd>{A.ends}</dd></div>
-          <div><dt>Enrollment closes</dt><dd>{A.enrollmentCloses}</dd></div>
-        </dl>
-
-        <div class="price">
-          <p class="was">Regular price <s>{A.originalPrice}</s></p>
-          <p class="now">Sale price {A.price}</p>
-          <div class="plans">
-            <div class="plan">
-              <h3>Pay in Full</h3>
-              <p class="amt">{A.price}</p>
-              <p>Paid when you enroll. No deposit needed.</p>
-            </div>
-            <div class="plan">
-              <h3>Pay Monthly</h3>
-              <p class="amt" id="m-amt">$300 a month</p>
-              <p class="dep" id="m-desc">Deposit is $97 today. Next payment is due January 1 to 5, 2027.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="step" id="terms-step">
-          <h2>Before You Enroll</h2>
-          <p>Please take a few quiet moments to carefully read the terms and conditions below. When you reach the end, check the box to confirm that you have read and agree to them. Then type your full name and email, and choose how you would like to pay.</p>
-        </div>
-
-        {A.open ? (
-          <form id="agree-form" novalidate>
-            <details class="terms" id="terms">
-              <summary>Read the Terms and Conditions <span class="hint">Tap to open</span></summary>
-              <div class="scroll" id="scroll" tabindex="0">
-                {terms.map(([h, body]) => (
-                  <section>
-                    <h3>{h}</h3>
-                    <p set:html={body}></p>
-                  </section>
-                ))}
-                <p class="end">End of the terms and conditions. Last updated {TERMS_VERSION}.</p>
-              </div>
-            </details>
-
-            <label class="agreebox">
-              <input type="checkbox" id="cb" disabled />
-              <span>I have read and agree to all of the {A.name} Terms and Conditions, including the Earnings Disclaimer and the payment terms.</span>
-            </label>
-            <p class="note" id="cbnote">Open the terms and read to the end to check the box.</p>
-
-            <div class="fields">
-              <label>Your full legal name<input type="text" id="f-name" autocomplete="name" required /></label>
-              <label>Your email<input type="email" id="f-email" autocomplete="email" required /></label>
-            </div>
-            <input type="text" id="f-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-            <div class="paybtns">
-              <button type="submit" class="btn off" data-plan="full" aria-disabled="true">Pay in Full: {A.price}</button>
-              <button type="submit" class="btn brown off" data-plan="monthly" id="go-monthly" aria-disabled="true">Pay Monthly: $97 Deposit</button>
-            </div>
-            <p class="note" id="note">Check the box and type your name and email to continue.</p>
-          </form>
-        ) : (
-          <p class="closed">Enrollment is closed. Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> to be the first to know when it opens again.</p>
-        )}
-        <p class="closed" id="closed" hidden>Enrollment for this cohort closed {A.enrollmentCloses}. Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> to be the first to know when it opens again.</p>
-        <p class="fine">Your payment is completed securely through Stripe. Questions first? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
-        <div class="talk">
-          <p class="talk-h">Want to talk first?</p>
-          <p>Jump on a free 20-minute call with me, and let’s talk about you joining the 90-Day Accelerated Launch Cohort.</p>
-          <a class="btn brown" href="https://calendly.com/kingdomroe/new-meeting-1" target="_blank" rel="noopener"><span>Book My Free <span class="nw">20-Minute</span> Call</span> <Fragment set:html={arrow} /></a>
-        </div>
+        <a class="btn" href="/accelerated-launch/enroll/">Yes, I’m Ready to Join <Fragment set:html={arrow} /></a>
       </div>
     </div>
   </section>
 </Base>
-
-<script is:inline define:vars={{ links: { full: A.payInFull, deposit: A.monthlyDeposit, january: A.monthlyJanuary }, version: TERMS_VERSION, cohort: A.name }}>
-  (function () {
-    var form = document.getElementById('agree-form');
-    if (!form) return;
-    // Dates are checked in Central time.
-    var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); // YYYY-MM-DD
-    var january = today >= '2027-01-01';
-    if (today > '2027-01-10') {
-      form.hidden = true;
-      document.getElementById('terms-step').hidden = true;
-      document.getElementById('closed').hidden = false;
-      return;
-    }
-    if (january) {
-      document.getElementById('m-amt').textContent = '$300 a month';
-      document.getElementById('m-desc').textContent = 'Today is $397 (deposit and January). Next payment is due February 1 to 5, 2027.';
-      document.getElementById('go-monthly').textContent = 'Pay Monthly: $397 Today';
-    }
-    var terms = document.getElementById('terms');
-    var scroll = document.getElementById('scroll');
-    var cb = document.getElementById('cb');
-    var cbnote = document.getElementById('cbnote');
-    var nameEl = document.getElementById('f-name');
-    var emailEl = document.getElementById('f-email');
-    var btns = form.querySelectorAll('button[data-plan]');
-    var note = document.getElementById('note');
-    var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
-
-    // The box unlocks once she has opened the terms and scrolled to the end.
-    function checkEnd() {
-      if (!terms.open || !cb.disabled) return;
-      if (scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 24) {
-        cb.disabled = false;
-        cbnote.textContent = 'Thank you for reading. You may now check the box.';
-      }
-    }
-    terms.addEventListener('toggle', function () { if (terms.open) setTimeout(checkEnd, 50); });
-    scroll.addEventListener('scroll', checkEnd);
-
-    function ready() {
-      var ok = cb.checked && nameEl.value.trim().length > 1 && emailOk(emailEl.value.trim());
-      btns.forEach(function (b) { b.classList.toggle('off', !ok); b.setAttribute('aria-disabled', ok ? 'false' : 'true'); });
-      note.textContent = ok ? 'Thank you. Choose how you would like to pay.' : 'Check the box and type your name and email to continue.';
-      return ok;
-    }
-    cb.addEventListener('change', ready);
-    nameEl.addEventListener('input', ready);
-    emailEl.addEventListener('input', ready);
-    ready();
-
-    var plan = 'full';
-    btns.forEach(function (b) { b.addEventListener('click', function () { plan = b.dataset.plan; }); });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (e.submitter && e.submitter.dataset.plan) plan = e.submitter.dataset.plan;
-      if (!ready() || document.getElementById('f-hp').value) return;
-      btns.forEach(function (b) { b.classList.add('off'); });
-      note.textContent = 'One moment. Opening your secure payment...';
-      var name = nameEl.value.trim(), email = emailEl.value.trim();
-      var url = plan === 'full' ? links.full : (january ? links.january : links.deposit);
-      var planText = plan === 'full' ? 'Pay in Full ($997)' : (january ? 'Pay Monthly ($397 today, then $300 in February and March)' : 'Pay Monthly ($97 deposit, then $300 in January, February and March)');
-      var data = {
-        program: cohort,
-        name: name,
-        email: email,
-        plan: planText,
-        terms_version: version,
-        agreed: 'Yes: read to the end and checked the box. I have read and agree to all of the ' + cohort + ' Terms and Conditions, including the Earnings Disclaimer and the payment terms.',
-      };
-      var dest = url + (url.indexOf('?') < 0 ? '?' : '&') + 'prefilled_email=' + encodeURIComponent(email);
-      var done = false;
-      function leave() { if (!done) { done = true; window.location.href = dest; } }
-      setTimeout(leave, 4000);
-      fetch('/api/agreement', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-        .then(leave, leave);
-    });
-  })();
-</script>
 
 <style>
   .opening { padding-block: 96px 64px; }
@@ -480,6 +318,9 @@ const notFor = [
   .talk p { margin: 0 auto 18px; max-width: 520px; }
   .talk .btn { white-space: normal; padding-inline: 28px; }
   .nw { white-space: nowrap; }
+  .join-band { padding-block: 72px 96px; }
+  .join { max-width: 760px; margin: 0 auto; text-align: center; display: grid; gap: 22px; justify-items: center; }
+  .join .btn :global(svg) { width: 18px; height: 18px; }
   .ready-bar { background: var(--pink); }
   .ready-bar a { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 16px 0; color: #fff; text-decoration: none; font-weight: 600; font-size: 17px; letter-spacing: .02em; }
   .ready-bar a:hover { text-decoration: underline; }
