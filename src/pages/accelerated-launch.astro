@@ -46,18 +46,20 @@ const sales = [
     body: 'She came in with business knowledge and years of pastoral experience, but no offer bringing them together. In 90 days, she combined both into an offer for churches and pastors who want home-based businesses like hers.' },
 ];
 
+const picks = ['TH', 'KP', 'K', 'KG'].map((i) => sales.find((t) => t.initials === i)!);
+
 const months = [
   ['Month 1', 'Foundation', 'Know who you are, what you offer and who it’s for. You’ll take my Marketplace Assessment and align your mindset for wealth.'],
   ['Month 2', 'Client Attraction', 'Get clear on your client attraction and learn how to create content that attracts the right people.'],
   ['Month 3', 'Launch', 'Launch your offer with confidence and learn a sales strategy that connects you with the right people.'],
 ];
 
-const gets = [
-  ['A sisterhood of like-minded women', 'who will keep you accountable.'],
-  ['A private cohort space on Telegram', 'where we talk, have real conversations, and I walk with you every step of the way.'],
-  ['My Called. Now What? Workbook', 'a PDF download you’ll work through for the full 90 days.'],
-  ['Monthly live sessions on Zoom', 'where we teach, build and review together.'],
-  ['The support you’ve always needed', 'so you can walk through this with ease.'],
+const forYou = [
+  'You’re ready for sisterhood, to connect with like-minded women who are on the same journey.',
+  'You need intimate support through a group chat where we can talk at any time.',
+  'You’re able to be coached and follow a strategic plan.',
+  'You’re ready to build together in online sessions.',
+  'You’re ready to take that leap of faith and invest in your future.',
 ];
 
 const notFor = [
@@ -107,7 +109,7 @@ const notFor = [
   <section class="band">
     <div class="wrap narrow-copy">
       <p class="big">Sis, you were obedient. You created the coaching program. Then you came online, hoping to get more visible and attract more people to your business. But for some reason, it’s not working.</p>
-      <p class="big"><strong>Sis, it’s deeper than content.</strong> It’s about your identity, your purpose, your alignment with the assignment on your life, and knowing how to attract clients to your offer.</p>
+      <p class="big"><strong>It’s deeper than content.</strong> It’s about your identity, your purpose, your alignment with the assignment on your life, and knowing how to attract clients to your offer.</p>
     </div>
   </section>
 
@@ -116,7 +118,7 @@ const notFor = [
     <div class="wrap">
       <div class="section-head center">
         <p class="eyebrow">What we’ll do together</p>
-        <h2>Three Months. One Launched Coaching Program.</h2>
+        <h2>Three Months. One Strategically Launched Coaching Program That Attracts Clients and Generates Income.</h2>
         <hr class="rule" />
       </div>
       <div class="months">
@@ -127,18 +129,28 @@ const notFor = [
     </div>
   </section>
 
-  <!-- What you'll get -->
+  <!-- For you / Not for you -->
   <section class="band">
-    <div class="wrap narrow-copy">
+    <div class="wrap">
       <div class="section-head center">
-        <p class="eyebrow">What you’ll get</p>
-        <h2>Everything You Need to Launch</h2>
+        <p class="eyebrow">Be honest with yourself</p>
+        <h2>Is This Cohort for You?</h2>
         <hr class="rule" />
       </div>
-      <ul class="checks">
-        {gets.map(([b, t]) => <li><b>{b}</b> {t}</li>)}
-      </ul>
-      <p class="promise">In just 90 days, you’ll launch your first or your revamped coaching program, one that attracts clients to your offer.</p>
+      <div class="fit">
+        <div class="fit-col">
+          <h3>This Cohort Is for You If…</h3>
+          <ul class="checks">
+            {forYou.map((n) => <li>{n}</li>)}
+          </ul>
+        </div>
+        <div class="fit-col">
+          <h3>This Cohort Is Not for You If…</h3>
+          <ul class="crosses">
+            {notFor.map((n) => <li>{n}</li>)}
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -147,14 +159,13 @@ const notFor = [
     <div class="wrap">
       <div class="section-head center">
         <p class="eyebrow">Real results</p>
-        <h2>They Came Online and Started Attracting Clients</h2>
+        <h2>Real Results From Women Who Have Used My Coaching Methods</h2>
         <hr class="rule" />
         <p class="narrow-copy">Even if you’re a beginner, or you’re coming from a career and ready to start your online coaching business, I can help you too.</p>
       </div>
-      <div class="testimonies">
-        {sales.map((t) => (
-          <article class="testimony">
-            <div class="avatar" aria-hidden="true">{t.initials}</div>
+      <div class="squares">
+        {picks.map((t) => (
+          <article class="square">
             <div class="stack">
               <p class="eyebrow">{t.label}</p>
               <h3>{t.title}</h3>
@@ -165,20 +176,6 @@ const notFor = [
         ))}
       </div>
       <p class="fine center results">Results vary based on each woman’s effort and season.</p>
-    </div>
-  </section>
-
-  <!-- Who it's not for -->
-  <section class="band">
-    <div class="wrap narrow-copy">
-      <div class="section-head center">
-        <p class="eyebrow">Be honest with yourself</p>
-        <h2>This Cohort Is Not for You If…</h2>
-        <hr class="rule" />
-      </div>
-      <ul class="crosses">
-        {notFor.map((n) => <li>{n}</li>)}
-      </ul>
     </div>
   </section>
 
@@ -414,6 +411,26 @@ const notFor = [
   .checks li::before { content: "✓"; position: absolute; left: 4px; color: var(--pink); font-weight: 700; }
   .crosses li::before { content: "✕"; position: absolute; left: 4px; color: var(--pink-deep); font-weight: 700; }
   .checks b { color: var(--ink); }
+  .fit { display: grid; grid-template-columns: 1fr 1fr; max-width: 1040px; margin: 0 auto; }
+  .fit-col { padding: 8px 40px; display: grid; gap: 22px; align-content: start; }
+  .fit-col + .fit-col { border-left: 1px solid var(--line); }
+  .fit-col h3 { font-family: var(--display); font-size: clamp(26px, 3vw, 32px); text-align: center; }
+  .squares { display: grid; grid-template-columns: 1fr 1fr; max-width: 900px; margin: 0 auto; }
+  .square { padding: 32px 30px; display: grid; }
+  .square:nth-child(odd) { border-right: 1px solid var(--line); }
+  .square:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .square h3 { font-family: var(--sans); font-size: 19px; font-weight: 700; }
+  .square .stack { gap: 12px; }
+  .square p, .square blockquote { font-size: 16px; }
+  @media (max-width: 760px) {
+    .fit { grid-template-columns: 1fr; }
+    .fit-col { padding: 28px 0; }
+    .fit-col + .fit-col { border-left: 0; border-top: 1px solid var(--line); }
+    .squares { grid-template-columns: 1fr; }
+    .square { padding: 26px 0; }
+    .square:nth-child(odd) { border-right: 0; }
+    .square + .square { border-top: 1px solid var(--line); }
+  }
   .promise { margin-top: 12px; text-align: center; font-family: var(--display); font-size: clamp(24px, 3vw, 30px); font-weight: 600; color: var(--ink); line-height: 1.3; }
   .featured { max-width: 760px; margin: 0 auto; background: var(--white); border-radius: var(--radius); border-top: 6px solid var(--pink); box-shadow: 0 10px 40px rgba(40, 15, 10, .06); padding: 44px 32px; display: grid; gap: 16px; text-align: center; justify-items: center; }
   .featured h3 { font-family: var(--display); font-size: clamp(26px, 3.2vw, 34px); }
