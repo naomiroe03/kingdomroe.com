@@ -79,9 +79,10 @@ const results = [
 ];
 
 const faqs = [
-  ['Who do you work with?', 'I work with Christian women who are ready. Emerging coaches who have a career and are starting their online coaching business, and seasoned coaches who have been in business for at least 5 years and desire to take their coaching business to the next level online.'],
-  ['Do I need to already have a coaching business?', 'No. If you are just starting your coaching business online, I will meet you there. If you have been coaching for years, we will take what you have built to the next level online.'],
-  ['How do I apply?', 'Select “Apply to Work With Me” anywhere on this page. You will answer a few short questions and choose a time for a free call with me.'],
+  ['Do I need to already have a coaching business?', 'No, you don’t. It’s suggested that you be prepared to coach, but if you’re just starting and want to use your spiritual knowledge and professional experience to build an online coaching program, yes, I can still help you.'],
+  ['Who do you work with?', 'I work with Christian women who are ready: emerging coaches who have a career and are starting their online coaching business, and seasoned coaches who have been in business for at least 5 years and want to take it to the next level online.'],
+  ['Can you help me if I’ve been coaching for years?', 'Yes, I can. We will take what you have already built and grow it to the next level online.'],
+  ['How do I apply?', 'It’s simple. Select “Apply to Work With Me” anywhere on this page, answer a few short questions and choose a time for a free call with me.'],
 ];
 const piles = [
   { word: 'Sales', shots: ['t-sale', 't-books', 't-97'] },
@@ -247,13 +248,13 @@ const piles = [
   <section class="band" id="faq">
     <div class="wrap narrow-wrap">
       <div class="section-head center">
-        <p class="eyebrow">Questions</p>
-        <h2>Before You Apply</h2>
+        <p class="eyebrow">Before you apply</p>
+        <h2>Frequently Asked Questions</h2>
         <hr class="rule" />
       </div>
       <div class="faq">
-        {faqs.map(([q, a], i) => (
-          <details open={i === 0}><summary>{q}<span class="plus" aria-hidden="true"></span></summary><p>{a}</p></details>
+        {faqs.map(([q, a]) => (
+          <div class="qa"><p class="q"><span>Q:</span> {q}</p><p class="a"><span>A:</span> {a}</p></div>
         ))}
       </div>
     </div>
@@ -358,6 +359,12 @@ const piles = [
   .checks b { color: var(--ink); }
 
   .narrow-wrap { max-width: 840px; }
+  .qa { border-top: 1px solid var(--pink-line); padding-block: 24px; }
+  .qa:last-child { border-bottom: 1px solid var(--pink-line); }
+  .qa p { margin: 0; }
+  .qa .q { font-weight: 700; font-size: 18px; color: var(--ink); }
+  .qa .a { margin-top: 10px; }
+  .qa span { color: var(--pink-deep); font-weight: 700; margin-right: 4px; }
   .faq details { border-top: 1px solid var(--pink-line); padding-block: 22px; }
   .faq details:last-child { border-bottom: 1px solid var(--line); }
   .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; font-size: 17px; color: var(--ink); }
