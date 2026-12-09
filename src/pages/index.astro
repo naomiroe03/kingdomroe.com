@@ -95,29 +95,27 @@ const piles = [
 >
   <!-- Opening statement -->
   <section class="opening banner">
-    <div class="wrap banner-grid">
-      <div class="center banner-copy">
-        <h1>God Gave You This Gift. I’ll Show You How to Turn It Into an Offer That Sells</h1>
-        <p class="banner-sub">Even if you’re just getting started online.</p>
-        <hr class="rule" />
-        <div class="cta-pair opening-cta"><a class="btn" href="#apply">Let Me Help You Build It <Fragment set:html={arrow} /></a></div>
-      </div>
-      <img class="banner-photo" src="/images/naomi-banner.jpg" alt="Naomi Shaffer, Christian Content Sales Strategist" width="600" height="724" />
+    <div class="wrap center banner-copy">
+      <h1>God Gave You This Gift. I’ll Show You How to Turn It Into an Offer That Sells</h1>
+      <p class="banner-sub">Even if you’re just getting started online.</p>
+      <hr class="rule" />
+      <img class="banner-mockup" src="/images/home-devices-mockup.jpg" alt="Kingdom Roe on a desktop, laptop and phone: Raising Up Called Daughters, One Daughter at a Time" width="1600" height="850" />
+      <div class="cta-pair opening-cta"><a class="btn" href="#apply">Let Me Help You Build It <Fragment set:html={arrow} /></a></div>
     </div>
   </section>
 
   <!-- Hero -->
   <section class="hero">
     <div class="wrap hero-grid">
+      <div class="portrait">
+        <img src="/images/naomi.jpg" alt="Prophet Naomi Shaffer, Christian Content Sales Strategist" width="900" height="1080" />
+      </div>
       <div class="hero-copy">
         <p class="eyebrow">For the called woman</p>
         <h2>You Carry Authority in Every Room. It’s Time Your Content Attracted Clients Too.</h2>
         <hr class="rule" />
         <p class="lede">I’m Naomi Shaffer, a Christian Content Sales Strategist, and I love helping Christian women turn their content into a means of attraction for their offers.</p>
         <div class="cta-pair"><a class="btn" href="#apply">I’m Ready to Attract Clients <Fragment set:html={arrow} /></a></div>
-      </div>
-      <div class="portrait">
-        <img src="/images/naomi.jpg" alt="Prophet Naomi Shaffer, Christian Content Sales Strategist" width="900" height="1080" />
       </div>
     </div>
   </section>
@@ -279,7 +277,8 @@ const piles = [
   .opening { padding-block: 96px 64px; }
   .banner { background: #f6f1f4; padding-block: 40px 0; }
   .banner-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 40px; align-items: center; }
-  .banner-copy { padding-bottom: 40px; }
+  .banner-copy { padding-bottom: 56px; }
+  .banner-mockup { display: block; width: 100%; max-width: 1100px; height: auto; margin: 28px auto 0; }
   .banner .rule { margin-inline: auto; }
   .banner-sub { font-style: italic; font-size: clamp(20px, 2.2vw, 26px); font-weight: 500; color: var(--pink-deep); margin: 18px 0 0; }
   .banner-photo { width: 100%; height: auto; display: block; align-self: end; }
@@ -300,7 +299,8 @@ const piles = [
   .story-cue { font-family: var(--display); font-style: italic; font-size: 24px; color: var(--pink-deep); margin: 0; }
   .grid-3.where-grid { grid-template-columns: 1fr 1fr; max-width: 900px; margin-inline: auto; }
   .hero .portrait { max-width: 390px; }
-  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
+  .hero .portrait { justify-self: start; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; }
   .hero-copy { display: grid; gap: 20px; }
   .hero-copy h2 { font-size: clamp(34px, 4.2vw, 46px); }
   .portrait { position: relative; max-width: 440px; justify-self: end; width: 100%; }
