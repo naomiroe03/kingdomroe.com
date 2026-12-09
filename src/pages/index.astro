@@ -206,25 +206,40 @@ const piles = [
     </div>
   </section>
 
-  <!-- Testimonies -->
-  <section class="band white" id="testimonies">
+  <!-- The cost -->
+  <section class="band cost-band">
     <div class="wrap">
       <div class="section-head center">
-        <p class="eyebrow">Testimonies</p>
-        <h2>Women Who Learned to Move From Purpose, Not Pressure</h2>
+        <p class="eyebrow">Let’s be honest</p>
+        <h2>What Will It Cost You?</h2>
         <hr class="rule" />
       </div>
-      <div class="testimonies">
-        {testimonies.map((t) => (
-          <article class="testimony">
-            <div class="avatar" aria-hidden="true">{t.initials}</div>
-            <div class="stack">
-              <p class="eyebrow">{t.label}</p>
-              <h3>{t.title}</h3>
-              {t.body.map((p) => <p>{p}</p>)}
-              <blockquote>“{t.quote}”</blockquote>
-            </div>
-          </article>
+      <div class="cost">
+        <p>I know what it costs to stay in the same place, because it cost me. Financially, I couldn’t afford the things I wanted for my children, and I couldn’t leave and go when I wanted to.</p>
+        <p>Maybe it’s costing you financially too. And even if it’s not costing you financially, it’s costing your purpose. How long will you sit on this?</p>
+        <p class="ask">Will it cost you financially, to where you can’t move forward with the plans you have?</p>
+        <p class="ask">Will it cost you spiritually, where you feel stuck in the shame of never doing what God called you to do, and next year you’re still asking, “What am I called to?”</p>
+        <p class="ask">Will it cost you time in this season? Instead of working on something that can actually impact people, you lose time growing in your expertise because you decided to stay hidden.</p>
+        <p>How much are you willing to invest to do the thing God called you to do, and to bring the purpose inside of you into alignment with your assignment?</p>
+        <p class="final">What will it cost you if you never take this step?</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof piles -->
+  <section class="band white proof-band" id="testimonies">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">In their own words</p>
+        <h2>Women Are Getting Results. Are You Ready?</h2>
+        <hr class="rule" />
+      </div>
+      <div class="piles">
+        {piles.map((r, i) => (
+          <div class={`pile p${i + 1}`}>
+            {r.shots.map((src) => <figure class="shot"><img src={`/images/story/${src}.jpg`} alt="A client message sharing her results" loading="lazy" /></figure>)}
+            <span class="pile-word">{r.word}</span>
+          </div>
         ))}
       </div>
     </div>
@@ -241,25 +256,6 @@ const piles = [
       <div class="faq">
         {faqs.map(([q, a], i) => (
           <details open={i === 0}><summary>{q}<span class="plus" aria-hidden="true"></span></summary><p>{a}</p></details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Proof piles -->
-  <section class="band proof-band">
-    <div class="wrap">
-      <div class="section-head center">
-        <p class="eyebrow">In their own words</p>
-        <h2>Women Are Getting Results. Are You Ready?</h2>
-        <hr class="rule" />
-      </div>
-      <div class="piles">
-        {piles.map((r, i) => (
-          <div class={`pile p${i + 1}`}>
-            {r.shots.map((src) => <figure class="shot"><img src={`/images/story/${src}.jpg`} alt="A client message sharing her results" loading="lazy" /></figure>)}
-            <span class="pile-word">{r.word}</span>
-          </div>
         ))}
       </div>
     </div>
@@ -375,7 +371,11 @@ const piles = [
   .faq details p { margin-top: 16px; max-width: 700px; }
 
   .closing-band { padding-top: 24px; }
-  .proof-band { padding-bottom: 40px; }
+  .proof-band { padding-bottom: 72px; }
+  .cost { max-width: 760px; margin: 0 auto; display: grid; gap: 20px; font-size: 19px; line-height: 1.75; }
+  .cost p { margin: 0; }
+  .cost .ask { font-family: var(--display); font-style: italic; font-size: clamp(22px, 2.6vw, 27px); line-height: 1.45; color: var(--ink); border-left: 3px solid var(--pink); padding-left: 22px; }
+  .cost .final { margin-top: 14px; text-align: center; font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3.6vw, 38px); line-height: 1.25; color: var(--pink-deep); }
   .piles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); max-width: 1180px; margin: 0 auto; }
   .pile { position: relative; height: clamp(300px, 30vw, 380px); width: 100%; max-width: 380px; justify-self: center; }
   .shot { position: absolute; margin: 0; background: #fff; padding: 6px 6px 8px; border-radius: 4px; box-shadow: 0 12px 30px rgba(40, 15, 10, .22); transition: transform .3s ease; }
