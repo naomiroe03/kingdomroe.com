@@ -95,6 +95,38 @@ const videos: [string, string, string][] = [];
         <a class="btn" href={`${base}/prayer-list/rules-of-engagement-list.csv`}>Download the list</a>
         <a class="btn brown" href={`${base}/prayer-list/rules-of-engagement-messages.csv`}>Download the messages</a>
       </p>
+      <h3 class="pl-h">Share the Prayer Portal</h3>
+      <div class="share-kit">
+        <div class="share-item">
+          <p class="share-label">Portal link</p>
+          <pre class="share-text" id="share-link">https://kingdomroe.com/rules-of-engagement/</pre>
+          <button class="btn brown share-copy" type="button" data-copy="share-link">Copy</button>
+        </div>
+        <div class="share-item">
+          <p class="share-label">TikTok bio</p>
+          <pre class="share-text" id="share-tiktok">14 Days of Prayer 🙏🏾 5:30 AM CT. Join The Rules of Engagement™ here 👇🏾</pre>
+          <button class="btn brown share-copy" type="button" data-copy="share-tiktok">Copy</button>
+        </div>
+        <div class="share-item">
+          <p class="share-label">Facebook group post</p>
+          <pre class="share-text" id="share-facebook">Daughters, the prayer line opens again Monday, December 14.
+
+The Rules of Engagement™ is 14 days of strategic prayer every month at 5:30 AM Central. This month we are engaging in spiritual warfare through prayer for Healing and Deliverance.
+
+Jesus called deliverance the children's bread (Matthew 15:26-28). It belongs to you, and we are coming to the table to receive it.
+
+Sign up for the prayer portal here:
+https://kingdomroe.com/rules-of-engagement/
+
+Inside the portal you will find the prayer line, the daily prayer schedule, the prayer guide and the replays.
+
+Invite your friends and family. Let's go to war in prayer together.
+
+Prophetess Naomi Shaffer</pre>
+          <button class="btn brown share-copy" type="button" data-copy="share-facebook">Copy</button>
+        </div>
+      </div>
+
       <p class="pl-status" id="pl-status">Loading the list…</p>
 
       <h3 class="pl-h">Testimonies, Questions and Concerns</h3>
@@ -160,6 +192,14 @@ const videos: [string, string, string][] = [];
 </Base>
 
 <script>
+  document.querySelectorAll<HTMLButtonElement>('.share-copy').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const t = document.getElementById(b.dataset.copy || '')?.textContent || '';
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; }
+      setTimeout(() => (b.textContent = 'Copy'), 2000);
+    });
+  });
+
   const OFFICE = '/back-office-83a89f18/prayer-list';
   const $ = (id: string) => document.getElementById(id)!;
   const when = (iso: string) => iso ? new Date(iso).toLocaleString('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' CT' : '';
@@ -237,6 +277,10 @@ const videos: [string, string, string][] = [];
   .pl-stats div { background: #fff; border: 1px solid #ece3e6; border-radius: 12px; padding: 12px 22px; display: grid; }
   .pl-stats b { font-family: var(--display); font-variant-numeric: lining-nums; font-size: 36px; color: var(--ink); line-height: 1; }
   .pl-stats span { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .share-kit { display: grid; gap: 14px; margin: 10px 0 22px; }
+  .share-item { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .share-label { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pink-deep); }
+  .share-text { white-space: pre-wrap; word-break: break-word; font: inherit; font-size: 15px; margin: 0 0 12px; color: var(--body); }
   .pl-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
   .pl-status { color: var(--muted); font-size: 15px; }
   .pl-h { font-family: var(--display); font-size: 24px; color: var(--ink); margin: 30px 0 10px; }
