@@ -3,6 +3,7 @@
 //   POST /api/roe/message   saves a testimony, question or concern from the portal
 //   /back-office-83a89f18/prayer-list/*   the list and messages for the back office page (behind its Cloudflare Access lock)
 // Data lives in the D1 database "kingdomroe-prayer" (binding DB). Tables: migrations/0001_rules_of_engagement.sql.
+// New sign-ins not yet on the Google Sheet list are posted to the Zapier workflow (type "roe-signup"), which adds a row.
 
 const OFFICE = '/back-office-83a89f18/prayer-list';
 
@@ -10,11 +11,11 @@ const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Returns a Response for prayer portal routes, or null for everything else.
-export async function handleRoe(request, env, url) {
+export async function handleRoe(request, env, url, ctx) {
   const path = url.pathname;
   if (path !== '/api/roe/signin' && path !== '/api/roe/message' && path !== OFFICE && !path.startsWith(OFFICE + '/')) return null;
   try {
-    if (path === '/api/roe/signin') return await signIn(request, env);
+    if (path === '/api/roe/signin') return await signIn(request, env, ctx);
     if (path === '/api/roe/message') return await saveMessage(request, env);
     return await backOffice(request, env, url);
   } catch (err) {
@@ -46,13 +47,28 @@ async function readJson(request) {
 
 // ---------- Portal ----------
 
-async function signIn(request, env) {
+async function signIn(request, env, ctx) {
   const body = await readJson(request);
   if (!body) return json({ ok: false, error: 'Bad request.' }, 400);
   const name = clean(body.name, 120);
   const email = clean(body.email, 200).toLowerCase();
   if (!name || !EMAIL_RE.test(email)) return json({ ok: false, error: 'Please enter your name and a valid email.' }, 400);
   const t = now();
+  // Someone not already on Naomi's Google Sheet list gets added to it (through the Zapier workflow).
+  const known = await env.DB.prepare(
+    'SELECT 1 FROM roe_subscribers WHERE email = ?1 UNION ALL SELECT 1 FROM roe_sheet_emails WHERE email = ?1 LIMIT 1'
+  ).bind(email).first();
+  if (!known) {
+    await env.DB.prepare('INSERT OR IGNORE INTO roe_sheet_emails (email, added_at) VALUES (?1, ?2)').bind(email, t).run();
+    if (env.ZAPIER_WEBHOOK) {
+      const post = fetch(env.ZAPIER_WEBHOOK, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ type: 'roe-signup', name, email, submitted_at: t }),
+      }).catch((err) => console.error('roe-signup webhook', err));
+      if (ctx && ctx.waitUntil) ctx.waitUntil(post); else await post;
+    }
+  }
   // A new email joins the list. A returning email gets its visit counted and its name updated.
   // Someone who unsubscribed stays unsubscribed unless she signs in again with the form (not a returning visit).
   await env.DB.prepare(
