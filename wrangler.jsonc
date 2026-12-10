@@ -1,8 +1,19 @@
 {
   "name": "kingdomroe-com",
   "compatibility_date": "2026-11-01",
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/back-office", "/back-office/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kingdomroe-prayer",
+      "database_id": "76a3f0fb-e178-4d5b-85c9-fb7cfb1ba7f0",
+      "migrations_dir": "migrations"
+    }
+  ]
 }
