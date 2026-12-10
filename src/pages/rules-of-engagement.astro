@@ -14,6 +14,8 @@ import { MONTHS, SERIES_START, SERIES_LENGTH, FOUNDATION_SCRIPTURES } from '../d
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const dayLabel = (y: number, m: number, d: number) => `${WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${MONTH_NAMES[m - 1].slice(0, 3)} ${d}`;
+const FULL_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const fullDate = (y: number, m: number, d: number) => `${FULL_DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${MONTH_NAMES[m - 1]} ${d}, ${y}`;
 const monthNumber = (y: number, m: number) => (y - SERIES_START.year) * 12 + (m - SERIES_START.month) + 1;
 
 const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH };
@@ -59,6 +61,10 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
           <a class="btn" href={ROE.guidePdf} target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
             Access the Prayer Guide
+          </a>
+          <a class="btn brown" href="#replays" id="open-replays">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            Access All the Old Replays
           </a>
           <a class="text-link" href="#daily-practices">Click here for the Daily Practices</a>
           <div class="sow-top">
@@ -239,11 +245,11 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
         </div>
         <div class="disclaimer">
           <p class="disclaimer-title">About Replays</p>
-          <p>Replays are shared at the discretion of Prophetess Naomi and are not posted every month. The replays below are from our first prayer gatherings. <i>So,</i> the best way to receive is to join us live at 5:30 AM Central.</p>
+          <p>Replays are shared at the discretion of Prophetess Naomi and are not posted every month. Each replay is dated by the day we prayed. New replays are added here when they are released. <i>So,</i> the best way to receive is to join us live at 5:30 AM Central.</p>
         </div>
         <div class="library">
           {MONTHS.map((mo) => (
-            <details class="past-month" data-year={mo.year} data-month={mo.month}>
+            <details class="past-month" data-year={mo.year} data-month={mo.month} data-replays={mo.days.filter((d) => d.replay).length}>
               <summary>
                 <span class="pm-name">Month {monthNumber(mo.year, mo.month)} · {MONTH_NAMES[mo.month - 1]} {mo.year}</span>
                 <span class="pm-theme">{mo.theme}</span>
@@ -253,11 +259,11 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
                 {mo.days.map((d, i) => (
                   <li>
                     <div>
-                      <p class="pm-date">Day {i + 1} · {dayLabel(mo.year, mo.month, 14 + i)}</p>
+                      <p class="pm-date">Day {i + 1} · {fullDate(mo.year, mo.month, 14 + i)}</p>
                       <p class="pm-title">{d.title}</p>
                       <p class="pm-scr">{d.scriptures}</p>
                     </div>
-                    {d.replay ? <a class="listen" href={d.replay} target="_blank" rel="noopener">Listen</a> : <span class="no-replay">No replay</span>}
+                    {d.replay ? <a class="listen" href={d.replay} target="_blank" rel="noopener">Listen to Replay</a> : <span class="no-replay">No replay</span>}
                   </li>
                 ))}
               </ol>
@@ -398,6 +404,13 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
     }
     copyButton('copy-link', 'portal-link', 'copied');
     copyButton('copy-line', 'line-link', 'copied-line');
+
+    // ---------- Replays button: open every month that has replays ----------
+    $('open-replays').addEventListener('click', () => {
+      document.querySelectorAll<HTMLDetailsElement>('.past-month').forEach((d) => {
+        if (!d.hidden && Number(d.dataset.replays) > 0) d.open = true;
+      });
+    });
 
     // ---------- Central Time ----------
     const TZ = 'America/Chicago';
