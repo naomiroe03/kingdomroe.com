@@ -18,7 +18,7 @@ const links = [
   ]},
   { group: 'The Rules of Engagement prayer', items: [
     ['Prayer portal (also on the home page)', '/rules-of-engagement/'],
-    ['Rules of Engagement email list and messages (password protected)', '/back-office-83a89f18/prayer-list/'],
+    ['Rules of Engagement email list and messages (on this page)', '#prayer-list'],
   ] },
   { group: 'Private links (for buyers and participants)', items: [
     ['8-Day participant portal', CHALLENGE.portal],
@@ -81,7 +81,32 @@ const videos: [string, string, string][] = [];
         <p class="eyebrow">Private · Only you can see this page</p>
         <h1>Naomi’s Back Office</h1>
         <hr class="rule" />
-        <p>Your videos, carousels and important links, all in one place.</p>
+        <p>Your prayer list, videos, carousels and important links, all in one place.</p>
+      </div>
+
+      <h2 class="h" id="prayer-list">The Rules of Engagement Email List</h2>
+      <p class="pl-lead">Everyone who signs in to the <a href="/rules-of-engagement/" target="_blank" rel="noopener">prayer portal</a> is saved here, along with the testimonies, questions and concerns they send you.</p>
+      <div class="pl-stats">
+        <div><b id="pl-on">·</b><span>Subscribed</span></div>
+        <div><b id="pl-off">·</b><span>Unsubscribed</span></div>
+        <div><b id="pl-msg-count">·</b><span>Messages</span></div>
+      </div>
+      <p class="pl-actions">
+        <a class="btn" href={`${base}/prayer-list/rules-of-engagement-list.csv`}>Download the list</a>
+        <a class="btn brown" href={`${base}/prayer-list/rules-of-engagement-messages.csv`}>Download the messages</a>
+      </p>
+      <p class="pl-status" id="pl-status">Loading the list…</p>
+
+      <h3 class="pl-h">Testimonies, Questions and Concerns</h3>
+      <div id="pl-msgs"></div>
+
+      <h3 class="pl-h">Sign-ins</h3>
+      <p class="tip">When someone replies "Remove me," click <b>Unsubscribe</b> next to her name. She stays on the list but won't receive prayer emails.</p>
+      <div class="pl-table">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>First sign-in</th><th>Last visit</th><th>Visits</th><th>Status</th></tr></thead>
+          <tbody id="pl-rows"></tbody>
+        </table>
       </div>
 
       <h2 class="h">Videos</h2>
@@ -134,7 +159,97 @@ const videos: [string, string, string][] = [];
   </section>
 </Base>
 
+<script>
+  const OFFICE = '/back-office-83a89f18/prayer-list';
+  const $ = (id: string) => document.getElementById(id)!;
+  const when = (iso: string) => iso ? new Date(iso).toLocaleString('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' CT' : '';
+  function el(tag: string, text?: string, cls?: string) {
+    const e = document.createElement(tag);
+    if (text !== undefined) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  }
+
+  async function load() {
+    let data: { subscribers: any[]; messages: any[] };
+    try {
+      const r = await fetch(`${OFFICE}/data.json`, { cache: 'no-store' });
+      if (!r.ok) throw new Error();
+      data = await r.json();
+    } catch (e) {
+      $('pl-status').textContent = 'The list could not load right now. Refresh the page to try again.';
+      return;
+    }
+    const subs = data.subscribers, msgs = data.messages;
+    const on = subs.filter((s) => s.subscribed).length;
+    $('pl-on').textContent = String(on);
+    $('pl-off').textContent = String(subs.length - on);
+    $('pl-msg-count').textContent = String(msgs.length);
+    $('pl-status').textContent = '';
+
+    const box = $('pl-msgs');
+    box.replaceChildren();
+    if (!msgs.length) box.append(el('p', 'No messages yet.', 'empty'));
+    for (const m of msgs) {
+      const card = el('article', undefined, 'pl-msg');
+      const meta = el('p', undefined, 'pl-meta');
+      meta.append(el('b', m.kind), ` · ${m.name} · `);
+      const a = el('a', m.email) as HTMLAnchorElement;
+      a.href = 'mailto:' + m.email;
+      meta.append(a, ` · ${when(m.created_at)}`);
+      card.append(meta, el('p', m.message, 'pl-text'));
+      box.append(card);
+    }
+
+    const rows = $('pl-rows');
+    rows.replaceChildren();
+    if (!subs.length) {
+      const tr = el('tr'); const td = el('td', 'No sign-ins yet.', 'empty') as HTMLTableCellElement; td.colSpan = 6; tr.append(td); rows.append(tr);
+    }
+    for (const s of subs) {
+      const tr = el('tr', undefined, s.subscribed ? '' : 'off');
+      tr.append(el('td', s.name), el('td', s.email), el('td', when(s.first_seen)), el('td', when(s.last_seen)), el('td', String(s.visits)));
+      const td = el('td');
+      const b = el('button', s.subscribed ? 'Unsubscribe' : 'Resubscribe', 'pl-toggle') as HTMLButtonElement;
+      b.type = 'button';
+      b.addEventListener('click', async () => {
+        b.disabled = true;
+        try {
+          const r = await fetch(`${OFFICE}/subscription`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: s.email, subscribed: !s.subscribed }) });
+          if (!r.ok) throw new Error();
+          await load();
+        } catch (e) {
+          b.disabled = false;
+          alert('That did not save. Please try again.');
+        }
+      });
+      td.append(b);
+      tr.append(td);
+      rows.append(tr);
+    }
+  }
+  load();
+</script>
+
 <style>
+  .pl-lead { margin: -4px 0 18px; }
+  .pl-stats { display: flex; flex-wrap: wrap; gap: 12px; }
+  .pl-stats div { background: #fff; border: 1px solid #ece3e6; border-radius: 12px; padding: 12px 22px; display: grid; }
+  .pl-stats b { font-family: var(--display); font-variant-numeric: lining-nums; font-size: 36px; color: var(--ink); line-height: 1; }
+  .pl-stats span { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .pl-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
+  .pl-status { color: var(--muted); font-size: 15px; }
+  .pl-h { font-family: var(--display); font-size: 24px; color: var(--ink); margin: 30px 0 10px; }
+  :global(.pl-msg) { background: #fff; border: 1px solid #ece3e6; border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  :global(.pl-meta) { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  :global(.pl-text) { margin: 0; white-space: pre-line; }
+  .pl-table { overflow-x: auto; background: #fff; border: 1px solid #ece3e6; border-radius: 12px; }
+  .pl-table table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .pl-table th, .pl-table :global(td) { text-align: left; padding: 10px 12px; border-bottom: 1px solid #ece3e6; white-space: nowrap; }
+  .pl-table th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .pl-table :global(tr.off td) { color: #a39a9c; }
+  :global(.pl-toggle) { font: inherit; font-size: 13px; border: 1px solid #ece3e6; background: #fff; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+
   .h { font-size: clamp(26px, 3.4vw, 34px); margin: 48px 0 18px; }
   .empty, .tip { color: var(--muted); font-size: 15px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }

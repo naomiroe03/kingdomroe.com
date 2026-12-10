@@ -17,7 +17,7 @@
   "kv_namespaces": [
     { "binding": "HOMEWORK", "id": "dcce710d74984f60ae54485e9468224b" }
   ],
-  // Rules of Engagement email list and portal messages. BACK_OFFICE_PASSWORD (the prayer list password) is set in the dashboard.
+  // Rules of Engagement email list and portal messages (shown in the back office).
   "d1_databases": [
     {
       "binding": "DB",
