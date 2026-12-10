@@ -1,0 +1,474 @@
+---
+// Members' portal for the Visible & Launched™ 6-Month Cohort.
+// Private: not linked anywhere on the website, hidden from search. Send the link in the welcome email.
+// Each month opens on the 1st and becomes the portal's main view. Past months stay available.
+// Checkmarks are saved on her own phone or computer. Questions and submissions are emailed to Naomi.
+// To change the schedule, the content or the links, edit src/cohort.ts.
+import Base from '../layouts/Base.astro';
+import { COHORT, EMAIL } from '../site';
+import { MONTHS, SESSIONS, PORTAL } from '../cohort';
+
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const tabs = [
+  ['month', 'This Month'],
+  ['calendar', 'Calendar'],
+  ['replays', 'Replays'],
+  ['lab', 'Lab Instructions'],
+  ['fpa', 'Faith-Performing Actions'],
+  ['pdfs', 'This Month’s PDFs'],
+  ['ask', 'Ask Naomi'],
+  ['submit', 'Submit'],
+];
+const kindLabel = (k: string) => (k === 'lab' ? 'Co-Working Lab' : k === 'intro' ? 'Welcome Teaching' : 'Training');
+const short = (d: string) => d.replace(/^\w+, /, '').replace(/, 2027$/, '');
+---
+<Base
+  title="Your Visible & Launched™ Cohort Portal | Kingdom Roe"
+  description="Members' portal for the Visible & Launched™ 6-Month Cohort."
+  noindex
+  focused
+>
+  <section class="portal">
+    <div class="wrap">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">{COHORT.name}</p>
+          <h1>Welcome to Your Cohort Portal</h1>
+        </div>
+        {PORTAL.community
+          ? <a class="btn brown" href={PORTAL.community} target="_blank" rel="noopener">Community <Fragment set:html={arrow} /></a>
+          : <span class="btn brown off" title="Coming soon">Community · Coming soon</span>}
+      </div>
+
+      <!-- The 6-month roadmap: one line, 12 checkpoints. -->
+      <div class="roadmap" aria-label="Your 6-month roadmap">
+        <div class="rm-head">
+          <p class="rm-title">Your 6-Month Roadmap</p>
+          <p class="rm-count" id="rm-count">0 of 12 checkpoints complete</p>
+        </div>
+        <div class="rm-scroll">
+          <ol class="rm-line">
+            {SESSIONS.map((s, i) => (
+              <li class={`cp ${s.kind}`} data-id={s.id} data-start={s.start}>
+                <button type="button" class="cp-dot" aria-label={`Mark checkpoint ${i + 1} complete: ${s.title}, ${s.date}`}></button>
+                <span class="cp-date">{short(s.date)}</span>
+                <span class="cp-kind">{kindLabel(s.kind)}</span>
+              </li>
+            ))}
+          </ol>
+          <div class="rm-phases">
+            {MONTHS.map((m) => <span>{`M${m.n} · ${m.phase}`}</span>)}
+          </div>
+        </div>
+        <p class="rm-tip">Tap a checkpoint when you finish that session. Your progress saves on this device.</p>
+      </div>
+
+      <!-- Month picker -->
+      <div class="months" role="group" aria-label="Choose a month">
+        {MONTHS.map((m) => (
+          <button type="button" class="mchip" data-month={m.n} data-opens={`${m.name.split(' ')[1]}-${String(m.n).padStart(2, '0')}-01T00:00:00-06:00`}>
+            <b>{m.name.split(' ')[0]}</b><span>{m.phase}</span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs" role="tablist" aria-label="Portal sections">
+        {tabs.map(([id, label], i) => (
+          <button type="button" role="tab" id={`tab-${id}`} aria-controls={`panel-${id}`} aria-selected={i === 0 ? 'true' : 'false'} data-tab={id}>{label}</button>
+        ))}
+      </div>
+
+      <div class="panels">
+        <!-- This Month -->
+        <section class="panel" id="panel-month" role="tabpanel" aria-labelledby="tab-month">
+          {MONTHS.map((m) => (
+            <div class="mview" data-month={m.n}>
+              <p class="eyebrow">{`Month ${m.n} · ${m.phase}`}</p>
+              <h2>{m.focus}</h2>
+              <p class="lede">{m.intro}</p>
+              <div class="nextbox" data-next-month={m.n}>
+                <p class="pl">Your next session</p>
+                <p class="pv" data-next-title></p>
+                <p class="ps" data-next-when></p>
+                <div class="cd" data-cd><span><b data-d>0</b>days</span><span><b data-h>0</b>hours</span><span><b data-m>0</b>minutes</span></div>
+                {PORTAL.community && <a class="btn" href={PORTAL.community} target="_blank" rel="noopener">Join Live in the Community <Fragment set:html={arrow} /></a>}
+              </div>
+              <h3>This month’s sessions</h3>
+              <ul class="sessions">
+                {m.sessions.map((s) => (
+                  <li><span class={`tag ${s.kind}`}>{kindLabel(s.kind)}</span><div><b>{s.title}</b><span>{`${s.date} · ${s.time}`}</span></div></li>
+                ))}
+              </ul>
+              <div class="goal">
+                <p class="pl">By the end of this month</p>
+                <p>{m.milestone}</p>
+              </div>
+              <div class="jump">
+                <button type="button" class="text-link" data-go="fpa">See this week’s faith-performing actions <Fragment set:html={arrow} /></button>
+                <button type="button" class="text-link" data-go="lab">See your lab instructions <Fragment set:html={arrow} /></button>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <!-- Calendar -->
+        <section class="panel" id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
+          {MONTHS.map((m) => (
+            <div class="mview" data-month={m.n}>
+              <p class="eyebrow">Calendar</p>
+              <h2>{m.name}</h2>
+              <img class="calimg" src={`${PORTAL.path}calendar/2027-${String(m.n).padStart(2, '0')}.png`} alt={`${m.name} calendar: ${m.sessions.map((s) => `${kindLabel(s.kind)} on ${s.date}, ${s.time}`).join('; ')}`} loading="lazy" />
+              <div class="cal-actions">
+                <a class="btn" href={`${PORTAL.path}visible-and-launched-2027.ics`} download>Add All Sessions to My Calendar <Fragment set:html={arrow} /></a>
+                <a class="text-link" href={`${PORTAL.path}calendar/2027-${String(m.n).padStart(2, '0')}.png`} download>Save this calendar picture</a>
+              </div>
+              <p class="tip">“Add to my calendar” works with iPhone, Android, Google Calendar and Outlook. It adds all 12 sessions with a reminder 1 hour before each one.</p>
+            </div>
+          ))}
+        </section>
+
+        <!-- Replays -->
+        <section class="panel" id="panel-replays" role="tabpanel" aria-labelledby="tab-replays" hidden>
+          <p class="eyebrow">Replays</p>
+          <h2>Training Replays</h2>
+          <p class="lede">Missed a training, or want to hear it again? Your replays are here, newest first.</p>
+          <ul class="checklist replays">
+            {SESSIONS.filter((s) => s.kind !== 'lab').reverse().map((s) => (
+              <li data-upto={s.month}>
+                <label><input type="checkbox" data-check={`replay-${s.id}`} /><span><b>{s.title}</b><em>{s.date}</em></span></label>
+                {s.replay
+                  ? <a class="btn small" href={s.replay} target="_blank" rel="noopener">Watch Replay</a>
+                  : <span class="soon">Replay posted after {short(s.date)}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Lab Instructions -->
+        <section class="panel" id="panel-lab" role="tabpanel" aria-labelledby="tab-lab" hidden>
+          {MONTHS.map((m) => {
+            const lab = m.sessions.find((s) => s.kind === 'lab')!;
+            return (
+              <div class="mview" data-month={m.n}>
+                <p class="eyebrow">Lab Instructions</p>
+                <h2>{lab.title}</h2>
+                <p class="when">{`${lab.date} · ${lab.time} · Live in the community`}</p>
+                <p>Our co-working labs are open time to build together. Come in, work on your business, and get help as you go. Come for as long as you need.</p>
+                <h3>Bring with you</h3>
+                <ul class="plain">{m.bring.map((b) => <li>{b}</li>)}</ul>
+                <h3>What we’ll work on</h3>
+                <ul class="checklist">
+                  {m.lab.map((t, i) => <li><label><input type="checkbox" data-check={`lab-${m.n}-${i}`} /><span>{t}</span></label></li>)}
+                </ul>
+              </div>
+            );
+          })}
+        </section>
+
+        <!-- Faith-Performing Actions -->
+        <section class="panel" id="panel-fpa" role="tabpanel" aria-labelledby="tab-fpa" hidden>
+          {MONTHS.map((m) => (
+            <div class="mview" data-month={m.n}>
+              <p class="eyebrow">Faith-Performing Actions</p>
+              <h2>{`${m.name.split(' ')[0]}: Your Actions This Month`}</h2>
+              <p class="lede">Faith without works is dead. Check off each action as you finish it.</p>
+              {m.fpa.map((w, wi) => (
+                <div class="week">
+                  <h3>{w.week}</h3>
+                  <ul class="checklist">
+                    {w.actions.map((a, ai) => <li><label><input type="checkbox" data-check={`fpa-${m.n}-${wi}-${ai}`} /><span>{a}</span></label></li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ))}
+        </section>
+
+        <!-- PDFs -->
+        <section class="panel" id="panel-pdfs" role="tabpanel" aria-labelledby="tab-pdfs" hidden>
+          {MONTHS.map((m) => (
+            <div class="mview" data-month={m.n}>
+              <p class="eyebrow">This Month’s PDFs</p>
+              <h2>{`${m.name.split(' ')[0]} Workbook and Templates`}</h2>
+              {m.pdfs.length
+                ? <ul class="files">{m.pdfs.map((p) => <li><a class="btn small" href={p.href} target="_blank" rel="noopener">{p.label}</a></li>)}</ul>
+                : <p class="soon-box">Your {m.name.split(' ')[0]} workbook and templates will appear here when the month opens.</p>}
+            </div>
+          ))}
+        </section>
+
+        <!-- Ask Naomi -->
+        <section class="panel" id="panel-ask" role="tabpanel" aria-labelledby="tab-ask" hidden>
+          <p class="eyebrow">Ask Naomi</p>
+          <h2>Send Me a Question</h2>
+          <p class="lede">Type your question below and tap Send. It comes straight to me, and I’ll answer you by email or in our next session.</p>
+          <form id="ask-form" class="form">
+            <label>Your name<input type="text" name="Name" required autocomplete="name" /></label>
+            <label>Your email<input type="email" name="email" required autocomplete="email" /></label>
+            <label>Your question<textarea name="Question" rows="5" required></textarea></label>
+            <button class="btn" type="submit">Send My Question</button>
+            <p class="sent" id="ask-sent" hidden>Received! Thank you. I’ll get back to you soon. 🤍</p>
+            <p class="tip">Having trouble? Email me at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+          </form>
+        </section>
+
+        <!-- Submit -->
+        <section class="panel" id="panel-submit" role="tabpanel" aria-labelledby="tab-submit" hidden>
+          <p class="eyebrow">Submit</p>
+          <h2>Turn In Your Work</h2>
+          <p class="lede">Send me anything I ask for: your homework, worksheets, screenshots, links or information.</p>
+          <form class="form" action={`https://formsubmit.co/${EMAIL}`} method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="_subject" value="Visible & Launched Cohort: New Submission" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_next" value={`https://kingdomroe.com${PORTAL.path}sent/`} />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label>Your name<input type="text" name="Name" required autocomplete="name" /></label>
+            <label>Your email<input type="email" name="email" required autocomplete="email" /></label>
+            <label>What are you turning in?
+              <select name="Submission" id="sub-what">
+                {MONTHS.map((m) => <option>{`Month ${m.n}: ${m.milestone.split(':')[0].replace(/,.*$/, '')}`}</option>)}
+                <option>Information Naomi asked for</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <label>Upload a file (PDF or picture)<input type="file" name="attachment" accept=".pdf,image/*" /></label>
+            <label>Upload another file (optional)<input type="file" name="attachment2" accept=".pdf,image/*" /></label>
+            <label>Link (optional)<input type="url" name="Link" placeholder="https://" inputmode="url" /></label>
+            <label>Notes or information for Naomi<textarea name="Notes" rows="4"></textarea></label>
+            <button class="btn" type="submit">Send to Naomi</button>
+            <p class="tip">Files up to 10 MB each. Having trouble? Email me at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ askUrl: `https://formsubmit.co/ajax/${EMAIL}` }}>
+  (function () {
+    var KEY = 'kr-vl-2027';
+    var st = {};
+    try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+    var now = Date.now();
+
+    // ---- Months: the current month opens on the 1st. Before January, show January.
+    var chips = [].slice.call(document.querySelectorAll('.mchip'));
+    var current = 1;
+    chips.forEach(function (c) { if (now >= Date.parse(c.dataset.opens)) current = +c.dataset.month; });
+    var shown = current;
+    function showMonth(n) {
+      shown = n;
+      chips.forEach(function (c) {
+        var m = +c.dataset.month;
+        var open = m <= current;
+        c.disabled = !open;
+        c.classList.toggle('on', m === n);
+        c.classList.toggle('now', m === current);
+        c.setAttribute('aria-pressed', String(m === n));
+        if (!open) c.title = 'Opens ' + new Date(c.dataset.opens).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+      });
+      [].forEach.call(document.querySelectorAll('.mview'), function (v) { v.hidden = +v.dataset.month !== n; });
+      [].forEach.call(document.querySelectorAll('[data-upto]'), function (r) { r.hidden = +r.dataset.upto > current; });
+    }
+    chips.forEach(function (c) { c.addEventListener('click', function () { showMonth(+c.dataset.month); }); });
+
+    // ---- Tabs
+    var tabBtns = [].slice.call(document.querySelectorAll('[role=tab]'));
+    function showTab(id) {
+      tabBtns.forEach(function (b) {
+        var on = b.dataset.tab === id;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        document.getElementById('panel-' + b.dataset.tab).hidden = !on;
+      });
+      try { sessionStorage.setItem('kr-vl-tab', id); } catch (e) {}
+    }
+    tabBtns.forEach(function (b, i) {
+      b.addEventListener('click', function () { showTab(b.dataset.tab); });
+      b.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        var nb = tabBtns[(i + d + tabBtns.length) % tabBtns.length];
+        nb.focus(); showTab(nb.dataset.tab);
+      });
+    });
+    [].forEach.call(document.querySelectorAll('[data-go]'), function (b) {
+      b.addEventListener('click', function () { showTab(b.dataset.go); window.scrollTo({ top: document.querySelector('.tabs').offsetTop - 12, behavior: 'smooth' }); });
+    });
+
+    // ---- Checkboxes
+    [].forEach.call(document.querySelectorAll('[data-check]'), function (cb) {
+      cb.checked = !!st[cb.dataset.check];
+      cb.addEventListener('change', function () { st[cb.dataset.check] = cb.checked; save(); });
+    });
+
+    // ---- Roadmap checkpoints
+    var cps = [].slice.call(document.querySelectorAll('.cp'));
+    var nextIdx = -1;
+    cps.forEach(function (li, i) { if (nextIdx === -1 && Date.parse(li.dataset.start) + 4 * 3600e3 > now) nextIdx = i; });
+    function renderRoadmap() {
+      var count = 0;
+      cps.forEach(function (li, i) {
+        var done = !!st['cp-' + li.dataset.id];
+        if (done) count++;
+        li.classList.toggle('done', done);
+        li.classList.toggle('next', i === nextIdx);
+        li.querySelector('button').setAttribute('aria-pressed', String(done));
+      });
+      document.getElementById('rm-count').textContent = count + ' of 12 checkpoints complete';
+      var pct = count / 12 * 100;
+      document.querySelector('.rm-line').style.setProperty('--pct', pct + '%');
+    }
+    cps.forEach(function (li) {
+      li.querySelector('button').addEventListener('click', function () {
+        var k = 'cp-' + li.dataset.id; st[k] = !st[k]; save(); renderRoadmap();
+      });
+    });
+    var nextLi = cps[nextIdx];
+    if (nextLi) { var sc = document.querySelector('.rm-scroll'); sc.scrollLeft = Math.max(0, nextLi.offsetLeft - sc.clientWidth / 2); }
+
+    // ---- Next session countdown
+    var all = cps.map(function (li) {
+      return { start: Date.parse(li.dataset.start), label: li.querySelector('.cp-kind').textContent, date: li.querySelector('.cp-date').textContent };
+    });
+    var sessData = [].slice.call(document.querySelectorAll('.sessions li'));
+    function tick() {
+      var t = Date.now();
+      var nx = null, idx = -1;
+      for (var i = 0; i < all.length; i++) { if (all[i].start + 4 * 3600e3 > t) { nx = all[i]; idx = i; break; } }
+      [].forEach.call(document.querySelectorAll('.nextbox'), function (box) {
+        if (!nx) { box.querySelector('[data-next-title]').textContent = 'You finished all 12 sessions. Well done, woman of God!'; box.querySelector('[data-cd]').hidden = true; return; }
+        var li = sessData[idx];
+        box.querySelector('[data-next-title]').textContent = li ? li.querySelector('b').textContent : nx.label;
+        box.querySelector('[data-next-when]').textContent = li ? li.querySelector(':scope > div > span').textContent : nx.date;
+        var ms = Math.max(0, nx.start - t);
+        if (ms === 0) { box.querySelector('[data-cd]').innerHTML = '<span class="live">Happening now in the community</span>'; return; }
+        box.querySelector('[data-d]').textContent = Math.floor(ms / 864e5);
+        box.querySelector('[data-h]').textContent = Math.floor(ms / 36e5) % 24;
+        box.querySelector('[data-m]').textContent = Math.floor(ms / 6e4) % 60;
+      });
+    }
+
+    // ---- Ask Naomi (sent by email, no page change)
+    var ask = document.getElementById('ask-form');
+    ask.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = ask.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
+      var data = {}; new FormData(ask).forEach(function (v, k) { data[k] = v; });
+      data._subject = 'Visible & Launched Cohort: Question from ' + data.Name;
+      data._template = 'table';
+      fetch(askUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw 0; ask.reset(); document.getElementById('ask-sent').hidden = false; })
+        .catch(function () { window.location.href = 'mailto:' + 'naomi@kingdomroe.com' + '?subject=' + encodeURIComponent('Cohort question') + '&body=' + encodeURIComponent(data.Question || ''); })
+        .then(function () { btn.disabled = false; btn.textContent = 'Send My Question'; });
+    });
+
+    showMonth(current);
+    var saved = null; try { saved = sessionStorage.getItem('kr-vl-tab'); } catch (e) {}
+    showTab(saved && document.getElementById('panel-' + saved) ? saved : 'month');
+    renderRoadmap(); tick(); setInterval(tick, 30000);
+  })();
+</script>
+
+<style>
+  .portal { padding-block: 48px 100px; }
+  .topbar { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+  .topbar h1 { font-size: clamp(32px, 4.4vw, 48px); margin-top: 8px; }
+  .btn.small { padding: 11px 20px; font-size: 14px; }
+
+  /* Roadmap */
+  .roadmap { background: var(--white); border-radius: var(--radius); border-top: 6px solid var(--pink); box-shadow: 0 10px 40px rgba(40, 15, 10, .06); padding: 22px 24px 16px; }
+  .rm-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+  .rm-title { font-family: var(--display); font-size: 24px; font-weight: 600; color: var(--ink); }
+  .rm-count { font-size: 14px; color: var(--muted); }
+  .rm-scroll { overflow-x: auto; padding: 6px 2px 4px; -webkit-overflow-scrolling: touch; }
+  .rm-line { --pct: 0%; list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(68px, 1fr)); position: relative; min-width: 820px; }
+  .rm-line::before, .rm-line::after { content: ''; position: absolute; top: 15px; left: 4%; height: 4px; border-radius: 4px; }
+  .rm-line::before { right: 4%; background: var(--pink-soft); }
+  .rm-line::after { width: calc(var(--pct) * .92); background: var(--pink); transition: width .4s; }
+  .cp { position: relative; z-index: 1; display: grid; justify-items: center; gap: 4px; text-align: center; }
+  .cp-dot { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--pink-line); background: var(--white); cursor: pointer; padding: 0; display: grid; place-items: center; transition: transform .15s, background .2s; }
+  .cp.lab .cp-dot { border-color: #b9a19a; }
+  .cp-dot:hover { transform: scale(1.08); }
+  .cp.done .cp-dot { background: var(--pink); border-color: var(--pink); }
+  .cp.lab.done .cp-dot { background: var(--brown); border-color: var(--brown); }
+  .cp.done .cp-dot::after { content: '✓'; color: #fff; font-weight: 700; font-size: 16px; line-height: 1; }
+  .cp.next .cp-dot { box-shadow: 0 0 0 6px var(--pink-faint), 0 0 0 8px var(--pink-line); }
+  .cp-date { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .cp-kind { font-size: 11px; color: var(--muted); line-height: 1.3; }
+  .cp.next .cp-date { color: var(--pink-deep); }
+  .rm-phases { display: grid; grid-template-columns: repeat(6, 1fr); min-width: 820px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .rm-phases span { text-align: center; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--pink-deep); }
+  .rm-tip { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+  /* Months */
+  .months { display: flex; gap: 10px; margin: 26px 0 14px; overflow-x: auto; padding-bottom: 4px; }
+  .mchip { flex: 1 0 auto; min-width: 112px; border: 1px solid var(--line); background: var(--white); border-radius: 12px; padding: 10px 14px; cursor: pointer; display: grid; text-align: left; font: inherit; color: var(--body); }
+  .mchip b { font-size: 15px; color: var(--ink); }
+  .mchip span { font-size: 12px; color: var(--muted); }
+  .mchip.now b::after { content: ' · Now'; color: var(--pink-deep); font-weight: 600; font-size: 12px; }
+  .mchip.on { border-color: var(--pink); box-shadow: inset 0 0 0 1px var(--pink); background: var(--pink-faint); }
+  .mchip:disabled { opacity: .45; cursor: not-allowed; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 2px solid var(--line); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: none; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 14px 16px; font: inherit; font-size: 15px; font-weight: 500; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  .tabs button[aria-selected='true'] { color: var(--pink-deep); border-bottom-color: var(--pink); font-weight: 600; }
+  .panels { background: var(--white); border-radius: 0 0 var(--radius) var(--radius); box-shadow: 0 10px 40px rgba(40, 15, 10, .05); }
+  .panel { padding: 36px 32px 40px; }
+  .panel, .mview { display: grid; gap: 16px; align-content: start; }
+  .panel[hidden], .mview[hidden] { display: none; }
+  .panel h2 { font-size: clamp(28px, 3.6vw, 38px); }
+  .panel h3 { font-family: var(--display); font-size: 22px; margin-top: 8px; }
+  .when { font-weight: 600; color: var(--ink); }
+  .pl { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--pink-deep); }
+  .nextbox { border: 1px solid var(--pink-line); background: var(--pink-faint); border-radius: 14px; padding: 20px 22px; display: grid; gap: 6px; justify-items: start; }
+  .pv { font-family: var(--display); font-size: 26px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+  .ps { color: var(--muted); font-size: 15px; }
+  .cd { display: flex; gap: 18px; margin: 4px 0 6px; }
+  .cd span { display: grid; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .cd b { font-family: var(--display); font-size: 32px; color: var(--ink); line-height: 1; }
+  .cd .live { font-size: 15px; color: var(--pink-deep); font-weight: 600; text-transform: none; letter-spacing: 0; }
+  .sessions { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .sessions li { display: flex; gap: 14px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .sessions li div { display: grid; }
+  .sessions li span:not(.tag) { font-size: 14px; color: var(--muted); }
+  .tag { flex: none; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--pink); color: #fff; margin-top: 2px; }
+  .tag.lab { background: var(--brown); color: #f9dfed; }
+  .goal { border-left: 4px solid var(--pink); padding: 6px 0 6px 16px; display: grid; gap: 4px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  .jump button { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+  .calimg { width: 100%; border-radius: 12px; border: 1px solid var(--line); }
+  .cal-actions { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+  .tip { font-size: 13px; color: var(--muted); }
+  .checklist, .plain, .files { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .plain li { padding-left: 22px; position: relative; }
+  .plain li::before { content: ''; position: absolute; left: 4px; top: 11px; width: 7px; height: 7px; border-radius: 50%; background: var(--pink); }
+  .checklist li { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .checklist li[hidden] { display: none; }
+  .checklist label { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; flex: 1 1 240px; }
+  .checklist input { width: 22px; height: 22px; accent-color: var(--pink); flex: none; margin-top: 2px; }
+  .checklist label span { display: grid; }
+  .checklist em { font-style: normal; font-size: 14px; color: var(--muted); }
+  .checklist input:checked + span { color: var(--muted); }
+  .checklist input:checked + span b, .checklist input:checked + span:not(:has(b)) { text-decoration: line-through; text-decoration-color: var(--pink-line); }
+  .soon { font-size: 13px; color: var(--muted); }
+  .soon-box { border: 1px dashed var(--pink-line); border-radius: 12px; padding: 20px; color: var(--muted); }
+  .week { display: grid; gap: 10px; }
+  .form { display: grid; gap: 14px; max-width: 620px; }
+  .form label { display: grid; gap: 6px; font-weight: 500; font-size: 15px; color: var(--ink); }
+  .form input:not([type=checkbox]), .form select, .form textarea { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--body); width: 100%; }
+  .form .btn { justify-self: start; }
+  .hp { position: absolute; left: -9999px; }
+  .sent { color: var(--pink-deep); font-weight: 600; }
+  @media (max-width: 700px) {
+    .portal { padding-block: 32px 72px; }
+    .panel { padding: 28px 20px 32px; }
+    .roadmap { padding: 18px 16px 12px; }
+    .topbar .btn { width: 100%; justify-content: center; }
+  }
+</style>

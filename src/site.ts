@@ -1,5 +1,18 @@
 // Links and details used across the website. Update them here, in one place.
-export const APPLY_URL = 'https://calendly.com/d/dwcn-cp2-697';
+// Every "Apply to Work With Me" button opens the Work With Me page (kingdomroe.com/apply),
+// which shows the two offers side by side.
+export const APPLY_URL = '/discovery-call/';
+
+// The cohort application on Calendly: the questions, then a 20-minute call.
+export const COHORT_APPLY_URL = 'https://calendly.com/d/dwcn-cp2-697';
+
+// The Called & Visible™ Strategy Session. Its button books the session directly on Calendly.
+export const STRATEGY = {
+  name: 'Called & Visible™ Strategy Session',
+  price: '$298',
+  length: '60 minutes',
+  url: 'https://calendly.com/kingdomroe/new-meeting',
+};
 
 // The Flodesk checkout link for the $7 Which Daughter Are You? mini quiz.
 // Paste it between the quotes. While it is empty, the buy buttons show "Coming soon".
@@ -10,26 +23,55 @@ export const QUIZ_CHECKOUT_URL = '';
 // "Take My Quiz" button in the delivery email. kingdomroe.com/mini-quiz sends people to the sales page.
 export const QUIZ_UNLOCKED_URL = 'https://kingdomroe.com/which-daughter-quiz-irwphk9q/';
 
-// The sales page for the mini quiz, here on the website.
+// The landing page for the FREE mini quiz (kingdomroe.com/which-daughter). Its button opens the free quiz at kingdomroe.com/mini-quiz.
+// The 8-Day Shift version of the quiz is QUIZ_UNLOCKED_URL above: it ends with "You're done" and a download button, no offers.
 export const QUIZ_PAGE = '/which-daughter/';
 
 export const EMAIL = 'naomi@kingdomroe.com';
 
 export const COHORT = {
-  name: 'The Called Method™ 6-Month Cohort',
+  name: 'Visible & Launched™ 6-Month Cohort',
+  method: 'The Called Method™',
   registrationCloses: 'January 9, 2027',
   begins: 'Tuesday, January 12, 2027',
   time: '5:00 PM Central',
-  // The cohort price is shared only after she applies. It is never shown on the website.
-  seats: 'An intimate cohort of 7',
+  seats: 'An intimate cohort of no more than 12 women',
+  price: '$3,997',
+  // OPEN or CLOSED. true: the Join buttons go to kingdomroe.com/cohort-agreement, then Stripe.
+  // false: they go to kingdomroe.com/cohort-full. Stripe also turns the link off by itself after 12 sales.
+  open: true,
+  // The Stripe payment link for the cohort ($3,997, Naomi Roe Coaching Materials account).
+  url: 'https://buy.stripe.com/aFabJ1eoj9C87y53jngrS0o',
+  // The next start date shown on the Cohort Full page.
+  next: 'Monday, July 12, 2027',
+  // The Flodesk opt-in link for "Remind me when enrollment opens". While empty, the button opens an email to Naomi.
+  reminderUrl: '',
+};
+
+// The 90-Day Accelerated Launch Cohort. Its page is kingdomroe.com/accelerated-launch (terms, checkbox, then Stripe).
+// Stripe account: Naomi Roe Coaching Materials. Product prod_VlSdYxts5a634h.
+export const ACCELERATED = {
+  name: '90-Day Accelerated Launch Cohort',
+  begins: 'Tuesday, January 12, 2027',
+  ends: 'Friday, April 9, 2027',
+  enrollmentCloses: 'Sunday, January 10, 2027',
+  originalPrice: '$2,500',
+  price: '$997',
+  // OPEN or CLOSED. false shows "Enrollment is closed" instead of the payment buttons.
+  open: true,
+  // Pay in Full: $997, no deposit.
+  payInFull: 'https://buy.stripe.com/dRm9ATeojaGc19H1bfgrS0p',
+  // Pay Monthly, before January 1: $97 deposit. Then $300 due Jan 1 to 5, Feb 1 to 5 and Mar 1 to 5.
+  monthlyDeposit: 'https://buy.stripe.com/5kQdR9gwrcOkaKhcTXgrS0q',
+  // Pay Monthly, January 1 to 10: $397 (deposit and January). Then $300 due Feb 1 to 5 and Mar 1 to 5.
+  monthlyJanuary: 'https://buy.stripe.com/4gM00jbc7g0wcSpdY1grS0r',
 };
 
 export const NAV = [
   { label: 'About', href: '/about/' },
   { label: 'Method', href: '/#method' },
-  { label: 'Cohort', href: '/#cohort' },
+  { label: '90-Day Cohort', href: '/accelerated-launch/' },
   { label: 'Testimonies', href: '/#testimonies' },
-  { label: 'Quiz', href: '/#quiz' },
   { label: 'FAQ', href: '/#faq' },
 ];
 
@@ -40,7 +82,7 @@ export const NAV = [
 export const CHALLENGE = {
   on: false,
   name: 'The 8-Day Purposeful Content Shift™',
-  tagline: 'Shift Your Content From Encouragement to Attraction.',
+  tagline: 'Shift Your Content. Shift Your Consciousness. Step Into Attraction.',
   dates: 'December 2 to 9, 2026', // shown on the 8-Day page and the pop-up
   time: '5:00 PM Central',
   price: '$8',

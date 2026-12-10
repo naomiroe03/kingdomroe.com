@@ -1,0 +1,106 @@
+---
+// 20-minute call landing page. Short summary, who it is for, the 4 phase promises, then one large booking button.
+import Base from '../layouts/Base.astro';
+
+const CALL_URL = 'https://calendly.com/kingdomroe/new-meeting-1';
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+const ready = [
+  'You already have coaching offers.',
+  'You already have paying clients.',
+  'You are not making the amount you want to make.',
+  'You are still afraid to price higher.',
+  'You are ready to be coached for greater.',
+];
+
+
+const phases = [
+  ['Phase 1', 'Identity', 'You will walk in confidence, knowing exactly who you are as a daughter of God. You will be anchored in your spiritual identity, clear on your gifts and your story, and free from second-guessing the call on your life.'],
+  ['Phase 2', 'Purpose', 'You will birth your purpose and finally understand the why behind everything you do. You will be aligned with your God-given assignment, so every step you take in business carries meaning and direction.'],
+  ['Phase 3', 'Build', 'You will build a flagship offer that anchors how you run your business, with a program and sales system designed to bring in income again and again.'],
+  ['Phase 4', 'Launch', 'You will walk away with a simple, repeatable launch strategy you can use over and over to attract more clients and build lasting momentum for your offer.'],
+];
+---
+<Base
+  focused
+  title="Book Your FREE 20-Minute Call | Kingdom Roe"
+  description="Book a free 20-minute call with Naomi Shaffer to see if the Visible & Launched™ 6-Month Cohort is your next step."
+>
+  <section class="hero">
+    <div class="wrap center hero-inner">
+      <p class="eyebrow">FREE 20-minute call with Naomi</p>
+      <h1>You’ve Already Started. Now Let’s Build for Greater.</h1>
+      <hr class="rule" />
+      <p class="lede">You have the gifts, the calling and the clients. What you need now is the structure, the confidence and the strategy to grow. In this free 20-minute call, we will look at where you are, where God is taking you, and whether the Visible &amp; Launched™ 6-Month Cohort is your next step.</p>
+      <a class="btn big" href={CALL_URL} target="_blank" rel="noopener">Yes, I’m Ready <Fragment set:html={arrow} /></a>
+      <p class="small">Book your <strong>FREE</strong> 20-minute call with Naomi</p>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap narrow">
+      <div class="section-head center">
+        <p class="eyebrow">Let’s jump on a call if</p>
+        <h2>This Sounds Like You</h2>
+        <hr class="rule" />
+      </div>
+      <ul class="checks">
+        {ready.map((t) => <li><b class="tick" aria-hidden="true"></b><p>{t}</p></li>)}
+      </ul>
+      <p class="center then">If that is you, let’s jump on a call.</p>
+    </div>
+  </section>
+
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">The Called Method™</p>
+        <h2>The Promise of Each Phase</h2>
+        <hr class="rule" />
+      </div>
+      <div class="phases">
+        {phases.map(([n, t, d]) => (
+          <div class="phase"><p class="m">{n}</p><h3>{t}</h3><p><strong>The Promise:</strong> {d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band white final">
+    <div class="wrap center final-inner">
+      <h2>Are You Ready to Be Coached for Greater?</h2>
+      <p class="lede">Pick a time that works for you, and let’s talk.</p>
+      <a class="btn big" href={CALL_URL} target="_blank" rel="noopener">Yes, I’m Ready <Fragment set:html={arrow} /></a>
+      <p class="small">Book your <strong>FREE</strong> 20-minute call with Naomi</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: 96px 104px; }
+  .hero-inner { max-width: 820px; display: grid; gap: 22px; justify-items: center; }
+  .hero h1 { font-size: clamp(36px, 5.4vw, 58px); }
+  .btn.big { font-size: clamp(20px, 2.6vw, 24px); padding: 24px 56px; font-weight: 600; box-shadow: 0 10px 28px rgba(201, 61, 140, .28); }
+  .btn.big :global(svg) { width: 24px; height: 24px; }
+  .narrow { max-width: 720px; }
+  .checks { list-style: none; padding: 0; margin: 0 auto; display: grid; gap: 14px; }
+  .checks li { display: flex; gap: 14px; align-items: flex-start; }
+  .checks p { margin: 0; font-size: 18px; }
+  .tick { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--pink); position: relative; margin-top: 2px; }
+  .tick::after { content: ''; position: absolute; left: 8px; top: 4px; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .then { margin-top: 28px; font-family: var(--display); font-style: italic; font-size: clamp(22px, 3vw, 28px); color: var(--pink-deep); }
+  .phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .phase { background: var(--cream, #faf5f2); border-radius: 16px; padding: 26px 22px; }
+  .phase .m { margin: 0 0 6px; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: var(--pink-deep); font-weight: 600; }
+  .phase h3 { margin: 0 0 12px; font-size: 28px; }
+  .phase p { margin: 0; }
+  .final-inner h2 { font-size: clamp(30px, 4vw, 44px); margin: 0; }
+  .final-inner { display: grid; gap: 18px; justify-items: center; padding-block: 24px; }
+  .small { font-size: 14px; color: var(--muted); margin: 0; }
+  @media (max-width: 900px) { .phases { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) {
+    .phases { grid-template-columns: 1fr; }
+    .btn.big { padding: 22px 40px; }
+  }
+</style>

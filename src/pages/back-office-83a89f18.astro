@@ -1,0 +1,157 @@
+---
+// Naomi's private back office: videos, carousels and important links.
+// Locked with Cloudflare Access (one-time code sent to naomi@kingdomroe.com only).
+// Files for this page live in public/back-office-83a89f18/ so the same lock covers them.
+import Base from '../layouts/Base.astro';
+import { COHORT_APPLY_URL, STRATEGY, QUIZ_CHECKOUT_URL, QUIZ_UNLOCKED_URL, CHALLENGE } from '../site';
+
+const base = '/back-office-83a89f18';
+
+const links = [
+  { group: 'My website', items: [
+    ['Home page', '/'],
+    ['About page', '/about/'],
+    ['8-Day Purposeful Content Shift sales page', '/8-day-shift/'],
+    ['Which Daughter Are You? mini quiz sales page', '/which-daughter/'],
+    ['Visible & Launched™ 6-Month Cohort sales page (link in bio)', '/visible-and-launched/'],
+    ['Cohort Full page (shows when the cohort is closed)', '/cohort-full/'],
+  ]},
+  { group: 'The Rules of Engagement prayer', items: [
+    ['Prayer portal (also on the home page)', '/rules-of-engagement/'],
+    ['Rules of Engagement email list and messages (password protected)', '/back-office-83a89f18/prayer-list/'],
+  ] },
+  { group: 'Private links (for buyers and participants)', items: [
+    ['8-Day participant portal', CHALLENGE.portal],
+    ['Unlocked mini quiz (after purchase)', QUIZ_UNLOCKED_URL],
+    ['Your Marketplace Assessment (private landing page for 6-month and 90-day clients)', 'https://claude.ai/artifact/SciK17n2nRH57X8sQLHJwg'],
+    ['Cohort welcome page (Stripe opens it after payment)', '/cohort-welcome-b74afb6e/'],
+    ['Visible & Launched™ Cohort portal (send in the welcome email; edit content in src/cohort.ts)', '/cohort-portal-d2ff0835/'],
+    ['Cohort calendar file (all 12 sessions, add to any calendar)', '/cohort-portal-d2ff0835/visible-and-launched-2027.ics'],
+  ]},
+  { group: 'Checkout and booking', items: [
+    ['8-Day checkout (Flodesk)', CHALLENGE.url],
+    ['Mini quiz checkout (Flodesk)', QUIZ_CHECKOUT_URL],
+    ['AFTER THE 20-MINUTE CALL, send this to pay: cohort agreement and disclaimers, then Stripe', 'https://kingdomroe.com/cohort-agreement/'],
+    ['APPLY LINK to send people: Work With Me page (both offers)', 'https://kingdomroe.com/apply/'],
+    ['Visible & Launched™ 6-Month Cohort · application questions and 20-minute call (Calendly)', COHORT_APPLY_URL],
+    ['Called & Visible™ Strategy Session $298 · books the session directly (Calendly)', STRATEGY.url],
+    ['Cohort agreement page (the checkboxes before payment)', 'https://kingdomroe.com/cohort-agreement/'],
+    ['Visible & Launched™ 6-Month Cohort $3,997 payment link (Stripe, closes itself at 12)', 'https://buy.stripe.com/aFabJ1eoj9C87y53jngrS0o'],
+    ['Calendly booking link (new meeting)', 'https://calendly.com/kingdomroe/new-meeting-1'],
+  ]},
+  { group: 'Resources', items: [
+    ['Kingdom Roe Clients (Google Sheet: every client, what they bought, and their address)', 'https://docs.google.com/spreadsheets/d/150BMzRo-OAc69W9322WI5PFqeZ9NelS9V31YU4PkuB4/edit'],
+    ['Nino Instructions (backup copy)', 'https://claude.ai/artifact/St6CoxyqAg42W1t7gx7rj2#54503e84-33fd'],
+    ['Kingdom Roe Content Bank', 'https://claude.ai/artifact/St6CoxyqAg42W1t7gx7rj2'],
+    ['8-Day Shift Coach\'s Guide', 'https://claude.ai/artifact/ANu2JDuohvY2G3F8Pdpqfa'],
+    ['8-Day Portal Preview (all days unlocked)', 'https://claude.ai/artifact/Wj2o9UNeKDZtEXV5qcaAPf'],
+    ['Refund and Cancellation Policy (PDF)', '/back-office-83a89f18/docs/Kingdom-Roe-Refund-and-Cancellation-Policy.pdf'],
+    ['Refund policy on your Terms page (link this at checkout)', '/terms/#refunds'],
+    ['Seven Keys free e-book (Google Drive)', 'https://drive.google.com/file/d/14pAz-hE3RrXPp8YolW8H8Ce1nLbc_pVS/view'],
+    ['Brand Voice Guide', 'https://claude.ai/artifact/2FGEZe5RXVZzL2o2TkomcQ'],
+  ]},
+  { group: 'Business documents', items: [
+    ['Income Growth Charts, 2023 to 2026', 'https://claude.ai/artifact/Wt134AgifMVWuhMwbHsL4N'],
+    ['Brand Profile (page)', 'https://claude.ai/artifact/8NhSk5Nynkxz8PnWbQU6mY'],
+    ['Brand Profile (Google Doc)', 'https://docs.google.com/document/d/1Z4MpnQgh-aRcbLtMHoRCxuMCsyFAN7Dt4tK72S9A-20/edit'],
+    ['Coaching & Consulting Business Profile (Google Doc)', 'https://docs.google.com/document/d/14dxUejMiQrMeEyvhFQOevG-KEy_2Ld6cESc0FrFMgVs/edit'],
+    ['The Called Method™ Month by Month (Google Doc)', 'https://docs.google.com/document/d/1RNRCwA-YOsGgLxdaf0iKxug0pOyurpXf50h2cxN09aI/edit'],
+    ['The Called Method™ 4 Phases (Google Doc)', 'https://docs.google.com/document/d/1qGHd_FoBU-qiqSGsS9EFAHWmLxYoEmSrPXRnnRgdAEA/edit'],
+    ['Offer Profile (Google Doc, inside information)', 'https://docs.google.com/document/d/1cJ_HvcWfRkmGKJo1chkGyQDt3r99cX6byV5EhreJxzY/edit'],
+    ['Visible & Launched™ Sales Call Script (Google Doc, my version)', 'https://docs.google.com/document/d/1A4MLftgwJteVkD9UsuyGj0zy8YjmUSJcTLO2enr8css/edit'],
+    ['Sales Call Script, Client Template (Google Doc, make a copy for clients)', 'https://docs.google.com/document/d/1pw3G6rsLFz4llMu05BXJRIWQbnkm3ozPbbmyyoC82MA/edit'],
+    ['Visible & Launched™ Invoice Template (Google Doc)', 'https://docs.google.com/document/d/1kISdPjrO7hUl8RomKm1IYDD9jCkWruFevh0ceDFIW7E/edit'],
+    ['Business Plan (Google Doc)', 'https://docs.google.com/document/d/14os9FE6NuP6UiYc1PS12v_TLd8uFU5YuJrNjySUYtnI/edit'],
+  ]},
+];
+
+// Saved 8-Day carousels (kept in case the challenge runs again): [title, note, file name, folder]
+const carousels = [
+  ['Your Comments Are Full of “Amen”', 'Photo version (bookshelf) · ends with the 8-Day promise', 'Carousel-2-Problem', 'carousels'],
+  ['Do You Know Who God Made You to Be?', 'Brand colors version · ends with the 8-Day promise', 'Carousel-4-Identity', 'carousels-plain'],
+];
+
+// Add finished videos here: [title, file name in public/back-office-83a89f18/videos/, note]
+const videos: [string, string, string][] = [];
+---
+<Base title="Back Office | Kingdom Roe" description="Private." noindex>
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Private · Only you can see this page</p>
+        <h1>Naomi’s Back Office</h1>
+        <hr class="rule" />
+        <p>Your videos, carousels and important links, all in one place.</p>
+      </div>
+
+      <h2 class="h">Videos</h2>
+      {videos.length === 0 ? (
+        <p class="empty">No videos yet. Send them to me in our chat, and I’ll add them here with your hook and captions.</p>
+      ) : (
+        <div class="grid">
+          {videos.map(([t, f, n]) => (
+            <figure class="card">
+              <video src={`${base}/videos/${f}`} controls preload="metadata" playsinline></video>
+              <figcaption><b>{t}</b><span>{n}</span><a href={`${base}/videos/${f}`} download>Download</a></figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+
+      {[['8-Day Carousels (Saved)']].map(([heading]) => (
+      <Fragment>
+      <h2 class="h">{heading}</h2>
+      {carousels.map(([t, n, slug, folder]) => (
+        <div class="set">
+          <p class="set-t"><b>{t}</b> · {n}</p>
+          <div class="slides">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <a href={`${base}/${folder}/${slug}-${i}.png`} download={`${slug}-${i}.png`} title={`Download slide ${i}`}>
+                <img src={`${base}/${folder}/${slug}-${i}.png`} alt={`${t}, slide ${i}`} loading="lazy" width="1080" height="1350" />
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p class="tip">Tap a slide to download it.</p>
+      </Fragment>
+      ))}
+
+      <h2 class="h">Important Links</h2>
+      <div class="links">
+        {links.map((g) => (
+          <div class="lg">
+            <p class="lg-t">{g.group}</p>
+            <ul>
+              {g.items.map(([label, href]) => (
+                <li>{href ? <a href={href} target="_blank" rel="noopener">{label}</a> : <span>{label} <em>(link coming soon)</em></span>}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .h { font-size: clamp(26px, 3.4vw, 34px); margin: 48px 0 18px; }
+  .empty, .tip { color: var(--muted); font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+  .card { margin: 0; background: var(--white); border-radius: var(--radius); overflow: hidden; }
+  .card video { width: 100%; display: block; background: #000; }
+  .card figcaption { padding: 14px 16px; display: grid; gap: 4px; font-size: 14px; }
+  .set { margin-bottom: 26px; }
+  .set-t { margin-bottom: 10px; font-size: 15px; }
+  .slides { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .slides img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid #e7e1e3; }
+  .links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .lg { background: var(--white); border-radius: var(--radius); padding: 22px 24px; }
+  .lg-t { font-weight: 600; color: var(--pink-deep); margin-bottom: 10px; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+  .lg ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+  .lg em { color: var(--muted); font-size: 13px; }
+  @media (max-width: 700px) {
+    .slides { grid-template-columns: repeat(3, 1fr); }
+    .links { grid-template-columns: 1fr; }
+  }
+</style>

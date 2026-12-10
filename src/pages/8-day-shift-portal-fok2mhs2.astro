@@ -5,7 +5,7 @@
 // Written for participants: warm steps only. Naomi's behind-the-scenes framework stays inside the prompts.
 import Base from '../layouts/Base.astro';
 import Mockup from '../components/Mockup.astro';
-import { CHALLENGE, QUIZ_UNLOCKED_URL, APPLY_URL, EMAIL } from '../site';
+import { CHALLENGE, QUIZ_UNLOCKED_URL, EMAIL } from '../site';
 
 const nichePrompt = `You are a Christian business coach who helps women of faith turn their gifts, expertise and life experience into a clear coaching niche.
 
@@ -45,41 +45,116 @@ For each of my 25 questions, give me 2 content topics I could talk about that an
 
 Write each topic as a short title, the way I would say it on camera. Number them so I can save them in my notes app.`;
 
-const storyPrompt = `Write a short, heartfelt social media post in my voice, sharing my calling story. Keep it under 150 words.
+const storyPrompt = `Write my calling story as a short social media post in my voice. Keep it under 100 words.
 
-My name: [YOUR NAME]
-The problem I had: [YOUR PROBLEM]
-The journey I went on, and how that problem was solved: [YOUR JOURNEY]
-Who I want to help now: [WHO YOU WANT TO HELP]
-Where I'm posting this: [TIKTOK, FACEBOOK OR INSTAGRAM]
+The problem I had when I first started: [YOUR PROBLEM]
+The moment I had to figure it out myself: [YOUR TURNING POINT]
+What I learned, and how long it took: [WHAT YOU LEARNED]
+What I know how to do now: [YOUR SKILLS]
+The service I now offer, and who it's for: [FROM YOUR DAY 2 PURPOSE STATEMENT]
+Where I'm posting: [TIKTOK, FACEBOOK OR INSTAGRAM]
+Format: [WRITTEN POST OR SHORT VIDEO]
 
-Follow this order:
-1. "Some time ago, I had…" (my problem)
-2. The journey I went on, and how that problem was solved
-3. Because of that, I want to help people get out of that same situation
-4. I'm going to start talking about it right here
-5. Ask for a little encouragement: "If you could like this post, it would mean so much, because I really feel led by God to do this."
+Follow this flow:
+1. When I first started… (the problem)
+2. It wasn't until… (the turning point)
+3. Over the next… (what I learned)
+4. Now I know how to… (what I can do)
+5. What started as a problem I solved for myself is now a service I offer to [who I serve]: [my service].
+6. End with: "Please like and follow this page."
 
-Make it warm, humble and real. Write it the way I would talk to a friend.`;
+If it's a video, write it as a script I can speak to the camera in under 60 seconds. Make it warm, simple and real, the way I would talk to a friend.`;
 
-const writePrompt = `You are a content writer for faith-based coaches. Help me write content from questions the woman I serve is asking.
+const nicheStatementPrompt = `Here is my ideal client type from my quiz results:
+[PASTE YOUR "WHO YOU'RE CALLED TO SERVE" RESULT]
 
-My name and why she can trust me: [YOUR NAME, PLUS YEARS, ROLE OR A RESULT]
-My purpose statement: [PASTE YOUR PURPOSE STATEMENT]
-The woman I serve: [DESCRIBE HER IN 2 OR 3 SENTENCES]
-My 10 questions and content topics: [PASTE 10 QUESTIONS AND THE TOPIC YOU CHOSE FOR EACH]
+Now use it with these details:
+- My ideal client is [MALE OR FEMALE]
+- Age range: [AGE RANGE]
+- My ideal client uses [PLATFORM] for [PLEASURE, BUSINESS OR NETWORKING]
+- Their biggest pain point is [THEIR BIGGEST PAIN POINT]
+- Their deepest desire is [THEIR DEEPEST DESIRE]
 
-For each one, write a piece of content using this video formula:
-1. Hook: one sentence for the first 3 seconds that grabs her attention.
-2. Authority: one sentence with my name and why she can trust me.
-3. Value: help her. Solve her problem, give her one tip in 2 or 3 simple steps, or share one surprising fact and what it means for her.
-4. Call to action: one simple step, like "Follow me for more."
+Based on all of this, write my ideal client profile in one clear paragraph so I know exactly who I'm serving.
 
-For each piece, give me:
-- A script I can say to the camera in 30 to 60 seconds
-- A caption that tells a short story and ends with the call to action
+Then write my niche statement using this format:
+Help [hyper-specific person] go from [exact pain] to [tangible outcome] using [my unique method or format].
 
-Number them 1 to 10. Write the way I would talk to a friend: simple, warm and clear.`;
+Rate my niche for clarity, demand and short-form content potential.`;
+
+const problemPrompt = `You are a content strategist for faith-based coaches and consultants. Using my niche statement and the questions my ideal client is asking, create 20 problem-solving content ideas I can turn into my own videos and posts.
+
+Do not write full scripts. Write the hook for me. Then tell me what to share in the value section, with blanks I can fill in with my own story.
+
+My niche statement: [PASTE YOUR NICHE STATEMENT]
+My ideal client: [DESCRIBE HER IN 2 OR 3 SENTENCES: WHO SHE IS, WHAT SHE IS STRUGGLING WITH, AND WHAT SHE WANTS]
+Her questions: [PASTE YOUR QUESTIONS FROM DAY 2]
+
+Create 10 video ideas (for TikTok, Instagram Reels or Facebook Reels) and 10 written post ideas (for Facebook).
+
+Use this layout for every idea:
+#[number] · Problem-Solving · [Video or Written Facebook Post]
+Question it answers: [one of her questions]
+Hook: [write the exact hook: one sentence that names her problem and stops her from scrolling]
+Value: [tell me what to share, with blanks for my own story. For example: "Here's where you share a short, relatable story about a time you ___. Then share the one thing that helped: ___."]
+Call to action: Follow this page for more.
+
+Rules:
+- Write each hook the way I talk: warm, clear and confident.
+- Keep each value section to 2 or 3 sentences of guidance with blanks I can fill in. Do not write the story for me.
+- Every call to action must be exactly: Follow this page for more.
+- Do not promise income or specific results.`;
+
+const desirePrompt = `You are a content strategist for faith-based coaches and consultants. Using my niche statement and the questions my ideal client is asking, create 20 desire-driven content ideas I can turn into my own videos and posts.
+
+Do not write full scripts. Write the hook for me. Then tell me what to share in the value section, with blanks I can fill in with my own story.
+
+My niche statement: [PASTE YOUR NICHE STATEMENT]
+My ideal client: [DESCRIBE HER IN 2 OR 3 SENTENCES: WHO SHE IS, WHAT SHE IS STRUGGLING WITH, AND WHAT SHE WANTS]
+Her questions: [PASTE YOUR QUESTIONS FROM DAY 2]
+
+Create 10 video ideas (for TikTok, Instagram Reels or Facebook Reels) and 10 written post ideas (for Facebook).
+
+Use this layout for every idea:
+#[number] · Desire-Driven · [Video or Written Facebook Post]
+Question it answers: [one of her questions]
+Hook: [write the exact hook: one sentence that paints the life she wants and stops her from scrolling]
+Value: [tell me what to share, with blanks for my own story. For example: "Here's where you share a short, relatable story about a time you ___. Then share what changed once you got there: ___."]
+Call to action: Follow this page for more.
+
+Rules:
+- Write each hook the way I talk: warm, clear and confident.
+- Keep each value section to 2 or 3 sentences of guidance with blanks I can fill in. Do not write the story for me.
+- Every call to action must be exactly: Follow this page for more.
+- Do not promise income or specific results.`;
+
+const creatorPrompt = `You are a content strategist for faith-based coaches. Help me turn my content idea into a ready-to-post video script and captions.
+
+My niche: [I HELP (WHO IT'S FOR) (WHAT I HELP THEM DO)]
+My ideal client: [DESCRIBE HER IN 2 OR 3 SENTENCES: WHO SHE IS, WHAT SHE IS STRUGGLING WITH AND WHAT SHE WANTS]
+My content idea: [PASTE YOUR IDEA OR THE QUESTION IT ANSWERS]
+Content type: [PROBLEM-SOLVING OR DESIRE-DRIVEN]
+Post type: [TALKING HEAD VIDEO, B-ROLL VIDEO OR CAROUSEL POST]
+
+Write:
+1. Hook: one sentence that stops her from scrolling. For problem-solving, name her struggle. For desire-driven, paint the life she wants.
+2. Value: 3 to 5 sentences I can say or show in under 60 seconds. Leave a blank where I share my own short story: ___. For a B-roll video, write it as short lines of text for the screen. For a carousel post, write one short line for each slide (5 to 7 slides).
+3. Call to action: exactly "Follow this page for more."
+4. TikTok caption: 1 to 2 short sentences that tell a mini story and end with a call to action, plus 3 to 5 hashtags.
+5. Instagram caption: 3 to 5 sentences that tell a short story and end with a call to action, plus 5 to 8 hashtags.
+
+Rules:
+- Write the way I talk: warm, clear and confident.
+- Do not write my personal story for me.
+- Do not promise income or specific results.`;
+
+const myNichePrompt = `Write my niche statement in one sentence that sounds like this: "I help Christian women of color build profitable online coaching businesses through purpose-aligned offers and strategic content marketing that attracts paying clients." I help [WHO I HELP] [WHAT I HELP THEM DO] through [HOW I HELP THEM]. Give me 3 versions.`;
+
+const introPost = `1. Hook: "If you're a [WHO YOU SERVE] who [HER STRUGGLE], this page is for you."
+2. Hi, my name is: "Hi, my name is [YOUR NAME], and I help [WHO YOU SERVE] [WHAT YOU HELP HER DO] so she can [THE RESULT SHE WANTS]."
+3. Why trust me: "I [YOUR EXPERIENCE, YOUR STORY OR A RESULT]."
+4. What I share here: "On this page, I share [WHAT YOUR CONTENT HELPS HER WITH]."
+5. Call to action: "Follow me so you don't miss what God has for you in this season."`;
 
 type HowTo = { title: string; kind?: 'talking' | 'broll' | 'carousel'; steps: string[] };
 
@@ -113,6 +188,15 @@ const carousel: HowTo = {
     'Write a caption that tells a short story and ends with your call to action, then post it.',
   ],
 };
+const followers: HowTo = {
+  title: 'How to check your followers on TikTok',
+  steps: [
+    'Open TikTok and go to your profile.',
+    'Tap the three lines at the top right, then tap TikTok Studio.',
+    'Tap Analytics, then Followers to see your total and how many you gained.',
+    'To check one video, open it on your profile, tap the three dots, then tap Analytics (or More insights). Look at New followers.',
+  ],
+};
 const studio: HowTo = {
   title: 'How to schedule in TikTok Studio',
   steps: [
@@ -124,8 +208,61 @@ const studio: HowTo = {
   ],
 };
 
+const idealPrompt = `Here is my ideal client type from my quiz results:
+[paste your "Who You're Called to Serve" result here]
+
+Now use it with these details:
+- My ideal client is [male or female]
+- Age range: [no more than a 5 to 10 year gap, e.g., 35 to 45]
+- She uses [social media platform] for [pleasure or business]
+- Her biggest pain point is [what she's struggling with]
+- Her deepest desire is [what she wants most]
+
+Based on all of this, write my ideal client profile in one clear paragraph so I know exactly who I'm serving, then write my niche statement. Rate the niche for clarity, demand, and short-form content potential.`;
+
+const idealExample = `Here is my ideal client type from my quiz results:
+[Who You're Called to Serve: Faith-filled women who are gifted but hidden. They've served everyone else's vision, they know God has called them to more, but they've never been shown how to step out on their own.]
+
+Now use it with these details:
+- My ideal client is [female]
+- Age range: [38 to 48]
+- She uses [Facebook] for [pleasure]
+- Her biggest pain point is [she's been serving in ministry for years but has nothing of her own to show for it]
+- Her deepest desire is [to launch something God gave her and finally be known for her own gift]
+
+What your AI should give back:
+Clarity: 9/10. A gifted, hidden ministry woman, 38 to 48, on Facebook. You can picture her immediately.
+Demand: 8/10. Women in this season are actively looking for permission and a path to launch.
+Short-form content potential: 9/10. "Served everyone else's vision" is a hook by itself, and her pain and desire each give you endless post angles.`;
+
+const questions25Prompt = `List 25 of the most Googled questions people search for in the [your niche or topic] space. Each question should be 5 to 7 words long and focus on common struggles, desires, or challenges people face.`;
+
+const purposePrompt = `Help [hyper-specific person] go from [exact pain] to [tangible outcome] using [my unique method or format]. Rate it for clarity, demand, and short-form content potential.`;
+
 type Prompt = { name: string; text: string; note?: string };
-type Day = { title: string; date: string; kind: 'class' | 'fpa' | 'final'; why: string; steps: string[]; prompts?: Prompt[]; link?: { label: string; href: string; unlockAt?: string; unlockLabel?: string }; howto?: HowTo[]; styles?: boolean; homework: string[] };
+type Day = { title: string; date: string; kind: 'class' | 'fpa' | 'final'; why: string; steps: string[]; prompts?: Prompt[]; link?: { label: string; href: string; unlockAt?: string; unlockLabel?: string }; howto?: HowTo[]; styles?: boolean; worksheet?: { label: string; href: string; note: string }; examples?: Examples; homework: string[] };
+
+type Examples = { intro: string; defs: { term: string; text: string }[]; format: { name: string; example: string }[]; length: string; groups: { title: string; links: { label: string; href: string }[] }[] };
+
+const day6Examples: Examples = {
+  intro: 'Tonight, watch the example videos below, then make your own B-roll and carousel posts.',
+  defs: [
+    { term: 'What is B-roll content?', text: 'Short clips of your everyday life, like your coffee, your Bible or your hands writing. You add text on screen and music, and you don’t talk to the camera.' },
+    { term: 'What is a carousel post?', text: 'A post with several photos or slides that people swipe through, one point on each slide.' },
+  ],
+  format: [
+    { name: 'Hook', example: '“If you keep starting over every January, this is for you.”' },
+    { name: 'Value', example: '“Write one goal, one Scripture and one step for this week, and put it where you see it every morning.”' },
+    { name: 'Call to action: Follow me', example: '“Follow me for more simple steps to finish what God gave you.”' },
+  ],
+  length: 'There are no limits on your videos. They can be 60 seconds, 3 minutes, 5 minutes or 10 minutes. Just get to the point quickly, and always end with your call to action.',
+  groups: [
+    { title: 'Hook, Value, Call to action: Follow me', links: [{ label: 'Example', href: 'https://www.tiktok.com/t/ZPN7HGU7o/' }] },
+    { title: 'Download TikTok Studio', links: [{ label: 'How to schedule post', href: 'https://www.tiktok.com/t/ZPN7fqyqp/' }] },
+    { title: 'A carousel', links: [{ label: 'A carousel', href: 'https://www.tiktok.com/t/ZPN7Pr2pf/' }, { label: 'Naomi’s video', href: 'https://www.tiktok.com/t/ZPN7PEXjU/' }] },
+    { title: 'B Roll content', links: [{ label: 'B Roll content', href: 'https://www.tiktok.com/t/ZPN7P6eNU/' }, { label: 'Coach Naomi’s video', href: 'https://www.tiktok.com/t/ZPN7P8VVd/' }] },
+  ],
+};
 
 const days: Day[] = [
   {
@@ -138,63 +275,96 @@ const days: Day[] = [
       'After class, read your results slowly. Write down your Daughter, who you are called to serve, and the offer ideas that stood out to you. Pray over them.',
     ],
     link: { label: 'Take My Mini Quiz', href: QUIZ_UNLOCKED_URL, unlockAt: '2026-12-02T17:15:00-06:00', unlockLabel: 'Opens Wednesday, Dec 2 at 5:15 PM Central' },
-    homework: ['A screenshot of your quiz results'],
+    worksheet: { label: 'Open My Day 1 Homework (Google Doc)', href: 'https://docs.google.com/document/d/11Td-8c8Fy9cRbagN4kTvH9mDCOcmhp18GcY3Hxi7Tz4/copy', note: 'Tap the button, then tap Make a copy. Answer every question, check each box as you finish, then download your answers as a PDF and upload it in the Homework Portal below.' },
+    homework: ['Your completed Day 1 homework (Everything Starts With Identity), downloaded as a PDF'],
   },
   {
     title: 'Who God Sent You To',
     date: 'Thursday, December 3', kind: 'class',
-    why: 'You are not called to everybody. Tonight, you center your niche, and you discover the questions the woman God sent you to is already asking.',
+    why: 'Before you can know who you are called to, you have to know who you are. Who you are, and what you have overcome, is the solution for someone else.',
     steps: [
-      'Join tonight’s class at 5:00 PM Central.',
-      'In class, use Prompt 1 to center your niche and write your purpose statement.',
-      'After class, use Prompt 2 to find the 25 questions she is asking. Save them in your phone’s notes app.',
-      'Save Prompt 3 for tomorrow. You will use it to turn your 25 questions into content topics.',
+      'Write your story. Think of one area of your life where you overcame something or solved a problem. What tools or keys did you use, and how do you still use them today for yourself, your peers, your workplace, or the businesses and churches around you? Then write about that pivotal moment.',
+      'Answer the Who Are You? questions: your spiritual gifts, your natural talents, your educational background, what you have done in ministry (administratively and creatively), and your online or tech experience. List everything, paid or unpaid. Then write the 3 most common things people ask you to do, or that you do every day, that solve a problem.',
+      'Build your ideal client and your niche with Prompt 1. Your niche is the one problem you solve, for the one person you are called to serve, with the one result you help them get.',
+      'Find the 25 questions your ideal client is asking with Prompt 2. Fill in your niche and topic.',
+      'Write your purpose statement with Prompt 3.',
     ],
     prompts: [
-      { name: 'Prompt 1: Find Your Niche and Your Purpose Statement', text: nichePrompt },
-      { name: 'Prompt 2: The 25 Questions She Is Asking', text: questionsPrompt },
-      { name: 'Prompt 3: Turn Your Questions Into Content Topics (for tomorrow)', text: topicsPrompt },
+      { name: 'Prompt 1: Build Your Ideal Client and Your Niche', text: idealPrompt, note: `Example (filled in, brackets kept):
+
+${idealExample}` },
+      { name: 'Prompt 2: The 25 Questions She Is Asking', text: questions25Prompt, note: 'These are the questions your ideal client is already asking. Your content will answer them.' },
+      { name: 'Prompt 3: Write Your Purpose Statement', text: purposePrompt, note: 'Example: I help [moms of teen girls ages 13 to 17] go from [watching their daughter doubt herself and shrink back] to [a confident daughter who speaks up and tries new things] using [my 30-day confidence ebook with daily affirmations and journaling prompts].\n\nHow to score it:\nClarity: 9/10. You know exactly who it is for and what she gets.\nDemand: 8/10. Moms are actively searching for confidence help for their daughters.\nShort-form content potential: 9/10. Every daily prompt in the ebook can become a post, reel or talking point.' },
     ],
-    homework: ['Your niche and your purpose statement: “I help…”', 'A screenshot of your 25 questions'],
+    worksheet: { label: 'Download Niche Examples (PDF)', href: '/downloads-fok2mhs2/Niche-Examples.pdf', note: 'Here are 40 niche examples across 8 areas to spark ideas while you build your niche. Use them as a guide, not a copy. Your niche comes from your story, your gifts and the people God sent you to.' },
+    homework: [
+      'Pick 5 of your 25 questions and answer them.',
+      'Write your niche and your purpose statement. Put the full Prompt 3 into your AI.',
+      'Post your purpose statement on social media.',
+      'Take a screenshot of your post and upload it in the Homework Portal.',
+      'Your Day 2 and Day 3 homework are both due on Day 4, Saturday, December 5, before class at 5:00 PM Central.',
+      '“Being enriched in every thing to all bountifulness, which causeth through us thanksgiving to God.” 2 Corinthians 9:11 (KJV)',
+    ],
   },
   {
     title: 'Step Out in Faith',
     date: 'Friday, December 4', kind: 'fpa',
-    why: 'Today you take your first step in front of everyone. You tell your story, and you let the people around you know what God has placed on your heart.',
+    why: 'Yesterday you found your story and your niche. Today you share that story with the world. What started as a problem you solved for yourself is the reason someone else will follow you.',
     steps: [
-      'Write your calling story post. Use the prompt below, or fill in this short version: “Some time ago, I had [your problem]. I went on a journey, and that problem was solved. Because of that, I want to help people get out of that situation, so I’m going to start talking about it right here. I’d love a little encouragement. If you could like this post, it would mean so much, because I really feel led by God to do this.”',
-      'Post it on TikTok, Facebook or Instagram.',
-      'Screenshot your post and submit it below.',
-      'Use Prompt 3 from yesterday to turn your 25 questions into content topics. Save them in your notes app, and bring them to tomorrow’s class.',
+      'Open your Day 2 work: your story, your gifts and your purpose statement.',
+      'Copy the My Calling Story prompt below, fill in every bracket, and paste it into your AI.',
+      'Post your story on TikTok, Facebook or Instagram. If you’re making a video, speak your story to the camera in short form (under 60 seconds). Don’t read it word for word.',
+      'End your story with the call to action: “Please like and follow this page.”',
+      'Rewrite your purpose statement (your niche statement) with Day 2, Prompt 3, so it matches the story you just told.',
     ],
-    prompts: [{ name: 'My Calling Story Post', text: storyPrompt }],
-    homework: ['A screenshot of your calling story post', 'A screenshot of your content topics'],
+    prompts: [{ name: 'My Calling Story', text: storyPrompt, note: 'Example: “When I first started, I didn’t know the first thing about an email service provider. It wasn’t until I had to set one up myself that I started learning. Over the next five years, I switched providers and learned five different email systems. Now I know how to build workflows and automations, and how to design emails that are attractive and get opened. What started as a problem I solved for myself is now a service I offer to other women: Email Marketing Setup & Automation. Please like and follow this page.”' }],
+    homework: ['A screenshot of your calling story post, or the link to your video', 'Your rewritten purpose statement (your niche statement)', 'Your Day 2 and Day 3 homework are both due on Day 4, Saturday, December 5, before class at 5:00 PM Central.'],
   },
   {
     title: 'Say It With Purpose',
     date: 'Saturday, December 5', kind: 'class',
-    why: 'Tonight you learn the video formula that turns your questions into content that draws her to you, and you write your first 10 pieces.',
+    why: 'Tonight you learn why your niche gives you confidence, how it works for every post you make, and how to convey the right message, whether it is a written post on Facebook or a video on TikTok. You will create 20 problem-solving content ideas, keep your best 10, and post your introduction video.',
     steps: [
-      'Join tonight’s class at 5:00 PM Central. Bring your 25 questions and your content topics.',
-      'Learn the video formula: Hook, Authority, Value, Call to Action.',
-      'Choose 10 of your questions, and use Prompt 4 to write 10 pieces of content.',
-      'Practice your videos in class.',
-      'Tonight, post one video on TikTok, an Instagram video, or a 60-second Facebook reel. Then submit your link below.',
+      'Join tonight’s class at 5:00 PM Central. Bring your quiz results and your 25 questions.',
+      'Learn how your niche builds your confidence and works for your content.',
+      'Use the Niche Statement Prompt to write your ideal client profile and your hyper-specific niche statement.',
+      'Learn how to convey the right message in a written post on Facebook and in a video on TikTok.',
+      'Learn the content formula: Hook, Value and Call to Action (“Follow this page for more”).',
+      'Use Prompt 4 to create 20 problem-solving content ideas: 10 videos and 10 written Facebook posts.',
+      'In class, pick one idea you feel comfortable posting right now. Fill in the value with your own story, talk it through with us, and post it tonight.',
+      'For homework, pick 10 more ideas from your 20 and fill in the value with your own story. With tonight’s post, that makes 11.',
+      'Write your “Hi, my name is” introduction post with the formula below. Practice it in class, and post it tonight on TikTok, Instagram or Facebook.',
     ],
-    prompts: [{ name: 'Prompt 4: Write My Content', text: writePrompt, note: 'Use this prompt again tomorrow for your next 10 pieces.' }],
+    prompts: [
+      { name: 'Niche Statement Prompt', text: nicheStatementPrompt, note: 'If you didn’t take the quiz, describe who you’re called to serve in one sentence. Example niche statement: “I help owners of small cleaning companies go from late-night bookkeeping and tax-season panic to clean monthly books and confident money decisions, using my 30-Minute Monthly Money Check-In.”' },
+      { name: 'Prompt 4: 20 Problem-Solving Content Ideas', text: problemPrompt, note: 'Problem-solving content speaks to what she is struggling with right now, so she feels understood.\n\nVideo example:\n#1 · Problem-Solving · Video\nQuestion it answers: “How do I stop falling behind on my books?”\nHook: “If you’re still doing your books at 11 o’clock at night, this is for you.”\nValue: Here’s where you share a short, relatable story about a time you or a client fell behind on the books, like ___. Then share the one habit that changed it: ___.\nCall to action: Follow this page for more.\n\nWritten Facebook post example:\n#2 · Problem-Solving · Written Facebook Post\nQuestion it answers: “Do I really need a separate bank account for my business?”\nHook: “One of my clients mixed her business and personal money for 3 years. Here’s what it cost her.”\nValue: Here’s where you tell the short story of what happened when ___ (for example, at tax time). Then share what you’d tell her to do first: ___.\nCall to action: Follow this page for more.' },
+      { name: 'Your “Hi, My Name Is” Introduction Post', text: introPost, note: 'Example: “If you own a cleaning company and you’re still doing your books late at night, this page is for you. Hi, my name is Monica, and I help owners of small cleaning companies get their books organized so they can make money decisions with confidence. I’ve been a bookkeeper for 12 years, and I’ve helped dozens of business owners clean up their books before tax season. On this page, I share simple money tips you can use in 30 minutes a month. Follow me so you don’t miss them.”' },
+    ],
     howto: [talking],
-    homework: ['A screenshot of your 10 pieces of content', 'The link to the video you posted tonight'],
+    homework: ['The link to the post you made in class tonight', 'A screenshot of the 10 more problem-solving content ideas you picked', 'The link to your “Hi, my name is” video you posted tonight'],
   },
   {
     title: 'Twenty Pieces Strong',
     date: 'Sunday, December 6', kind: 'fpa',
-    why: 'Today you write 10 more pieces of content, so you have 20 ready. You also get to see the three kinds of videos you can make with them.',
+    why: 'I’m sorry, there was no class tonight. You still have homework tonight, and if you don’t finish it, don’t worry. We’ll go over it tomorrow to make sure you get it done. Today you make your niche simple, learn the two kinds of content that attract the right people, and look at the three kinds of posts you can make on TikTok. Then you get ready to post 3 times tomorrow. We’ll go over how to post and the types of posts, with examples, in class tomorrow.',
     steps: [
-      'Choose 10 more of your questions, and use Prompt 4 from yesterday to write 10 more pieces of content. That makes 20.',
-      'Look at the three kinds of videos below: talking head videos, B-roll videos and carousel posts. Think about which of your 20 pieces fits each one.',
+      'Post your 2 pieces of content for today.',
+      'Make your niche simple with this formula: “I help [WHO IT’S FOR] [WHAT I HELP THEM DO].” My niche: “I help Christian women of color build profitable online coaching businesses.”',
+      'Problem-solving content names a struggle she has right now and gives her a quick answer or next step. She feels understood.',
+      'Desire-driven content paints the life she wants and shows her what’s possible. She feels hope.',
+      'Every post follows the same formula: a hook, value and a call to action (“Follow this page for more”).',
+      'Learn the 3 kinds of posts on TikTok: talking head videos, B-roll videos and carousel posts (see below).',
+      'Use Prompt 5 if you need more desire-driven ideas. Then use the Content Creator Prompt to turn any idea into your hook, value, call to action, TikTok caption and Instagram caption.',
+      'Post 3 times tomorrow, before or during class: once in the morning, once in the afternoon, and once at night. Use problem-solving content, desire-driven content or both.',
+      'Your mix: 2 B-roll videos and 1 talking head video, or 2 carousel posts and 1 talking head video, or mix and match.',
     ],
-    styles: true,
-    homework: ['A screenshot of your 20 pieces of content'],
+    prompts: [
+      { name: 'Niche Statement Prompt', text: myNichePrompt, note: 'Use this to write your “I help” niche statement. Example: “I help busy moms in ministry plan healthy family meals through simple weekly menus and grocery plans that give them their evenings back.”' },
+      { name: 'Content Creator Prompt', text: creatorPrompt, note: 'Example · Desire-Driven Video\nHook: “Imagine waking up to a message from a woman asking how she can work with you.”\nValue: “That’s what happens when your content speaks straight to the woman God sent you to. You need a clear message, one clear offer and the courage to keep showing up.”\nCall to action: “Follow this page for more.”' },
+      { name: 'Prompt 5: 20 Desire-Driven Content Ideas', text: desirePrompt, note: 'Desire-driven content speaks to what she wants, so she feels hope.\n\nVideo example:\n#1 · Desire-Driven · Video\nQuestion it answers: “Will tax season ever stop stressing me out?”\nHook: “Imagine walking into tax season calm, because your books are already done.”\nValue: Here’s where you share a short, relatable story about a time you or a client felt that calm, like ___. Then share what changed once you got there: ___.\nCall to action: Follow this page for more.\n\nWritten Facebook post example:\n#2 · Desire-Driven · Written Facebook Post\nQuestion it answers: “How do I know what I can pay myself?”\nHook: “The first month my client paid herself on purpose, she called me in tears.”\nValue: Here’s where you tell the short story of a client who ___. Then share what made the difference: ___.\nCall to action: Follow this page for more.' },
+    ],
+    howto: [talking, broll, carousel],
+    homework: ['Due before class tomorrow, Monday, December 7, at 5:00 PM Central:', 'Post 3 times: in the morning, in the afternoon and at night (before or during class).', 'Use problem-solving content, desire-driven content or both.', 'Your mix: 2 B-roll videos and 1 talking head video, 2 carousel posts and 1 talking head video, or mix and match.', 'Upload the links or screenshots of your 3 posts in the Homework Portal.'],
   },
   {
     title: 'Show Up Without Saying a Word',
@@ -204,70 +374,131 @@ const days: Day[] = [
       'Before class, download the TikTok Studio app.',
       'Join tonight’s class at 5:00 PM Central. We will start with TikTok Studio, then B-roll and carousels.',
       'Learn to write captions that tell a short story and end with a call to action.',
-      'Tonight, make B-roll videos and carousel posts from your 20 pieces, and post them. Post 3 times today.',
+      'Tonight, make B-roll videos and carousel posts from your 20 pieces, and post them. Post 3 times today: in the morning, in the afternoon and at night (before or during class).',
     ],
     howto: [studio, broll, carousel],
+    examples: day6Examples,
     homework: ['Screenshots or links of your 3 posts today'],
   },
   {
     title: 'Faith in Motion',
     date: 'Tuesday, December 8', kind: 'fpa',
-    why: 'Faith moves. Today you make your talking head video, schedule your content, and keep showing up.',
+    why: 'Faith moves. Today you keep showing up, then look back at what God has done through your posts.',
     steps: [
-      'Make a talking head video from one of your 20 pieces, and submit it below.',
-      'Save or schedule at least 5 pieces of content in TikTok Studio. Screenshot them and submit them below.',
-      'Post 3 times today.',
-      'Keep scheduling. You need at least 10 posts scheduled by tomorrow’s final class.',
+      'Post 3 videos today: one in the morning, one in the afternoon and one at night.',
+      'Check your TikTok followers with the steps below.',
+      'Answer the questions in your homework, and type your answers in the Notes for Naomi box when you turn in your homework.',
     ],
-    howto: [talking, studio],
-    homework: ['Your talking head video', 'A screenshot of at least 5 saved or scheduled posts', 'Screenshots or links of your 3 posts today'],
+    howto: [followers],
+    homework: [
+      'Links or screenshots of your 3 posts today',
+      'Your answers to these questions:',
+      '1. When you signed up, did you have a TikTok account? If so, how many followers did you have?',
+      '2. Did you gain any followers from your videos? How many?',
+      '3. Did you do the assignments every day?',
+      '4. If you did, did you see a change in your content?',
+      '5. Has anyone messaged you, or reached out to thank you for a video or tell you it blessed them?',
+      '6. Did you get any positive feedback on your videos?',
+      '7. Have you booked any calls or made any sales?',
+    ],
   },
   {
     title: 'You Shifted: Celebration Night',
     date: 'Wednesday, December 9', kind: 'final',
     why: 'You came in posting to encourage. You leave knowing who you are, who God sent you to, and what to say to her. Tonight, we celebrate what God has done, we thank Him, and we let Him lead us.',
     steps: [
-      'Have at least 10 posts scheduled in TikTok Studio, and submit a screenshot below before class.',
-      'Post 3 times today.',
       'Join our final class at 5:00 PM Central. Come ready to share your wins. We will celebrate, thank God, and pray together.',
     ],
-    homework: ['A screenshot of your 10 scheduled posts', 'Screenshots or links of your 3 posts today'],
+    homework: [],
   },
 ];
+
+// "A Word From Naomi": each message appears on its own at its time (Central), newest at the top.
+// To add one, copy a line: { at: 'YYYY-MM-DDTHH:MM:00-06:00', title: '...', text: '...' }
+const messages = [
+  { at: '2026-11-30T00:00:00-06:00', title: 'Welcome', text: 'Welcome, woman of God! I’m so glad you said yes. Before we begin, bookmark this page so you can find it every day. Here’s how your portal works: each day opens at 5:05 PM Central on its date. Once you finish your FPA, check the box and tap “Complete Day” to unlock the next day. We start Wednesday at 5:00 PM Central on Zoom. See you there!' },
+];
+
+// Guidelines for navigating the 8 days. Empty: the section stays hidden until Naomi's guidelines are added.
+const guidelines: string[] = [];
+const START = '2026-12-02T17:00:00-06:00';
+// Days on hold: they stay locked until Naomi says to open them, no matter the date or time.
+const HELD: number[] = [];
 ---
 <Base
   title="Your 8-Day Purposeful Content Shift™ | Kingdom Roe"
   description="Participant portal for The 8-Day Purposeful Content Shift™."
   noindex
+  focused
 >
   <section class="band portal-head">
     <div class="wrap narrow">
       <p class="eyebrow">Participant portal</p>
       <h1>Welcome to The 8-Day Purposeful Content Shift™</h1>
       <hr class="rule" />
+      <div class="countdown" id="countdown" aria-live="polite">
+        <p class="cd-label" id="cd-label">Next class</p>
+        <div class="cd-nums" id="cd-nums">
+          <span><b id="cd-h">0</b>hours</span><span><b id="cd-m">0</b>minutes</span><span><b id="cd-s">0</b>seconds</span>
+        </div>
+        <p class="cd-when" id="cd-when">Live on Zoom at 5:00 PM Central</p>
+        <a class="btn cd-join" href="https://us06web.zoom.us/j/82771938442" target="_blank" rel="noopener">Join on Zoom</a>
+        <p class="cd-note">Same Zoom link every class night.</p>
+      </div>
+      <div class="reminder due-banner" data-from="2026-12-05T00:00:00-06:00" data-until="2026-12-05T17:00:00-06:00" hidden>
+        <p class="due-t">Homework Due Before Class Tonight</p>
+        <p>Your Day 2 and Day 3 homework are due before class tonight, Saturday, December 5, at 5:00 PM Central.</p>
+        <p>Please submit your screenshots or a link in the <a href="#homework">Homework Portal</a>.</p>
+        <p>If the Homework Portal is not working, just email me at <a href={`mailto:${EMAIL}?subject=Day 2 and Day 3 Homework`}>{EMAIL}</a> and add your screenshots as an attachment.</p>
+      </div>
+      <div class="reminder" data-from="2026-12-02T18:20:00-06:00" data-until="2026-12-03T17:00:00-06:00" hidden>
+        <p class="rem-t">Homework Reminder · Day 1</p>
+        <p><b>Your Day 1 faith-performing actions (FPA) are due before our next class: Thursday, December 3, at 5:00 PM Central.</b> Don’t wait until the last minute!</p>
+        <ol class="rem-steps">
+          <li>Go to <a class="text-link" href="#day-1">Day 1</a> and scroll to “Your faith-performing actions (FPA).”</li>
+          <li>Tap <b>Open My Day 1 Homework (Google Doc)</b>, then tap <b>Make a copy</b>.</li>
+          <li>Answer all 6 questions, and check each box as you finish.</li>
+          <li>Save your homework as a PDF. In the Google Docs app, tap <b>⋮</b>, then <b>Share &amp; export</b>, then <b>Send a copy</b>, choose <b>PDF</b>, and save it to your phone. On a computer, click <b>File</b>, then <b>Download</b>, then <b>PDF Document</b>.</li>
+          <li>Go to the <a class="text-link" href="#homework">Homework Portal</a>, enter your name and email, choose Day 1, upload your PDF, and tap <b>Send My Homework to Naomi</b>.</li>
+        </ol>
+        <p>I’ll review your homework and give you feedback in our next class.</p>
+      </div>
+      <div class="reminder" data-from="2026-12-03T18:20:00-06:00" data-until="2026-12-05T17:00:00-06:00" hidden>
+        <p class="rem-t">Homework Reminder · Days 2 and 3</p>
+        <p><b>Your Day 2 and Day 3 homework are both due before our next class: Saturday, December 5, at 5:00 PM Central.</b></p>
+        <ol class="rem-steps">
+          <li>Go to <a class="text-link" href="#day-2">Day 2</a> and use Prompts 1 and 2 to build your niche and find your 25 questions.</li>
+          <li>Pick 5 of your 25 questions and answer them.</li>
+          <li>Write your purpose statement with Prompt 3.</li>
+          <li>Post your purpose statement on social media.</li>
+          <li>Take a screenshot of your post and upload it in the <a class="text-link" href="#homework">Homework Portal</a>.</li>
+        </ol>
+        <p>Day 3 is open now. Scroll down to Day 3 for your calling story prompt.</p>
+      </div>
+      <div class="board">
+        <div class="msgs">
+          {[...messages].reverse().map((m) => (
+            <article class="msg" data-at={m.at} hidden>
+              <p class="msg-t">{m.title}</p>
+              {m.text.split('\n').map((line) => <p>{line}</p>)}
+              <p class="msg-sign">Naomi</p>
+            </article>
+          ))}
+        </div>
+      </div>
+      {guidelines.length > 0 && (
+        <div class="guidelines">
+          <h2>Guidelines for the 8 Days</h2>
+          <ul>{guidelines.map((g) => <li>{g}</li>)}</ul>
+        </div>
+      )}
       <p class="lede">Blessings, woman of God. In eight days, you will know who you are, who you are called to serve, and what to say to her, and you will leave with 20 or more pieces of content created.</p>
-      <p>Your first day opens Wednesday, December 2, at 12:00 PM Central, and each day after opens at 12:00 PM Central on its date, once you finish the day before. Follow the steps, submit your faith-performing actions (FPA) with your screenshots, then mark the day complete.</p>
+      <p>Your first day opens Wednesday, December 2, at 5:05 PM Central, and each day after opens at 5:05 PM Central on its date, once you finish the day before. Follow the steps, submit your faith-performing actions (FPA) with your screenshots, then mark the day complete.</p>
       <p class="tip">All you need is your phone. Use the same phone or computer each day, because your progress is saved on this device.</p>
       <div class="partner">
         <h2>Stay Connected</h2>
         <p>In class, you will be paired with an accountability partner. Exchange emails, stay in touch, and encourage each other. If you have a question, ask your partner first. Still need help? Send me your question below, anytime during the 8 days, and I will see it in my email.</p>
-        <a class="text-link" href="#ask">Ask Naomi a question</a>
-      </div>
-      <div class="schedule">
-        <h2>Your 8-Day Schedule</h2>
-        <p class="tip">All classes are live on Zoom at {CHALLENGE.time}. On FPA Days (Faith-Performing Action Days), there is no class: take that day’s faith-performing actions in your portal.</p>
-        <ol class="sched">{days.map((d, i) => (
-          <li class={d.kind === 'fpa' ? 'hw' : ''}>
-            <span class="sd">Day {i + 1} · {d.date.replace(/^(\w+), December/, (m, w) => w.slice(0, 3) + ', Dec')}</span>
-            <b>{d.title}</b>
-            <span class="sk">{d.kind === 'fpa' ? 'No class · FPA Day' : d.kind === 'final' ? 'Final class · 5 PM Central' : 'Class · 5 PM Central'}</span>
-          </li>
-        ))}</ol>
-      </div>
-      <div class="formats">
-        <Mockup kind="talking" />
-        <Mockup kind="broll" />
-        <Mockup kind="carousel" />
+        <p class="quick"><a class="text-link" href="#homework">Go to the Homework Portal</a> · <a class="text-link" href="#ask">Ask Naomi a question</a></p>
       </div>
       <div class="progress" aria-live="polite"><div class="bar"><i id="bar"></i></div><p id="progress-text">Day 1 of 8</p></div>
     </div>
@@ -276,7 +507,7 @@ const days: Day[] = [
   <section class="band white">
     <div class="wrap narrow days">
       {days.map((d, i) => (
-        <article class="day locked" data-day={i + 1} data-open={`2026-12-0${i + 2}T12:00:00-06:00`} data-opentext={`Opens ${d.date} at 12:00 PM Central.`} id={`day-${i + 1}`}>
+        <article class="day locked" data-day={i + 1} data-open={HELD.includes(i + 1) ? '2099-01-01T00:00:00-06:00' : `2026-12-0${i + 2}T17:05:00-06:00`} data-opentext={HELD.includes(i + 1) ? `Day ${i + 1} opens soon. I’ll let you know right here when it’s ready.` : `Opens ${d.date} at 5:05 PM Central.`} id={`day-${i + 1}`}>
           <header class="day-head">
             <span class="num">{i + 1}</span>
             <div>
@@ -286,7 +517,7 @@ const days: Day[] = [
             </div>
             <span class="status" aria-hidden="true"></span>
           </header>
-          <p class="locked-note">Opens {d.date} at 12:00 PM Central.</p>
+          <p class="locked-note">{HELD.includes(i + 1) ? `Day ${i + 1} opens soon. I’ll let you know right here when it’s ready.` : `Opens ${d.date} at 5:05 PM Central.`}</p>
           <div class="day-body">
             <p class="why">{d.why}</p>
             <h3>Today’s steps</h3>
@@ -328,18 +559,101 @@ const days: Day[] = [
                 </div>
               </div>
             ))}
+            {d.examples && (
+              <div class="examples">
+                <h3>Tonight’s Homework and Examples</h3>
+                <p>{d.examples.intro}</p>
+                {d.examples.defs.map((x) => <p><b>{x.term}</b> {x.text}</p>)}
+                <p class="ex-t">Every video follows this format:</p>
+                <ol>{d.examples.format.map((f) => <li><b>{f.name}:</b> <em>{f.example}</em></li>)}</ol>
+                <p>{d.examples.length}</p>
+                <div class="ex-groups">
+                  {d.examples.groups.map((g) => (
+                    <div class="ex-group">
+                      <p class="ex-t">{g.title}</p>
+                      <div class="ex-links">{g.links.map((l) => <a class="btn" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             <div class="homework">
-              <h3>Your faith-performing actions (FPA) to submit</h3>
-              <ul>{d.homework.map((h) => <li>{h}</li>)}</ul>
-              {CHALLENGE.homeworkForm
-                ? <a class="btn brown" href={CHALLENGE.homeworkForm} target="_blank" rel="noopener">Submit My Day {i + 1} FPA</a>
-                : <span class="btn brown off" aria-disabled="true">Submission form coming soon</span>}
-              <label class="confirm"><input type="checkbox" class="done-check" /> I submitted my Day {i + 1} FPA and screenshots.</label>
+              {d.homework.length ? (<>
+                <h3>Your faith-performing actions (FPA) to submit</h3>
+                <ul>{d.homework.map((h) => <li>{h}</li>)}</ul>
+              </>) : (<>
+                <h3>No homework tonight</h3>
+                <p>This is our last day. Come celebrate what God has done!</p>
+              </>)}
+              {d.worksheet && (
+                <div class="worksheet">
+                  <a class="btn" href={d.worksheet.href} target="_blank" rel="noopener">{d.worksheet.label}</a>
+                  <p class="tip">{d.worksheet.note}</p>
+                </div>
+              )}
+              {d.homework.length > 0 && <a class="btn brown" href="#homework">{i === 0 ? 'Upload My Day 1 PDF Homework' : `Upload My Day ${i + 1} Homework`}</a>}
+              <label class="confirm"><input type="checkbox" class="done-check" /> {d.homework.length ? `I submitted my Day ${i + 1} FPA and screenshots.` : `I attended our final class.`}</label>
               <button class="btn complete" type="button" disabled>{i === 7 ? 'Complete the Challenge' : `Complete Day ${i + 1} and Unlock Day ${i + 2}`}</button>
             </div>
           </div>
         </article>
       ))}
+
+      <section class="ask homework" id="homework" aria-labelledby="hw-title">
+        <p class="eyebrow">Turn in your FPA</p>
+        <h2 id="hw-title">Homework Portal</h2>
+        <p>This is where you turn in your faith-performing actions (FPA) for every day. Upload your homework as a PDF or screenshot, or paste a link to your post or Google Doc. Then tap <b>Send My Homework to Naomi</b>. It comes straight to my email. Your homework is not turned in until you tap Send.</p>
+        <div class="pdf-steps">
+          <p class="pdf-t">How to save your Google Doc as a PDF</p>
+          <div class="pdf-cols">
+            <div>
+              <p><b>On your phone (Google Docs app)</b></p>
+              <ol>
+                <li>Open your homework in the Google Docs app.</li>
+                <li>Tap the <b>⋮</b> (three dots) at the top.</li>
+                <li>Tap <b>Share &amp; export</b>, then <b>Send a copy</b>.</li>
+                <li>Choose <b>PDF</b> and tap <b>OK</b>.</li>
+                <li>Tap <b>Save to Files</b> (iPhone) or <b>Save to device</b> (Android).</li>
+                <li>Come back here and upload that PDF below.</li>
+              </ol>
+            </div>
+            <div>
+              <p><b>On a computer</b></p>
+              <ol>
+                <li>Open your homework in Google Docs.</li>
+                <li>Click <b>File</b>, then <b>Download</b>, then <b>PDF Document</b>.</li>
+                <li>Come back here and upload that PDF below.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <p class="sent-note" id="hw-sent" hidden>Received! Thank you for turning in your FPA, woman of God. Keep going. 🤍</p>
+        <p class="sent-note err" id="hw-err" hidden></p>
+        <form id="hw-form" action="/api/homework" method="POST" enctype="multipart/form-data">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label>Your name<input type="text" name="Name" id="hw-name" required autocomplete="name" /></label>
+          <label>Your email<input type="email" name="email" id="hw-email" required autocomplete="email" /></label>
+          <label>Which day are you turning in?
+            <select name="Day" id="hw-day">
+              {days.map((d, i) => <option>{`Day ${i + 1}: ${d.title}`}</option>)}
+            </select>
+          </label>
+          <p class="tip either">Upload a file, paste a link, or both. You only need one.</p>
+          <label>Upload your homework (PDF or screenshot)<input type="file" name="attachment" id="hw-file" accept=".pdf,image/*" /></label>
+          <label>Upload another file (optional)<input type="file" name="attachment2" id="hw-file2" accept=".pdf,image/*" /></label>
+          <label>Link to your post or Google Doc<input type="text" name="Link" id="hw-link" placeholder="Paste your TikTok, Facebook, Instagram or Google Doc link" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" /></label>
+          <label>Link 2 (optional)<input type="text" name="Link_2" id="hw-link2" placeholder="Paste your second post link" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" /></label>
+          <label>Link 3 (optional)<input type="text" name="Link_3" id="hw-link3" placeholder="Paste your third post link" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" /></label>
+          <label>Notes for Naomi (optional)<textarea name="Notes" id="hw-notes" rows="3"></textarea></label>
+          <button class="btn" type="submit">Send My Homework to Naomi</button>
+          <p class="tip">Files up to 10 MB each.</p>
+          <div class="hw-backup">
+            <p class="hw-fail" id="hw-fail" role="alert" hidden>Your homework did not go through. Please submit it through email. Tap the <b>Email My Homework Instead</b> button below. 👇</p>
+            <p class="tip"><b>Seeing an error after you tap Send?</b> Come back to this page and tap the button below. It opens your email with your name, day and links already filled in. If you have a screenshot or PDF, attach it to that email before you send it.</p>
+            <button class="btn brown" type="button" id="hw-mail">Email My Homework Instead</button>
+          </div>
+        </form>
+      </section>
 
       <section class="ask" id="ask" aria-labelledby="ask-title">
         <p class="eyebrow">Questions</p>
@@ -369,8 +683,7 @@ const days: Day[] = [
       <div class="finish" id="finish" hidden>
         <p class="eyebrow">You did it</p>
         <h2>You’ve Shifted From Encouragement to Attraction</h2>
-        <p>You know who you are, who you are called to serve, and how to show up for her. If you’re ready to turn your content into an offer that attracts clients and creates income, I’d love to walk with you.</p>
-        <div><a class="btn" href={APPLY_URL} target="_blank" rel="noopener">Apply to Work With Me</a></div>
+        <p>You know who you are, who you are called to serve, and how to show up for her. Keep posting with purpose. I’m so proud of you!</p>
       </div>
     </div>
   </section>
@@ -384,8 +697,11 @@ const days: Day[] = [
     if (!Array.isArray(done)) done = [];
     function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
     var days = Array.prototype.slice.call(document.querySelectorAll('.day'));
+    var expanded = [];
+    // Day 1 is closed and checked for everyone once Day 2 opens.
+    if (Date.now() >= Date.parse('2026-12-03T17:05:00-06:00') && done.indexOf(1) === -1) { done.push(1); save(); }
     function render() {
-      // A day opens at 12:00 PM Central on its date, and after the day before it is complete.
+      // A day opens at 5:05 PM Central on its date, and after the day before it is complete.
       var now = Date.now();
       var current = 0;
       days.forEach(function (el) {
@@ -397,15 +713,17 @@ const days: Day[] = [
         if (open && !isDone && !current) current = n;
         el.classList.toggle('locked', !open);
         el.classList.toggle('done', isDone);
+        el.classList.toggle('collapsed', isDone && expanded.indexOf(n) === -1);
+        el.querySelector('.day-head').setAttribute('aria-expanded', isDone ? String(expanded.indexOf(n) !== -1) : 'true');
         el.querySelector('.locked-note').textContent = !timeOk ? el.dataset.opentext : 'Finish Day ' + (n - 1) + ' to unlock this day.';
-        el.querySelector('.status').textContent = isDone ? 'Complete' : (open ? 'Open' : 'Locked');
+        el.querySelector('.status').textContent = isDone ? (expanded.indexOf(n) === -1 ? '✓ Complete · Tap to open' : '✓ Complete · Tap to close') : (open ? 'Open' : 'Locked');
         var btn = el.querySelector('.complete');
         var chk = el.querySelector('.done-check');
         if (isDone) { chk.checked = true; chk.disabled = true; btn.disabled = true; }
       });
       var count = Math.min(done.length, 8);
       document.getElementById('bar').style.width = (count / 8 * 100) + '%';
-      document.getElementById('progress-text').textContent = count >= 8 ? 'All 8 days complete' : (current ? 'Day ' + current + ' of 8 · ' : 'Day 1 opens Wednesday, December 2, at 12:00 PM Central · ') + count + ' complete';
+      document.getElementById('progress-text').textContent = count >= 8 ? 'All 8 days complete' : (current ? 'Day ' + current + ' of 8 · ' : 'Day 1 opens Wednesday, December 2, at 5:05 PM Central · ') + count + ' complete';
       document.getElementById('finish').hidden = count < 8;
     }
     days.forEach(function (el) {
@@ -413,6 +731,13 @@ const days: Day[] = [
       var chk = el.querySelector('.done-check');
       var btn = el.querySelector('.complete');
       chk.addEventListener('change', function () { btn.disabled = !chk.checked; });
+      var head = el.querySelector('.day-head');
+      head.addEventListener('click', function () {
+        if (done.indexOf(n) === -1) return;
+        var k = expanded.indexOf(n);
+        if (k === -1) expanded.push(n); else expanded.splice(k, 1);
+        render();
+      });
       btn.addEventListener('click', function () {
         if (!chk.checked || done.indexOf(n) !== -1) return;
         done.push(n); save(); render();
@@ -428,6 +753,61 @@ const days: Day[] = [
     });
     render();
 
+    // A Word From Naomi: show each message once its time arrives; newest stays on top.
+    var msgs = Array.prototype.slice.call(document.querySelectorAll('.msg'));
+    function showMsgs() {
+      var t = Date.now(), first = true;
+      document.querySelectorAll('.reminder').forEach(function (r) {
+        r.hidden = !(t >= Date.parse(r.dataset.from) && t < Date.parse(r.dataset.until));
+      });
+      msgs.forEach(function (m) {
+        var on = t >= Date.parse(m.dataset.at);
+        m.hidden = !on;
+        m.classList.toggle('latest', on && first);
+        if (on) first = false;
+      });
+    }
+    // Countdown to the first class.
+    var cd = document.getElementById('countdown');
+    // Live classes (Central time). The bar counts down to the next one, says "We're live" during class.
+    var classes = [
+      { at: '2026-12-02T17:00:00-06:00', name: 'Day 1 · It Starts With Identity', day: 'Wednesday, December 2' },
+      { at: '2026-12-03T17:00:00-06:00', name: 'Day 2 · Who God Sent You To', day: 'Thursday, December 3' },
+      { at: '2026-12-05T17:00:00-06:00', name: 'Day 4 · Say It With Purpose', day: 'Saturday, December 5' },
+      { at: '2026-12-07T17:00:00-06:00', name: 'Day 6 · Show Up Without Saying a Word', day: 'Monday, December 7' },
+      { at: '2026-12-09T17:00:00-06:00', name: 'Day 8 · Celebration Night', day: 'Wednesday, December 9' }
+    ];
+    var LIVE = 80 * 6e4; // a class runs about 1 hour 20 minutes
+    function tick() {
+      var t = Date.now();
+      var label = document.getElementById('cd-label'), nums = document.getElementById('cd-nums'), when = document.getElementById('cd-when');
+      var live = null, next = null;
+      for (var i = 0; i < classes.length; i++) {
+        var st = Date.parse(classes[i].at);
+        if (t >= st && t < st + LIVE) { live = classes[i]; break; }
+        if (t < st) { next = classes[i]; break; }
+      }
+      if (live) {
+        cd.hidden = false; nums.hidden = true;
+        label.textContent = 'We’re live!';
+        when.textContent = live.name + ' · Join us on Zoom now';
+      } else if (next) {
+        var left = Date.parse(next.at) - t;
+        var h = Math.floor(left / 36e5), m = Math.floor(left % 36e5 / 6e4), sec = Math.floor(left % 6e4 / 1e3);
+        document.getElementById('cd-h').textContent = h;
+        document.getElementById('cd-m').textContent = m < 10 ? '0' + m : m;
+        document.getElementById('cd-s').textContent = sec < 10 ? '0' + sec : sec;
+        cd.hidden = false; nums.hidden = false;
+        label.textContent = 'Next class: ' + next.name;
+        when.textContent = next.day + ' at 5:00 PM Central on Zoom';
+      } else {
+        cd.hidden = true;
+      }
+      showMsgs();
+    }
+    tick();
+    setInterval(tick, 1000);
+
     // Ask Naomi a question: opens the participant's email app, addressed to Naomi.
     var askForm = document.getElementById('ask-form');
     if (askForm) askForm.addEventListener('submit', function (e) {
@@ -440,6 +820,74 @@ const days: Day[] = [
       var body = q + '\n\n- ' + name;
       window.location.href = 'mailto:naomi@kingdomroe.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
+
+    // Homework Portal: each submission needs a file or a link (either one works).
+    var hwF = document.getElementById('hw-form');
+    if (hwF) hwF.addEventListener('submit', function (e) {
+      var hasFile = document.getElementById('hw-file').files.length || document.getElementById('hw-file2').files.length;
+      var hasLink = ['hw-link', 'hw-link2', 'hw-link3'].some(function (id) { return document.getElementById(id).value.trim(); });
+      if (!hasFile && !hasLink) {
+        e.preventDefault();
+        alert('Please upload your homework or paste a link to your post before you send it.');
+        document.getElementById('hw-file').focus();
+        return;
+      }
+      // Send it from this page so, if it fails, she stays here and sees what to do.
+      if (!window.fetch || !window.FormData) return;
+      e.preventDefault();
+      var fd = new FormData(hwF);
+      ['attachment', 'attachment2'].forEach(function (k) { var f = fd.get(k); if (f && typeof f !== 'string' && !f.size) fd.delete(k); });
+      var btn = hwF.querySelector('button[type="submit"]');
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Sending your homework… please wait';
+      document.getElementById('hw-fail').hidden = true;
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 90000);
+      fetch(hwF.action, { method: 'POST', body: fd, signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) {
+          clearTimeout(timer);
+          if (r.ok && /homework-sent/.test(r.url)) { location.href = r.url; return; }
+          if (/hw=toobig/.test(r.url)) { hwFail('That file is bigger than 10 MB. Please send a smaller screenshot or PDF, paste a link instead, or tap the <b>Email My Homework Instead</b> button below. 👇'); return; }
+          hwFail();
+        })
+        .catch(function () { clearTimeout(timer); hwFail(); });
+      function hwFail(msg) {
+        btn.disabled = false; btn.textContent = label;
+        var box = document.getElementById('hw-fail');
+        if (msg) box.innerHTML = msg;
+        box.hidden = false;
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+    // Backup: when the homework service is down, open her email app with the homework filled in.
+    var hwMail = document.getElementById('hw-mail');
+    if (hwMail) hwMail.addEventListener('click', function () {
+      var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+      var links = ['hw-link', 'hw-link2', 'hw-link3'].map(v).filter(Boolean);
+      var day = v('hw-day');
+      var body = 'Name: ' + v('hw-name') + '\nEmail: ' + v('hw-email') + '\nDay: ' + day +
+        (links.length ? '\n\nMy links:\n' + links.join('\n') : '') +
+        (v('hw-notes') ? '\n\nNotes: ' + v('hw-notes') : '') +
+        '\n\n(If you have a screenshot or PDF, attach it to this email.)';
+      window.location.href = 'mailto:naomi@kingdomroe.com?subject=' + encodeURIComponent('8-Day Shift Homework (' + day + ')') + '&body=' + encodeURIComponent(body);
+    });
+    // Homework Portal: show the thank-you note after a submission comes back.
+    if (/[?&]sent=homework/.test(location.search)) {
+      var note = document.getElementById('hw-sent');
+      if (note) note.hidden = false;
+    }
+    // Homework Portal: explain a problem if the form sends them back.
+    var hwMsg = {
+      error: 'Something went wrong sending your homework. Please tap Send again, or tap Email My Homework Instead below.',
+      toobig: 'That file is bigger than 10 MB. Please send a smaller screenshot or PDF, or paste a link instead.',
+      empty: 'Please upload a file or paste a link before you tap Send.'
+    }[(location.search.match(/[?&]hw=(\w+)/) || [])[1]];
+    if (hwMsg) {
+      var errBox = document.getElementById('hw-err');
+      if (errBox) { errBox.textContent = hwMsg; errBox.hidden = false; }
+      var failBox = document.getElementById('hw-fail');
+      if (failBox && /hw=error/.test(location.search)) failBox.hidden = false;
+    }
 
     // Timed links (the Day 1 quiz): locked until the class time, then they open on their own.
     function checkTimed() {
@@ -465,6 +913,33 @@ const days: Day[] = [
 
 <style>
   .narrow { max-width: 780px; }
+  .countdown { background: var(--brown); color: #f5e9ee; border-radius: var(--radius); padding: 26px 22px; text-align: center; display: grid; gap: 12px; }
+  .cd-label { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #f2a9cf; }
+  .cd-nums { display: flex; justify-content: center; gap: 12px; }
+  .cd-nums[hidden] { display: none; }
+  .cd-nums span { display: grid; gap: 2px; min-width: 78px; padding: 10px 8px; border-radius: 12px; background: rgba(255,255,255,.08); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #e6cdd8; }
+  .cd-nums b { font-family: var(--display); font-size: 44px; line-height: 1; color: #fff; font-weight: 600; letter-spacing: 0; }
+  .cd-when { font-size: 15px; font-weight: 600; color: #f2a9cf; }
+  .cd-join { justify-self: center; }
+  .cd-note { font-size: 13px; color: #e6cdd8; margin: 0; }
+  .board, .guidelines { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 14px; }
+  .board h2, .guidelines h2 { font-size: clamp(22px, 3vw, 28px); }
+  .msgs { display: grid; gap: 12px; }
+  .msg { padding: 16px 18px; border-radius: 12px; background: var(--canvas); display: grid; gap: 8px; }
+  .msg[hidden], .countdown[hidden], .reminder[hidden] { display: none; }
+  .reminder { background: var(--pink-faint); border: 2px solid var(--pink); border-radius: var(--radius); padding: 18px 20px; display: grid; gap: 8px; }
+  .rem-t { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--pink-deep); }
+  .reminder b { color: var(--ink); }
+  .reminder.due-banner { background: var(--brown); border: 0; text-align: center; padding: 22px 22px; gap: 10px; }
+  .due-banner p { margin: 0; color: #ff5fb0; font-weight: 700; font-size: 17px; line-height: 1.5; }
+  .due-banner .due-t { font-size: 20px; text-transform: uppercase; letter-spacing: .08em; }
+  .due-banner a { color: #fff; font-weight: 700; text-decoration: underline; word-break: break-word; }
+  .rem-steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+  .msg.latest { background: var(--pink-faint); border-left: 4px solid var(--pink); }
+  .msg-t { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pink-deep); }
+  .msg-sign { font-family: var(--display); font-style: italic; font-size: 20px; color: var(--pink-deep); }
+  .guidelines ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+
   .portal-head .narrow { display: grid; gap: 16px; }
   h1 { font-size: clamp(34px, 4.6vw, 50px); }
   .tip { font-size: 14px; color: var(--muted); }
@@ -486,6 +961,11 @@ const days: Day[] = [
   .days { display: grid; gap: 24px; }
   .day { border: 1px solid var(--line); border-radius: var(--radius); background: var(--canvas); padding: 28px; display: grid; gap: 18px; }
   .day.done { border-color: var(--pink-line); }
+  .day.done .day-head { cursor: pointer; }
+  .day.done .num { font-size: 0; }
+  .day.done .num::after { content: '✓'; font-size: 26px; font-family: var(--body, sans-serif); }
+  .day.done.collapsed .day-body { display: none; }
+  .day.done.collapsed { padding-top: 20px; padding-bottom: 20px; }
   .day-head { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; }
   .day-head h2 { font-size: clamp(24px, 3vw, 30px); }
   .num { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--pink); color: #fff; font-family: var(--display); font-size: 24px; font-weight: 700; }
@@ -503,12 +983,38 @@ const days: Day[] = [
   .prompt-head { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
   .copy { appearance: none; border: 1px solid var(--pink); background: var(--pink-faint); color: var(--pink-deep); border-radius: 999px; padding: 10px 18px; min-height: 44px; font: 600 14px var(--sans); cursor: pointer; }
   pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: 14px/1.6 var(--sans); color: var(--body); max-height: 320px; overflow: auto; }
-  .note { font-size: 14px; color: var(--pink-deep); }
+  .note { font-size: 14px; color: var(--pink-deep); white-space: pre-line; }
   .partner { background: var(--pink-faint); border: 1px solid var(--pink-line); border-radius: var(--radius); padding: 22px; display: grid; gap: 10px; }
   .partner h2 { font-size: clamp(22px, 3vw, 28px); }
   .partner .text-link { justify-self: start; }
   .ask { background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--pink); border-radius: var(--radius); padding: 28px; display: grid; gap: 14px; }
   .ask h2 { font-size: clamp(26px, 3.4vw, 34px); }
+  .worksheet { display: grid; gap: 8px; justify-items: start; }
+  .examples { background: var(--pink-faint); border: 1px solid var(--pink-line); border-radius: 12px; padding: 20px; display: grid; gap: 10px; }
+  .examples ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+  .ex-t { font-weight: 600; margin: 0; }
+  .ex-groups { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .ex-group { display: grid; gap: 8px; }
+  .ex-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .homework { border-top: 6px solid var(--pink); }
+  .pdf-steps { background: var(--canvas); border-radius: 12px; padding: 16px 18px; margin: 14px 0 18px; font-size: 15px; }
+  .pdf-t { font-weight: 600; margin-bottom: 8px; }
+  .pdf-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .pdf-cols ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+  .req { font-size: 12px; font-weight: 600; color: var(--pink-deep); margin-left: 6px; }
+  @media (max-width: 640px) { .pdf-cols { grid-template-columns: 1fr; } }
+  .sent-note { background: var(--pink-faint); border-left: 4px solid var(--pink); padding: 14px 16px; border-radius: 10px; font-weight: 600; color: var(--ink); }
+  .hw-fail { background: #fdecea; border: 2px solid #b3261e; color: #b3261e; padding: 14px 16px; border-radius: 10px; font-weight: 700; margin: 0; }
+  .hw-fail b { color: #b3261e; }
+  .sent-note.err { background: #fdecea; border-left-color: #b3261e; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  #hw-form input[type=file] { padding: 10px; background: var(--white); }
+  #hw-form { display: grid; gap: 14px; }
+  #hw-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
+  #hw-form input, #hw-form select, #hw-form textarea { font: 16px/1.5 var(--sans); padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); color: var(--body); width: 100%; }
+  #hw-form input:focus, #hw-form select:focus, #hw-form textarea:focus { outline: 2px solid var(--pink); outline-offset: 1px; }
+  #hw-form .btn { justify-self: start; }
+  .hw-backup { display: grid; gap: 10px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
   #ask-form { display: grid; gap: 14px; }
   #ask-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
   #ask-form input, #ask-form select, #ask-form textarea { font: 16px/1.5 var(--sans); padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); color: var(--body); width: 100%; }

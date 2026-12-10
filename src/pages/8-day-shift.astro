@@ -1,4 +1,5 @@
 ---
+import MyStory from '../components/MyStory.astro';
 import Base from '../layouts/Base.astro';
 import { CHALLENGE, EMAIL } from '../site';
 
@@ -18,6 +19,7 @@ const proof = [
 ];
 ---
 <Base
+  focused
   title="The 8-Day Purposeful Content Shift™ | Kingdom Roe Coaching & Consulting"
   description="Only 8 days. Only $8. Discover who you are, create 20+ pieces of content that solve real problems, and post with the confidence to attract the right audience."
 >
@@ -25,6 +27,7 @@ const proof = [
     <div class="wrap center hero-inner">
       <p class="eyebrow">The 8-Day Purposeful Content Shift™</p>
       <h1>Stop Posting Just to Encourage. Start Attracting the People God Has Called You To.</h1>
+      <p class="tagline">{CHALLENGE.tagline}</p>
       <hr class="rule" />
       <p class="lede">In just 8 days, discover who you are, create 20+ pieces of content that solve real problems for the people God sent you to, and post with the confidence to draw them to you.</p>
       <div class="join">
@@ -79,17 +82,20 @@ const proof = [
     </div>
   </section>
 
+  <MyStory short />
+
   <section class="band">
     <div class="wrap">
       <div class="closing">
         <span class="mono" aria-hidden="true">NR</span>
         <p class="eyebrow">The 8-Day Purposeful Content Shift™</p>
         <h2>You’ve Been Showing Up. Now Show Up on Purpose.</h2>
+        <p class="tagline">{CHALLENGE.tagline}</p>
         <p class="lede">It’s only 8 days, and it’s only $8. Eight days from now, you can be posting with purpose and confidence, and attracting the women God sent you to.</p>
         <div><a class="btn" href={joinHref}>{joinLabel} <Fragment set:html={arrow} /></a></div>
         <p class="when">{CHALLENGE.dates ? CHALLENGE.dates : 'Doors open soon'} · Only {CHALLENGE.price}</p>
         <p class="spots">Only a few spots available. Save yours today.</p>
-        <p class="led">Led by Naomi Shaffer, Prophet and Marketplace Strategist. 20+ years in ministry. More than 1,000 women served.</p>
+        <p class="led">Led by Naomi Shaffer, Prophet and Christian Content Sales Strategist. 20+ years in ministry. More than 1,000 women served.</p>
       </div>
     </div>
   </section>
@@ -100,6 +106,7 @@ const proof = [
   .hero-inner { max-width: 900px; display: grid; gap: 20px; justify-items: center; }
   .hero h1 { font-size: clamp(38px, 5.8vw, 62px); }
   .hero .lede { max-width: 680px; }
+  .tagline { font-family: var(--display); font-style: italic; font-size: clamp(22px, 3vw, 28px); color: var(--pink-deep); line-height: 1.3; }
   .join { display: grid; gap: 12px; justify-items: center; margin-top: 12px; }
   .spots { font-size: 15px; font-weight: 600; color: var(--ink); }
   .date { font-size: 15px; color: var(--muted); }

@@ -1,0 +1,29 @@
+---
+// Shown after a participant turns in homework in the Homework Portal (the homework form sends them here).
+import Base from '../../layouts/Base.astro';
+import { CHALLENGE } from '../../site';
+---
+<Base title="Homework Sent | Kingdom Roe" description="Your homework has been sent." noindex focused>
+  <section class="band sent">
+    <div class="wrap narrow">
+      <p class="check" aria-hidden="true">✓</p>
+      <p class="eyebrow">Homework Portal</p>
+      <h1>Your homework has been sent!</h1>
+      <hr class="rule" />
+      <p>Thank you for turning in your faith-performing actions, woman of God. Your homework is on its way to my email. I’ll review it and give you feedback in our next class.</p>
+      <p>Keep going. God is doing something in you. 🤍</p>
+      <p class="sig">Naomi</p>
+      <a class="btn" href={CHALLENGE.portal}>Back to My Portal</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sent { text-align: center; min-height: 70vh; display: flex; align-items: center; }
+  .sent .wrap { max-width: 620px; }
+  .check { width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 50%; background: var(--pink); color: #fff; font-size: 38px; line-height: 72px; }
+  .sent h1 { font-size: clamp(32px, 5vw, 46px); margin-bottom: 4px; }
+  .sent .rule { margin: 18px auto 22px; }
+  .sent p { margin-bottom: 14px; }
+  .sig { font-family: var(--serif, inherit); font-size: 20px; margin-bottom: 26px !important; }
+</style>

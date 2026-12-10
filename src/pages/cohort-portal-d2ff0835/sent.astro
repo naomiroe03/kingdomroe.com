@@ -1,0 +1,29 @@
+---
+// Shown after a cohort member sends something through the Submit tab (FormSubmit sends her here).
+import Base from '../../layouts/Base.astro';
+import { PORTAL } from '../../cohort';
+---
+<Base title="Sent to Naomi | Kingdom Roe" description="Your submission has been sent." noindex focused>
+  <section class="band sent">
+    <div class="wrap narrow">
+      <p class="check" aria-hidden="true">✓</p>
+      <p class="eyebrow">Visible &amp; Launched™ Cohort</p>
+      <h1>Your work has been sent!</h1>
+      <hr class="rule" />
+      <p>Thank you, woman of God. Your submission is on its way to my email. I’ll review it and follow up with you.</p>
+      <p>Keep building. God is doing something in you. 🤍</p>
+      <p class="sig">Naomi</p>
+      <a class="btn" href={PORTAL.path}>Back to My Portal</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sent { text-align: center; min-height: 70vh; display: flex; align-items: center; }
+  .sent .wrap { max-width: 620px; }
+  .check { width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 50%; background: var(--pink); color: #fff; font-size: 38px; line-height: 72px; }
+  .sent h1 { font-size: clamp(32px, 5vw, 46px); margin-bottom: 4px; }
+  .sent .rule { margin: 18px auto 22px; }
+  .sent p { margin-bottom: 14px; }
+  .sig { font-family: var(--display); font-size: 22px; margin-bottom: 26px !important; }
+</style>

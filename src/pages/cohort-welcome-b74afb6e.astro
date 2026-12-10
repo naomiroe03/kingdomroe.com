@@ -1,0 +1,105 @@
+---
+// Private welcome page. Stripe opens it after someone pays for the Visible & Launched™ Cohort.
+// Not linked anywhere on the website. The links below come from src/cohort.ts (PORTAL).
+// While a link is empty, its button shows "Coming soon".
+import Base from '../layouts/Base.astro';
+import { PORTAL, SESSIONS } from '../cohort';
+import { EMAIL } from '../site';
+
+const first = SESSIONS[0];
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const links = [
+  {
+    title: 'Your Cohort Portal',
+    text: 'Your roadmap, calendar, monthly steps, replays, lab instructions and PDFs all live here. Bookmark it so you can come back any time.',
+    href: PORTAL.path,
+    label: 'Open My Portal',
+    external: false,
+  },
+  {
+    title: 'Our Private Online Community',
+    text: 'This is where we gather, encourage one another and meet live by video for every training and lab. Join and introduce yourself.',
+    href: PORTAL.community,
+    label: 'Join the Community',
+    external: true,
+  },
+];
+---
+<Base
+  focused
+  noindex
+  title="Welcome to the Cohort | Kingdom Roe"
+  description="Welcome to the Visible & Launched™ 6-Month Cohort."
+>
+  <section class="band welcome">
+    <div class="wrap">
+      <div class="card">
+        <p class="check" aria-hidden="true">✓</p>
+        <p class="eyebrow">Visible &amp; Launched™ 6-Month Cohort</p>
+        <h1>Congratulations, and Welcome to the Cohort!</h1>
+        <hr class="rule" />
+        <p class="lede">Your payment is complete, and your seat is saved. I am so glad you said yes. For the next 6 months, we are going to take what God placed in you and build it into an offer you can stand behind.</p>
+
+        <div class="first">
+          <p class="pl">Our first session</p>
+          <p class="pv">{first.title}</p>
+          <p class="ps">{first.date} · {first.time}</p>
+        </div>
+
+        <h2>Your Links</h2>
+        <div class="links">
+          {links.map((l) => (
+            <div class="link">
+              <h3>{l.title}</h3>
+              <p>{l.text}</p>
+              {l.href
+                ? <a class="btn" href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>{l.label} <Fragment set:html={arrow} /></a>
+                : <span class="btn off">Coming soon</span>}
+              {!l.href && <p class="soon">I will email you this link before we begin.</p>}
+            </div>
+          ))}
+        </div>
+
+        <h2>Your Next Steps</h2>
+        <ol class="steps">
+          <li><b>Check your email.</b> My welcome email is coming with your terms and agreement. Please reply “Yes, I agree.”</li>
+          <li><b>Open your portal and bookmark it.</b> Save the session calendar to your phone from the Calendar tab.</li>
+          <li><b>Join the community</b> and introduce yourself.</li>
+          <li><b>Watch your mailbox.</b> Your welcome gift is on its way to the address you gave at checkout.</li>
+          <li><b>Mark your calendar</b> for our first session: {first.date}, {first.time}.</li>
+        </ol>
+
+        <p class="sig">See you soon, woman of God. 🤍<br />Naomi</p>
+        <p class="fine">Questions? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .welcome { padding-block: 72px 96px; }
+  .card { max-width: 800px; margin: 0 auto; background: var(--white); border-radius: var(--radius); border-top: 6px solid var(--pink); box-shadow: 0 10px 40px rgba(40, 15, 10, .06); padding: 52px 28px; display: grid; gap: 18px; text-align: center; justify-items: center; }
+  .check { width: 72px; height: 72px; border-radius: 50%; background: var(--pink); color: #fff; font-size: 38px; line-height: 72px; text-align: center; }
+  .card h1 { font-size: clamp(32px, 4.6vw, 48px); max-width: 660px; }
+  .card .lede { max-width: 620px; }
+  .card h2 { font-size: clamp(26px, 3.4vw, 32px); margin-top: 18px; }
+  .first { border: 1px solid var(--pink-line); border-radius: 14px; padding: 20px 26px; display: grid; gap: 4px; }
+  .pl { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--pink-deep); }
+  .pv { font-family: var(--display); font-size: clamp(24px, 3.4vw, 30px); font-weight: 600; color: var(--ink); line-height: 1.2; }
+  .ps { font-size: 15px; color: var(--muted); }
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }
+  .link { border: 1px solid var(--pink-line); border-radius: 14px; padding: 26px 22px; display: grid; gap: 12px; justify-items: center; align-content: start; }
+  .link h3 { font-family: var(--display); font-size: 24px; color: var(--ink); }
+  .link p { font-size: 15px; color: var(--muted); }
+  .link .btn { white-space: nowrap; }
+  .soon { font-size: 13px !important; }
+  .steps { text-align: left; max-width: 620px; padding-left: 22px; display: grid; gap: 10px; }
+  .steps li { line-height: 1.6; }
+  .steps b { color: var(--ink); }
+  .sig { font-family: var(--display); font-size: 22px; line-height: 1.4; margin-top: 10px; }
+  .fine { font-size: 13px; color: var(--muted); }
+  .fine a { color: var(--pink-deep); }
+  @media (max-width: 640px) {
+    .links { grid-template-columns: 1fr; }
+  }
+</style>

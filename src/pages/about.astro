@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { APPLY_URL, COHORT, QUIZ_PAGE } from '../site';
+import { APPLY_URL, COHORT } from '../site';
 
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -55,7 +55,7 @@ const chapters = [
 ];
 ---
 <Base
-  title="About Naomi Shaffer, Prophet and Marketplace Strategist | Kingdom Roe"
+  title="About Naomi Shaffer, Prophet and Christian Content Sales Strategist | Kingdom Roe"
   description="From prophetic coach in 2019 to 5X income growth: Naomi Shaffer's story and The Called Method™ behind Kingdom Roe Coaching & Consulting."
 >
   <section class="about-hero">
@@ -64,7 +64,7 @@ const chapters = [
         <p class="eyebrow">My story</p>
         <h1>How I Started a Christian Coaching Business Online After Years in Ministry</h1>
         <hr class="rule" />
-        <p class="lede">I’m Naomi Shaffer, Prophet and Marketplace Strategist. I help professional Christian women turn what they know into coaching businesses that attract clients and generate income.</p>
+        <p class="lede">I’m Naomi Shaffer, Christian Content Sales Strategist. I help Christian women turn their spiritual knowledge and professional expertise into an online coaching business and sign their first three paying clients in 90 days. Even if you’ve been winging it, aren’t sure what to charge or don’t have a clear sales process yet, I’ll show you how.</p>
         <dl class="stats">
           {stats.map(([n, l]) => <div><dt>{n}</dt><dd>{l}</dd></div>)}
         </dl>
@@ -92,7 +92,7 @@ const chapters = [
 
       <div class="chapter">
         <p>Every faith-based coaching business must be built on a strong, secure foundation. That foundation is your spiritual identity. Your identity reveals the gifts God has given you, and your purpose shows you what you have to offer and who you are called to offer it to.</p>
-        <p>You already have the anointing and the expertise. Inside The Called Method™ 6-Month Cohort, you’ll build a flagship offer, along with a content and sales strategy that attracts the right audience, so you can launch into the online space creating both impact and income. One aligned offer can position you to 2X, 3X, even 5X your income.</p>
+        <p>You already have the anointing and the expertise. Inside the Visible &amp; Launched™ 6-Month Cohort, I take you through The Called Method™. You’ll build a flagship offer, along with a content and sales strategy that attracts the right audience, so you can launch into the online space creating both impact and income. One aligned offer can position you to 2X, 3X, even 5X your income.</p>
         <p>I grew up in the church, and I’ve been in ministry since I was 15. When the Lord led me online in 2019, my life was never the same. Bring me what you know and what you carry, and I will help you build on it.</p>
       </div>
     </div>
@@ -104,8 +104,8 @@ const chapters = [
         <span class="mono" aria-hidden="true">NR</span>
         <p class="eyebrow">The Called Method™</p>
         <h2>Build on a Strong, Secure Foundation</h2>
-        <p class="lede">{COHORT.name} begins {COHORT.begins}. Registration closes {COHORT.registrationCloses.replace(', 2027', '')}.</p>
-        <div class="cta-pair"><a class="btn" href={APPLY_URL} target="_blank" rel="noopener">Apply to work with me <Fragment set:html={arrow} /></a><a class="text-link alt-link" href={QUIZ_PAGE}>Not ready to apply? Take my mini quiz <Fragment set:html={arrow} /></a></div>
+        <p class="lede">{COHORT.name}. Apply to find out if it’s the right fit for you.</p>
+        <div class="cta-pair"><a class="btn" href={APPLY_URL}>Apply to work with me <Fragment set:html={arrow} /></a></div>
         <p class="fine">Results vary based on individual effort and circumstances.</p>
       </div>
     </div>
