@@ -104,3 +104,10 @@ p { margin: 0; }
   .closing .cta-pair { flex-direction: column; }
   .closing .alt-link { text-align: center; }
 }
+
+/* Top announcement bar (homepage) */
+.announce { background: var(--brown); color: #fff; }
+.announce .wrap { display: flex; align-items: center; justify-content: center; gap: 12px 20px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; text-align: center; }
+.announce p { margin: 0; font-size: 14px; line-height: 1.5; }
+.announce p b { font-weight: 600; }
+.announce .btn { padding: 8px 18px; font-size: 13px; min-height: 0; }
