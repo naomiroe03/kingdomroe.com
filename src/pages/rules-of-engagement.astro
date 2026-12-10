@@ -25,21 +25,33 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
   description="14 days of prophetic prayer every month at 5:30 AM Central, hosted by Prophetess Naomi Roe."
   noindex
 >
-  <!-- Sign in: name and email -->
+  <!-- Landing + sign in: name and email -->
   <section class="gate" id="gate" hidden>
-    <div class="gate-card">
-      <p class="eyebrow">Prayer Portal</p>
-      <h1>The Rules of Engagement™</h1>
-      <p class="gate-sub">14 Days of Prophetic Prayer · 5:30 AM Central<br />Hosted by {ROE.host}</p>
-      <hr class="rule" />
-      <p>Enter your name and email to step into the prayer portal. You only need to do this once on this phone or computer.</p>
-      <form id="gate-form" novalidate>
-        <label>First and last name<input name="name" autocomplete="name" required maxlength="120" /></label>
-        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
-        <p class="form-error" id="gate-error" role="alert" hidden></p>
-        <button class="btn" type="submit">Enter the Prayer Portal</button>
-      </form>
-      <p class="fine">By entering, you'll receive Rules of Engagement prayer emails from {ROE.host}. You can unsubscribe at any time. <a href="/privacy/">Privacy Policy</a></p>
+    <div class="gate-wrap">
+      <div class="gate-copy">
+        <p class="gate-welcome">Welcome to</p>
+        <h1 class="gate-title"><span>The Rules of</span> <em>Engagement™</em></h1>
+        <div class="gate-orn" aria-hidden="true"><i></i><svg viewBox="0 0 60 20"><path d="M30 10c-6-7-14-8-18-4s-2 10 4 10 10-6 14-6 8 6 14 6 8-6 4-10-12 3-18 4z" fill="none" stroke="currentColor" stroke-width="2"/></svg><i></i></div>
+        <p class="gate-subtitle"><b>14 Days</b> of Engaging in Spiritual Warfare for Your Spiritual Inheritance</p>
+        <p class="gate-host">Prophetess Naomi Shaffer</p>
+        <p class="gate-hub">Kingdom Roe Prophetic Business Hub</p>
+      </div>
+      <picture class="gate-photo">
+        <source srcset="/images/naomi-roe-rules-of-engagement.webp" type="image/webp" />
+        <img src="/images/naomi-roe-rules-of-engagement.jpg" width="742" height="1162" alt="Prophetess Naomi Shaffer" fetchpriority="high" />
+      </picture>
+      <div class="gate-card">
+        <p class="eyebrow">Prayer Portal</p>
+        <p class="gate-sub">14 Days of Prophetic Prayer · 5:30 AM Central</p>
+        <p>Enter your name and email to step into the prayer portal. You only need to do this once on this phone or computer.</p>
+        <form id="gate-form" novalidate>
+          <label>First and last name<input name="name" autocomplete="name" required maxlength="120" /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
+          <p class="form-error" id="gate-error" role="alert" hidden></p>
+          <button class="btn" type="submit">Enter the Prayer Portal</button>
+        </form>
+        <p class="fine">By entering, you'll receive Rules of Engagement prayer emails from {ROE.host}. You can unsubscribe at any time. <a href="/privacy/">Privacy Policy</a></p>
+      </div>
     </div>
   </section>
 
@@ -593,13 +605,26 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
   .h-sm { font-size: clamp(28px, 3.4vw, 36px); margin: 8px 0 14px; }
 
   /* Sign in */
-  .gate { min-height: calc(100vh - 160px); display: grid; place-items: center; padding: 56px 20px; }
+  .gate { background: #fbf7f6; padding: 48px 20px 0; overflow: hidden; }
   .gate[hidden] { display: none; }
-  .gate-card { width: 100%; max-width: 520px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 40px 32px; text-align: center; box-shadow: 0 18px 48px rgba(40, 15, 10, .07); }
-  .gate-card h1 { font-size: clamp(34px, 6vw, 44px); margin-top: 10px; }
-  .gate-sub { margin-top: 10px; color: var(--muted); font-size: 15px; }
-  .gate-card .rule { margin-inline: auto; margin-bottom: 22px; }
-  .gate-card form { display: grid; gap: 14px; margin-top: 22px; text-align: left; }
+  .gate-wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "copy photo" "card photo"; column-gap: 24px; align-items: start; }
+  .gate-copy { grid-area: copy; }
+  .gate-photo { grid-area: photo; align-self: end; margin-right: -40px; }
+  .gate-photo img { display: block; width: 100%; height: auto; }
+  .gate-card { grid-area: card; width: 100%; max-width: 520px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 30px; margin: 26px 0 48px; box-shadow: 0 18px 48px rgba(40, 15, 10, .07); }
+  .gate-welcome { font-family: var(--display); font-style: italic; font-size: clamp(24px, 3vw, 32px); color: var(--muted); margin: 0; }
+  .gate-title { font-size: clamp(46px, 7vw, 84px); line-height: .95; text-transform: uppercase; font-weight: 700; letter-spacing: -.01em; margin-top: 4px; }
+  .gate-title span { display: block; color: var(--ink); }
+  .gate-title em { display: block; font-style: normal; background: linear-gradient(180deg, #e9c25a 0%, #c9971f 55%, #a8770f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .gate-orn { display: flex; align-items: center; gap: 10px; color: #c9971f; margin: 18px 0 20px; max-width: 520px; }
+  .gate-orn i { flex: 1; height: 2px; background: linear-gradient(90deg, #e9c25a, #c9971f); }
+  .gate-orn svg { width: 56px; height: 20px; }
+  .gate-subtitle { font-weight: 800; text-transform: uppercase; font-size: clamp(17px, 2vw, 22px); line-height: 1.25; color: var(--ink); max-width: 480px; margin: 0; }
+  .gate-subtitle b { display: block; color: #d0245e; font-size: clamp(48px, 6.5vw, 76px); line-height: 1; letter-spacing: -.02em; }
+  .gate-host { margin: 22px 0 0; display: inline-block; background: #d0245e; color: #fff; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(15px, 1.8vw, 19px); padding: 10px 26px 10px 18px; clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 3% 50%); }
+  .gate-hub { margin: 12px 0 0; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: 14px; color: var(--brown); }
+  .gate-sub { margin: 4px 0 10px; color: var(--muted); font-size: 15px; }
+  .gate-card form { display: grid; gap: 14px; margin-top: 18px; text-align: left; }
   .gate-card .btn { justify-content: center; margin-top: 6px; }
   label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
   input, select, textarea { font: inherit; font-weight: 400; font-size: 16px; color: var(--ink); background: var(--white); border: 1px solid #d9cfd3; border-radius: 10px; padding: 13px 14px; width: 100%; }
@@ -725,7 +750,10 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
     .toolbar-grid, .verses, .cards, .msg-form .two { grid-template-columns: 1fr; }
     .count-grid { gap: 6px; }
     .status-card { padding: 28px 18px; }
-    .gate-card { padding: 32px 22px; }
+    .gate { padding-top: 32px; }
+    .gate-wrap { grid-template-columns: 1fr; grid-template-areas: "copy" "photo" "card"; }
+    .gate-photo { max-width: 380px; margin: 18px auto 0; }
+    .gate-card { padding: 26px 20px; margin: 0 auto 40px; }
     .invite-row { flex-direction: column; }
     .join-btn { width: 100%; justify-content: center; }
     .pm-days li { flex-direction: column; align-items: flex-start; }
