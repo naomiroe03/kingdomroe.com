@@ -147,9 +147,9 @@ async function serveFile(path, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const roe = await handleRoe(request, env, url);
+    const roe = await handleRoe(request, env, url, ctx);
     if (roe) return roe;
     if (url.pathname === '/api/homework') {
       if (request.method !== 'POST') return go(url, PORTAL + '#homework');
