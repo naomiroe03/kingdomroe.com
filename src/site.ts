@@ -97,7 +97,7 @@ export const CHALLENGE = {
 // Anyone can sign in with a name and email. Every sign-in is saved to the list in the back office (kingdomroe.com/back-office).
 export const ROE = {
   name: 'The Rules of Engagement™',
-  host: 'Prophetess Naomi Roe',
+  host: 'Prophetess Naomi Shaffer',
   portal: 'https://kingdomroe.com/rules-of-engagement/',
   prayerLine: 'https://join.freeconferencecall.com/naomi123',
   // The prayer guide PDF in Google Drive (shared so anyone with the link can view it).
