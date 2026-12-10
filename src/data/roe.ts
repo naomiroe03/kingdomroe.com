@@ -13,6 +13,7 @@ export interface PrayerMonth {
   year: number;
   month: number; // 1 = January
   theme: string;
+  subtitle?: string;
   themeScriptures?: string;
   days: PrayerDay[]; // Day 1 (the 14th) to Day 14 (the 27th)
 }
@@ -91,5 +92,13 @@ export const MONTHS: PrayerMonth[] = [
       { title: 'Walking Forgiven & Free', scriptures: 'Micah 7:18-19; Psalm 103:12; 1 John 1:9' },
     ],
   },
-  // December 2026 (Month 4): add the theme and the 14 days here.
+  {
+    // December 2026 (Month 4). Add the 14 daily titles and Scriptures when Naomi sends them.
+    year: 2026,
+    month: 12,
+    theme: 'Healing and Deliverance',
+    subtitle: 'Engaging in Spiritual Warfare Through Prayer',
+    themeScriptures: "Matthew 15:26-28 (deliverance is the children's bread); Isaiah 53:5; Psalm 107:20; Luke 4:18; John 8:36",
+    days: [],
+  },
 ];
