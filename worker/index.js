@@ -2,6 +2,7 @@
 // POST /api/homework   saves uploaded files in KV, then sends the homework to Naomi's Gmail through Zapier.
 // GET  /api/hw-file/:k serves an uploaded file so the Zapier email can attach it.
 // POST /api/discovery  saves Discovery Call answers the same way.
+// POST /api/portal-signin saves a 90-Day portal sign-in (name and email) in KV.
 // POST /api/agreement  saves a signed enrollment agreement and emails Naomi a copy through Zapier.
 // Everything else is the normal static site.
 
@@ -128,6 +129,26 @@ async function handleAgreement(request, env, type = 'agreement') {
   return new Response(JSON.stringify({ saved: true, emailed: ok }), { headers: { 'content-type': 'application/json' } });
 }
 
+// Saves a member portal sign-in (name and email) so Naomi has the list. No email is sent.
+async function handleSignin(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return new Response('Bad request', { status: 400 });
+  }
+  const rec = {
+    type: 'portal-signin',
+    program: clean(body.program, 200),
+    name: clean(body.name, 200),
+    email: clean(body.email, 200).toLowerCase(),
+    signed_in_at: new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' }) + ' Central',
+  };
+  if (!rec.name || !rec.email) return new Response('Missing name or email', { status: 400 });
+  await env.HOMEWORK.put('signin:' + rec.email + ':' + Date.now(), JSON.stringify(rec));
+  return new Response(JSON.stringify({ saved: true }), { headers: { 'content-type': 'application/json' } });
+}
+
 async function serveFile(path, env) {
   const key = decodeURIComponent(path.slice('/api/hw-file/'.length));
   if (!/^[0-9a-f]{32}\//.test(key)) return new Response('Not found', { status: 404 });
@@ -155,6 +176,9 @@ export default {
     }
     if (url.pathname === '/api/discovery' && request.method === 'POST') {
       return handleAgreement(request, env, 'discovery');
+    }
+    if (url.pathname === '/api/portal-signin' && request.method === 'POST') {
+      return handleSignin(request, env);
     }
     if (url.pathname.startsWith('/api/hw-file/') && request.method === 'GET') {
       return serveFile(url.pathname, env);
