@@ -62,18 +62,13 @@ const months = [
 ];
 
 // The offer, in Naomi's words. The eBook cover goes in the empty frame once the book has its new title.
-const offerIncluded = [
-  'Live group coaching on Zoom twice a month',
-  'Learn my Amen to Opt-In™ content attraction strategy',
-  'Learn my 4 P’s Launch Strategy (Pray, Plan, Post, Prosper)',
-  'A hands-on walk-through of my Purpose Birthing Process™ questionnaire, with me',
-  'Access to my full Marketplace Assessment, with your results across 12 areas',
-  'A copy of my digital eBook, Called. Now What?',
+const coachingOffer = [
+  'Starts Tuesday, January 12, 2027, at 6:00 PM Central, and runs 90 days',
+  'Monthly teaching and labs on Zoom',
+  'Access to your full Marketplace Assessment',
+  'A copy of your digital eBook, Called. Now What?',
   'A private group chat with like-minded women',
-  'Hands-on coaching with me: ask your questions in the group daily',
-  '7-Day Mindset Reset and 21 days of prayer and Scripture',
-  'Guidance on the tools: Flodesk, Metricool, Zoom, Stripe and Canva',
-  'Homework and weekly submissions to keep you moving',
+  'Hands-on coaching with me, with questions welcome daily in the group',
 ];
 
 const ebook = [
@@ -81,22 +76,6 @@ const ebook = [
   ['Chapter 2', 'Purpose', 'Who you serve and what you solve', ['Purpose Birthing worksheet']],
   ['Chapter 3', 'Build Your Offer', '', ['Establish your digital business infrastructure', 'Establish your business goals and operating rhythm', 'Build your signature coaching program', 'Learn the legal things you need to put in place']],
   ['Chapter 4', 'Launch Your Offer', '', ['Learn my Amen to Opt-In™ content strategy', 'Learn my 4 P’s Launch Strategy: Pray, Plan, Post and Prosper', 'Faith-Performing Actions: how you implement']],
-];
-
-const walkAway = [
-  'Your Marketplace Assessment results',
-  'A clear niche and the story behind it',
-  'A named, priced offer (a 3 to 6 week coaching program)',
-  'A bank of 50+ pieces of content and a posting rhythm that attracts the right audience',
-  'An email workflow and the tools to run it',
-  'A launch plan and a live 14-day launch campaign',
-  'The coaching business basics: scope of work, terms, refund policy and disclaimers',
-];
-
-const your90 = [
-  ['Month 1', 'Foundation', 'Take the assessment, walk through the Purpose Birthing questionnaire, find your niche, reset your mindset and publish your first post.'],
-  ['Month 2', 'Getting Clear', 'Learn Amen to Opt-In™, choose your platforms, read your analytics and build your content bank.'],
-  ['Month 3', 'Launch', 'Learn to sell through content, lives and conversations. Build and price your program, then run the 4 P’s Launch Campaign.'],
 ];
 
 const forYou = [
@@ -178,35 +157,39 @@ const notFor = [
   <section class="band offer" id="offer">
     <div class="wrap">
       <div class="section-head center">
-        <p class="eyebrow">{A.name}</p>
+        <p class="eyebrow">The promise</p>
         <h2>Go From Called to Launched in 90 Days.</h2>
         <hr class="rule" />
-        <p class="narrow-copy offer-intro">A guided, live cohort for Christian women who want to turn what they know into a coaching offer and put it in front of the right people. In three months, you’ll discover your purpose, get clear on your niche, build your offer and run a launch campaign to sell it.</p>
+        <p class="narrow-copy offer-intro">Walk away with a niche, an offer, a content plan and a live launch campaign.</p>
       </div>
 
-      <div class="offer-grid">
-        <picture class="book-cover">
-          <source srcset="/images/called-now-what-ebook.webp" type="image/webp" />
-          <img src="/images/called-now-what-ebook.jpg" width="900" height="1200" loading="lazy" alt="The Called. Now What? eBook by Naomi Shaffer on a tablet: For Christian Coaches Called to the Online Space." />
-        </picture>
-        <div class="offer-card">
-          <h3>What’s Included</h3>
-          <ul class="checks">{offerIncluded.map((n) => <li>{n}</li>)}</ul>
-        </div>
+      <div class="offer-card solo">
+        <p class="eyebrow">{A.name}</p>
+        <h3>The Coaching Offer</h3>
+        <ul class="checks">{coachingOffer.map((n) => <li>{n}</li>)}</ul>
       </div>
 
       <div class="ebook">
         <p class="eyebrow center">Inside the eBook</p>
-        <p class="narrow-copy center ebook-blurb">This book is for Christians who are launching into the online space. It teaches you the foundational things you need to become a successful online coach and create offers people want to buy.</p>
-        <div class="chapters">
-          {ebook.map(([n, t, sub, items]) => (
-            <div class="chapter">
-              <p class="num">{n}</p>
-              <h4>{t}</h4>
-              {sub && <p class="ch-sub">{sub}</p>}
-              <ul>{(items as string[]).map((i) => <li>{i}</li>)}</ul>
+        <div class="ebook-top">
+          <picture class="book-cover">
+            <source srcset="/images/called-now-what-ebook.webp" type="image/webp" />
+            <img src="/images/called-now-what-ebook.jpg" width="900" height="1200" loading="lazy" alt="The Called. Now What? eBook by Naomi Shaffer on a tablet: For Christian Coaches Called to the Online Space." />
+          </picture>
+          <div class="ebook-side">
+            <h3>Called. Now What?</h3>
+            <p class="ebook-blurb">This book is for Christians who are launching into the online space. It teaches you the foundational things you need to become a successful online coach and create offers people want to buy.</p>
+            <div class="chapters">
+              {ebook.map(([n, t, sub, items]) => (
+                <div class="chapter">
+                  <p class="num">{n}</p>
+                  <h4>{t}</h4>
+                  {sub && <p class="ch-sub">{sub}</p>}
+                  <ul>{(items as string[]).map((i) => <li>{i}</li>)}</ul>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
         <div class="glossary">
           <p class="num">Glossary in the back</p>
@@ -214,24 +197,10 @@ const notFor = [
         </div>
       </div>
 
-      <div class="offer-card walk">
-        <h3>What You’ll Walk Away With</h3>
-        <ul class="checks two">{walkAway.map((n) => <li>{n}</li>)}</ul>
-      </div>
-
-      <h3 class="offer-sub">Your 90 Days</h3>
-      <div class="months">
-        {your90.map(([m, t, d]) => (
-          <div class="month"><p class="num">{m}</p><h3>{t}</h3><p>{d}</p></div>
-        ))}
-      </div>
-
-      <h3 class="offer-sub">How It Works</h3>
-      <p class="narrow-copy center how-text">We’ll meet live on Zoom twice a month. Each week, you’ll have group support in our private Telegram group while you work on your assignments for the month and build out your launch strategy to launch your offer.</p>
-
       <div class="details">
         <h3>The Details</h3>
-        <p><strong>Starts:</strong> Tuesday, January 12, 2027, at 6:00 PM Central</p>
+        <p class="spots">Only 12 spots to fill.</p>
+        <p><strong>Starts:</strong> Tuesday, January 12, 2027, at 6:00 PM Central, and runs 90 days</p>
         <p><strong>Investment:</strong> {A.price} (regularly {A.originalPrice}). Pay in full, or pay monthly with a $97 deposit and three payments of $300.</p>
         <p><strong>Enrollment closes:</strong> {A.enrollmentCloses}</p>
         <a class="btn" href="/accelerated-launch/enroll/">Join the Cohort <Fragment set:html={arrow} /></a>
@@ -353,14 +322,18 @@ const notFor = [
   .month .num { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--pink-deep); }
   .month h3 { font-family: var(--display); font-size: 30px; }
   .offer-intro { margin-top: 20px; font-size: 19px; }
-  .offer-grid { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: start; max-width: 1040px; margin: 0 auto; }
   .book-cover img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 14px 44px rgba(40, 15, 10, .18); }
   .offer-card { background: #fff; border-radius: var(--radius); padding: 36px 40px; display: grid; gap: 22px; align-content: start; box-shadow: 0 10px 30px rgba(40, 15, 10, .06); }
   .offer-card h3, .details h3 { font-family: var(--display); font-size: clamp(26px, 3vw, 32px); }
-  .offer-card.walk { max-width: 1040px; margin: 40px auto 0; }
-  .ebook { max-width: 1040px; margin: 56px auto 0; display: grid; gap: 20px; }
+  .offer-card.solo { max-width: 760px; margin: 0 auto; }
+  .offer-card.solo .eyebrow { margin-bottom: -12px; }
+  .ebook { max-width: 1080px; margin: 72px auto 0; display: grid; gap: 24px; }
+  .ebook-top { display: grid; grid-template-columns: 340px 1fr; gap: 44px; align-items: start; }
+  .ebook-side { display: grid; gap: 16px; }
+  .ebook-side h3 { font-family: var(--display); font-size: clamp(30px, 3.6vw, 40px); }
+  .spots { font-weight: 700; color: var(--pink-deep); font-size: 18px; }
   .ebook-blurb { font-size: 19px; }
-  .chapters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 8px; }
+  .chapters { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 8px; }
   .chapter { background: #fff; border-radius: var(--radius); border-top: 3px solid var(--pink); padding: 24px 22px; display: grid; gap: 6px; align-content: start; box-shadow: 0 10px 30px rgba(40, 15, 10, .06); }
   .chapter .num, .glossary .num { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--pink-deep); }
   .chapter h4 { font-family: var(--display); font-size: 26px; line-height: 1.15; }
@@ -369,19 +342,15 @@ const notFor = [
   .ch-sub { font-style: italic; color: var(--pink-deep); }
   .chapter ul { margin: 10px 0 0 !important; padding-left: 18px; display: grid; gap: 8px; font-size: 15px; }
   .glossary { background: #fff; border: 1px dashed var(--pink-line); border-radius: var(--radius); padding: 20px 24px; text-align: center; display: grid; gap: 6px; }
-  .checks.two { grid-template-columns: 1fr 1fr; column-gap: 40px; }
-  .offer-sub { font-family: var(--display); font-size: clamp(28px, 3.4vw, 38px); text-align: center; margin: 72px 0 32px; }
-  .how-text { font-size: 19px; }
   .details { max-width: 720px; margin: 72px auto 0; background: #fff; border-radius: var(--radius); padding: 40px; display: grid; gap: 12px; text-align: center; justify-items: center; box-shadow: 0 10px 30px rgba(40, 15, 10, .06); }
   .details .btn { margin-top: 12px; }
   .details .fine { margin-top: 8px; }
   @media (max-width: 900px) {
-    .offer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .ebook-top { grid-template-columns: 1fr; gap: 28px; }
     .book-cover { max-width: 320px; width: 100%; margin-inline: auto; }
-    .offer-card { padding: 28px 22px; }
-    .checks.two { grid-template-columns: 1fr; }
     .chapters { grid-template-columns: 1fr; }
-    .details { padding: 32px 22px; }
+    .offer-card { padding: 28px 22px; }
+      .details { padding: 32px 22px; }
   }
   .checks, .crosses { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; font-size: 18px; }
   .checks li, .crosses li { padding-left: 34px; position: relative; }
