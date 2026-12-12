@@ -6,6 +6,8 @@
 import Base from '../layouts/Base.astro';
 import Mockup from '../components/Mockup.astro';
 import { CHALLENGE, QUIZ_UNLOCKED_URL, EMAIL } from '../site';
+// The portal closes on its own at this time (Central). After that, members only see the closed message.
+const CLOSES = '2026-12-11T12:00:00-06:00';
 
 const nichePrompt = `You are a Christian business coach who helps women of faith turn their gifts, expertise and life experience into a clear coaching niche.
 
@@ -431,8 +433,25 @@ const HELD: number[] = [];
   noindex
   focused
 >
+  <section class="band closed-band" id="portal-closed" hidden>
+    <div class="wrap narrow center">
+      <p class="eyebrow">The 8-Day Purposeful Content Shift™</p>
+      <h1>This Portal Is Now Closed</h1>
+      <hr class="rule" />
+      <p class="lede">Thank you, woman of God, for showing up for these eight days. You shifted, and I am so proud of you.</p>
+      <p>The portal closed on Friday, December 11, at 12:00 noon Central. Your class replays are on their way to your email.</p>
+      <p>Ready to turn your content into paying clients? Join me for the 90-Day Accelerated Launch Cohort, starting January 12.</p>
+      <p><a class="btn" href="/accelerated-launch/">See the 90-Day Cohort</a></p>
+      <p class="tip">Questions? Email me at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+    </div>
+  </section>
+
   <section class="band portal-head">
     <div class="wrap narrow">
+      <div class="close-note" id="close-note">
+        <p class="due-t">This portal closes Friday, December 11, at 12:00 noon Central</p>
+        <p>Please save or download anything you need before then: your prompts, your notes and your homework. After 12:00 noon, this portal will no longer be available.</p>
+      </div>
       <p class="eyebrow">Participant portal</p>
       <h1>Welcome to The 8-Day Purposeful Content Shift™</h1>
       <hr class="rule" />
@@ -689,6 +708,13 @@ const HELD: number[] = [];
   </section>
 </Base>
 
+<script is:inline define:vars={{ CLOSES }}>
+  // After closing time, hide everything except the closed message.
+  if (new Date() >= new Date(CLOSES)) {
+    document.querySelectorAll('main > section, body > section').forEach(function (el) { el.hidden = el.id !== 'portal-closed'; });
+    var c = document.getElementById('portal-closed'); if (c) c.hidden = false;
+  }
+</script>
 <script is:inline>
   (function () {
     var KEY = 'kr-8day-done';
@@ -912,6 +938,11 @@ const HELD: number[] = [];
 </script>
 
 <style>
+  .closed-band { min-height: 60vh; }
+  .closed-band .center, .closed-band { text-align: center; }
+  .close-note { margin: 0 0 22px; padding: 18px 20px; border-radius: 14px; background: var(--brown); color: #f7e8ef; }
+  .close-note p { margin: 4px 0; }
+  .close-note .due-t { color: #f2a9cf; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 14px; }
   .narrow { max-width: 780px; }
   .countdown { background: var(--brown); color: #f5e9ee; border-radius: var(--radius); padding: 26px 22px; text-align: center; display: grid; gap: 12px; }
   .cd-label { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #f2a9cf; }
