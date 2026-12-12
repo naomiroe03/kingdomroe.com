@@ -13,6 +13,10 @@
 
 export const AL_PORTAL = '/90-day-portal-a7c3e19d/';
 const SIGNIN_PAGE = '/90-day-signin-a7c3e19d/';
+// Naomi's master login. This address sits inside the back office, behind the Cloudflare Access lock.
+// It signs her in as the owner and opens the portal with every month unlocked.
+const OWNER_OPEN = '/back-office-83a89f18/open-90-day-portal';
+const OWNER = 'owner@kingdomroe.com';
 const COOKIE = 'kr90';
 const MAX_AGE = 60 * 60 * 24 * 365; // one year
 
@@ -147,6 +151,13 @@ async function signin(request, env) {
 
 async function gate(request, env, url) {
   const email = await readCookie(request, env);
+  if (email === OWNER) {
+    const res = await env.ASSETS.fetch(request);
+    const out = new Response(res.body, res);
+    out.headers.set('cache-control', 'private, no-store');
+    out.headers.set('x-robots-tag', 'noindex');
+    return out;
+  }
   if (email) {
     const s = await status(env, email);
     if (s.paid && s.signed) {
@@ -172,6 +183,11 @@ export async function handleAccelerated(request, env, url, hook) {
   if (p === '/api/al/signin' && request.method === 'POST') return signin(request, env);
   if (p === '/api/al/signout') {
     return new Response(null, { status: 303, headers: { location: AL_PORTAL, 'set-cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
+  }
+  if (p === OWNER_OPEN || p === OWNER_OPEN + '/') {
+    // Cloudflare Access adds this header after Naomi logs in. No header, no master login.
+    if (!request.headers.get('cf-access-jwt-assertion')) return new Response('Forbidden', { status: 403 });
+    return new Response(null, { status: 303, headers: { location: AL_PORTAL + '?preview=all', 'cache-control': 'no-store', 'set-cookie': await makeCookie(env, OWNER) } });
   }
   if (p === AL_PORTAL.slice(0, -1) || p.startsWith(AL_PORTAL)) return gate(request, env, url);
   return null;
