@@ -1,0 +1,78 @@
+---
+// Coaching Revenue Projection calculator. A tool Naomi gives her clients.
+// Private: not linked on the public website, hidden from search. Linked from the back office and the 90-Day portal.
+// Everything is worked out on her own phone or computer. Nothing is sent or saved anywhere.
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="My Coaching Revenue Projection | Kingdom Roe"
+  description="A simple calculator for projecting your coaching revenue."
+  noindex
+  focused
+>
+  <section class="band calc-band">
+    <div class="wrap narrow">
+      <p class="eyebrow">Kingdom Roe Coaching &amp; Consulting</p>
+      <h1>My Coaching Revenue Projection</h1>
+      <hr class="rule" />
+      <p class="lede">Enter the price of your offer and how many paying clients you want to serve. Then see what your offer could bring in.</p>
+
+      <form class="calc" id="calc" onsubmit="return false">
+        <label>Price per client
+          <span class="money"><b>$</b><input id="price" inputmode="decimal" value="3,000" autocomplete="off" /></span>
+        </label>
+        <label>Paying clients
+          <input id="clients" inputmode="numeric" value="11" autocomplete="off" />
+        </label>
+        <div class="result" aria-live="polite">
+          <p class="r-label">Potential gross revenue</p>
+          <p class="r-num" id="total">$33,000</p>
+          <p class="r-math" id="math">$3,000 × 11 paying clients</p>
+        </div>
+      </form>
+
+      <div class="next">
+        <h2>What this number means for you</h2>
+        <p>This is your <b>gross</b> revenue: the total before fees, taxes and business expenses. Use it to set a goal, then work backward. How many conversations, posts and invitations will it take to welcome each of those clients?</p>
+      </div>
+
+      <p class="disclaimer">This calculator is a planning tool, not a promise of income. Your results depend on your offer, your work and your season. Kingdom Roe Coaching &amp; Consulting, Naomi Roe LLC and Naomi Shaffer do not guarantee any income or results.</p>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (function () {
+    var price = document.getElementById('price'), clients = document.getElementById('clients');
+    var total = document.getElementById('total'), math = document.getElementById('math');
+    function num(v) { var n = parseFloat(String(v).replace(/[^0-9.]/g, '')); return isFinite(n) ? n : 0; }
+    function money(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+    function run() {
+      var p = num(price.value), c = Math.floor(num(clients.value));
+      total.textContent = money(p * c);
+      math.textContent = money(p) + ' × ' + c + (c === 1 ? ' paying client' : ' paying clients');
+    }
+    price.addEventListener('input', run);
+    clients.addEventListener('input', run);
+    price.addEventListener('blur', function () { var p = num(price.value); price.value = p ? p.toLocaleString('en-US', { maximumFractionDigits: 2 }) : ''; });
+    run();
+  })();
+</script>
+
+<style>
+  .calc-band { min-height: 70vh; }
+  .calc { display: grid; gap: 18px; margin: 28px 0; padding: 28px; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); }
+  .calc label { display: grid; gap: 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .calc input { font: 500 22px/1.4 var(--sans); padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); color: var(--ink); width: 100%; }
+  .calc input:focus { outline: 2px solid var(--pink); outline-offset: 1px; }
+  .money { position: relative; display: block; }
+  .money b { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font: 500 22px var(--sans); color: var(--muted); }
+  .money input { padding-left: 34px; }
+  .result { margin-top: 6px; padding: 24px; border-radius: 14px; background: var(--brown); color: #f7e8ef; text-align: center; }
+  .r-label { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #f2a9cf; }
+  .r-num { margin: 6px 0; font-family: var(--display); font-size: clamp(48px, 9vw, 72px); line-height: 1; color: #fff; }
+  .r-math { margin: 0; font-size: 15px; color: #e6cdd8; }
+  .next { padding: 24px; border-radius: 14px; background: var(--pink-faint); border: 1px solid var(--pink-line); }
+  .next h2 { font-family: var(--display); font-size: 28px; margin: 0 0 8px; }
+  .disclaimer { margin-top: 22px; font-size: 13px; color: var(--muted); }
+</style>
