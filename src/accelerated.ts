@@ -24,15 +24,14 @@ export const LINKS = {
 // They live in Naomi's Drive folder "90-Day Cohort Worksheets (Called. Now What?)".
 const doc = (id: string) => `https://docs.google.com/document/d/${id}/copy`;
 export const WORKSHEETS = {
-  identity: { label: 'Workbook Section 1: Your Spiritual and Marketplace Identity (Chapter 1)', href: doc('1t7Yw4Iyc-G7iiaVoBlQV0F59mWBRj97dD_8l-C49FCk') },
-  mindset: { label: 'Workbook Section 2: Prayer, Consecration and the Mindset Reset (Chapter 2)', href: doc('1g3FAocIdtpIGVg5OYvo7P0ocT_s7plv1SJZD3gyb414') },
-  purpose: { label: 'Workbook Section 3: Purpose Birthing (Chapter 3)', href: doc('1_TDMgbOIvULHBWHfJCNtbW46rnyPz9-kKT3g7tcOkyg') },
-  infrastructure: { label: 'Workbook Section 8: Digital Business Infrastructure Checklist (Chapter 8)', href: doc('1oyLmfwM1QvAAt7waq2rFn3ktU2JuDBJSNO7a5Bj99zA') },
-  rhythm: { label: 'Workbook Section 4: Goals, Value Pricing and Your Operating Rhythm (Chapter 4)', href: doc('1FNb-1GjRLQXPWI4aMN-VFugbk5S15ws4I2F2-qSJpHE') },
-  program: { label: 'Workbook Section 5: Your Signature Coaching Program (Chapter 5)', href: doc('1BE0nLVrht0dtI3YQvm3dg_oODsGBiCihubL5EDnrvqY') },
-  protection: { label: 'Workbook Section 8: Business Protection Checklist (Chapter 8)', href: doc('1rV6NQYWoPwt88VHKrvYmg8Q4l_ZGqUyj38zcEaaucac') },
-  content: { label: 'Workbook Section 6: Amen to Opt-In™ (Chapter 6)', href: doc('1j-FPqgR9sKLpd2gJ8Yiu5K93PDOg3uXXwqMIb9JaXo0') },
-  launch: { label: 'Workbook Section 7: Launching Your Offer with the 4 P’s (Chapter 7)', href: doc('1tUAcatguiXhaWYEQn6ETdOc1jNjEMnSm9DCXJv5srHk') },
+  identity: { label: 'Workbook Section 1: Your Spiritual and Marketplace Identity (Chapter 1)', href: doc('1G96NdqKaPdM0ZimeSn7oSeBKc9Y4jSAoFpCrM2S4gM0') },
+  mindset: { label: 'Workbook Section 2: Prayer, Consecration and the Mindset Reset (Chapter 2)', href: doc('17_wiD61Cah0a-Xo983VuDPg1paZ5jm0SZMl7VPXkLsY') },
+  purpose: { label: 'Workbook Section 3: Purpose Birthing (Chapter 3)', href: doc('1HYRUkqKKzVJhwWFmB5UqVvaD9tm6U8ePJLOtFhwwgFQ') },
+  infrastructure: { label: 'Workbook Section 8: Establishing and Protecting Your Business (Chapter 8)', href: doc('1SleEh15gj9bxFqfd9or7k2JlvTOngNENAsRDHnSt5zU') },
+  rhythm: { label: 'Workbook Section 4: Goals, Value Pricing and Your Operating Rhythm (Chapter 4)', href: doc('1V08FU2zIfKnpNem_g601nwbq8NuneZlk6duNv671D3Q') },
+  program: { label: 'Workbook Section 5: Your Signature Coaching Program (Chapter 5)', href: doc('13ZNDWfAPu_kIuMAqU2G59Pnd9v03N4WgU3LDKkhUsKM') },
+  content: { label: 'Workbook Section 6: Amen to Opt-In™ (Chapter 6)', href: doc('1_YcY1dLdTDEYVxAZehbrQODH4BuQMD_vsFJkGrbKYNE') },
+  launch: { label: 'Workbook Section 7: Launching Your Offer (Chapter 7)', href: doc('19790UqpV0BJN2Nhn82Ge2-MdmNjrcXxBU8W0hJv1EyY') },
   review: { label: 'Bonus: Implementation Review and Accountability Tracker', href: doc('1z0AH0L4kU78TLQ94j-mfpfE9cse2k97w_KFD5cxyo_c') },
 };
 const W = WORKSHEETS;
@@ -136,7 +135,7 @@ export const MODULES: Module[] = [
       { week: 'Week of March 2', actions: ['Finish Workbook Section 6', 'Post consistently using your content pillars', 'Create your free gift'] },
     ],
     walk: 'Your offer, your price, your business basics and your content plan.',
-    resources: [W.rhythm, { label: 'Coaching Revenue Potential Calculator', href: '/revenue-calculator-c41b7e2a/' }, W.program, W.infrastructure, W.protection, W.content],
+    resources: [W.rhythm, { label: 'Coaching Revenue Potential Calculator', href: '/revenue-calculator-c41b7e2a/' }, W.program, W.infrastructure, W.content],
   },
   {
     n: 3, phase: 'Month 3', title: 'Launch',
