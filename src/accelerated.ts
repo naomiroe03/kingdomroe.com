@@ -16,7 +16,7 @@ export const LINKS = {
   zoom: '',
   telegram: '',
   welcomeVideo: '', // YouTube, Vimeo or Loom link for the welcome and instructions video
-  ebook: '', // Called. Now What? eBook (PDF)
+  ebook: 'https://docs.google.com/document/d/1kiH5au3k-3aoen9ZGWwXeK_lInQsFpt2uZvujVgBtr0/copy', // Called. Now What? fillable eBook (Google Doc, makes her own copy)
   assessment: '', // Marketplace Assessment
 };
 
