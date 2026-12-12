@@ -36,6 +36,7 @@ const SIGNED_BY_NAOMI = 'December 12, 2026';
         <label><input type="radio" name="plan" value="full" /> Pay in Full</label>
         <label><input type="radio" name="plan" value="monthly" /> Pay Monthly (enrolled by January 5)</label>
         <label><input type="radio" name="plan" value="january" /> Pay Monthly (enrolled January 6 to 10)</label>
+        <label hidden><input type="radio" name="plan" value="scholarship" /> Scholarship</label>
       </div>
       {Object.entries(PLANS).map(([key, p]) => (
         <table class="sched" data-plan={key} hidden>
@@ -46,7 +47,7 @@ const SIGNED_BY_NAOMI = 'December 12, 2026';
           </tbody>
         </table>
       ))}
-      <p class="small">This program is not pay-as-you-go. On the monthly plan, your remaining payments are still due even if you stop early, except as the refund policy below allows.</p>
+      <p class="small" id="paynote">This program is not pay-as-you-go. On the monthly plan, your remaining payments are still due even if you stop early, except as the refund policy below allows.</p>
 
       <h2 class="k">The promise</h2>
       <p class="promise">{PROMISE}</p>
@@ -119,7 +120,7 @@ const SIGNED_BY_NAOMI = 'December 12, 2026';
   </section>
 </Base>
 
-<script is:inline define:vars={{ TERMS_VERSION, PLAN_LABELS: { full: 'Pay in Full ($997)', monthly: 'Pay Monthly ($97 deposit, then $325 in January, February and March)', january: 'Pay Monthly ($422 at enrollment, then $325 in February and March)' } }}>
+<script is:inline define:vars={{ TERMS_VERSION, PLAN_LABELS: { full: 'Pay in Full ($997)', monthly: 'Pay Monthly ($97 deposit, then $325 in January, February and March)', january: 'Pay Monthly ($422 at enrollment, then $325 in February and March)', scholarship: 'Scholarship (no payment due)' } }}>
   (function () {
     var q = new URLSearchParams(location.search);
     var form = document.getElementById('sign');
@@ -132,6 +133,11 @@ const SIGNED_BY_NAOMI = 'December 12, 2026';
     // Payment schedule for the plan she chose.
     var plan = q.get('plan');
     if (!PLAN_LABELS[plan]) plan = 'full';
+    if (plan === 'scholarship') {
+      document.getElementById('plan-pick').hidden = true;
+      document.getElementById('paynote').hidden = true;
+      document.getElementById('rate').textContent = 'Scholarship: no payment due';
+    }
     function showPlan(p) {
       plan = p;
       document.querySelectorAll('.sched[data-plan]').forEach(function (t) { t.hidden = t.dataset.plan !== p; });
@@ -190,6 +196,7 @@ const SIGNED_BY_NAOMI = 'December 12, 2026';
   .plan-pick { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
   .plan-pick label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
   .plan-pick input { accent-color: var(--pink); }
+  .plan-pick label[hidden] { display: none; }
   .sched { border-collapse: collapse; width: 100%; max-width: 560px; font-size: 15px; }
   .sched th { background: #111; color: #fff; text-align: left; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 10px 12px; }
   .sched td { border: 1px solid #222; padding: 10px 12px; vertical-align: top; }
