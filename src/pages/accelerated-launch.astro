@@ -55,20 +55,48 @@ const changes = [
   { word: 'Breakthrough', shots: ['t-3hours', 't-73', 't-gold'], text: 'Instead of posting inspiration and collecting hearts that are really just amens, you start attracting people who desire what you have to say. <strong>“I want what you have.”</strong>' },
 ];
 
-const fourPs = [
-  ['Month 1', 'Pray', 'Every launch starts on your knees. We seek God for the offer, the people and the timing, so you build what He told you to build.'],
-  ['Month 2', 'Plan', 'Map your offer, your content and your launch dates, so you know exactly what to post and when to invite.'],
-  ['Month 2', 'Post', 'Show up with content that attracts your ideal client, answers her questions and leads her to your offer.'],
-  ['Month 3', 'Prosper', 'Open the doors, invite her in, follow up with confidence and welcome your first paying clients.'],
+const months = [
+  ['Month 1', 'Foundation', 'Know who you are, what you offer and who it’s for. You’ll take my Marketplace Assessment and align your mindset for wealth.'],
+  ['Month 2', 'Client Attraction', 'Get clear on your client attraction and learn how to create content that attracts the right people.'],
+  ['Month 3', 'Launch', 'Launch your offer with confidence and learn a sales strategy that connects you with the right people.'],
 ];
 
-// What's included. The eBook cover goes in the empty frame once the book has its new title.
-const included = [
-  ['eBook', 'Your step-by-step guide to building and launching your offer.'],
-  ['Private Group Cohort', 'Live group coaching on Zoom, where we build together.'],
-  ['Private Group Chat', 'Daily access to me in our private group chat, so you’re never figuring it out alone.'],
-  ['Worksheets', 'Worksheets for every step, so you walk away with your work done.'],
-  ['Hands-On Support', 'I’ll review your offer and your content and help you every step of the way.'],
+// The offer, in Naomi's words. The eBook cover goes in the empty frame once the book has its new title.
+const offerIncluded = [
+  'Live weekly teaching and hands-on labs on Zoom',
+  'Learn my Amen to Opt-In™ content attraction strategy',
+  'Learn my 4 P’s Launch Strategy (Pray, Plan, Post, Prosper)',
+  'A hands-on walk-through of my Purpose Birthing Process™ questionnaire, with me',
+  'Access to my full Marketplace Assessment, with your results across 12 areas',
+  'A copy of my digital eBook',
+  'A private group chat with like-minded women',
+  'Hands-on coaching with me: ask your questions in the group daily',
+  '7-Day Mindset Reset and 21 days of prayer and Scripture',
+  'Guidance on the tools: Flodesk, Metricool, Zoom, Stripe and Canva',
+  'Homework and weekly submissions to keep you moving',
+];
+
+const walkAway = [
+  'Your Marketplace Assessment results',
+  'A clear niche and the story behind it',
+  'A named, priced offer (a 3 to 6 week coaching program)',
+  'A bank of 50+ pieces of content and a posting rhythm that attracts the right audience',
+  'An email workflow and the tools to run it',
+  'A launch plan and a live 14-day launch campaign',
+  'The coaching business basics: scope of work, terms, refund policy and disclaimers',
+];
+
+const your90 = [
+  ['Month 1', 'Foundation', 'Take the assessment, walk through the Purpose Birthing questionnaire, find your niche, reset your mindset and publish your first post.'],
+  ['Month 2', 'Getting Clear', 'Learn Amen to Opt-In™, choose your platforms, read your analytics and build your content bank.'],
+  ['Month 3', 'Launch', 'Learn to sell through content, lives and conversations. Build and price your program, then run the 4 P’s Launch Campaign.'],
+];
+
+const weeks = [
+  ['Week 1', 'Teach', 'Live'],
+  ['Week 2', 'Lab', 'Live'],
+  ['Week 3', 'Troubleshoot', 'In the group chat'],
+  ['Week 4', 'Test', 'Submit your work and results'],
 ];
 
 const forYou = [
@@ -130,37 +158,67 @@ const notFor = [
     </div>
   </section>
 
-  <!-- The 90 days: the 4 P's -->
+  <!-- The 90 days -->
   <section class="band white">
     <div class="wrap">
       <div class="section-head center">
-        <p class="eyebrow">My 4 P’s Launch Strategy</p>
-        <h2>It Only Takes 3 Months to Build Your Offer, Attract the Right Clients and Launch Your Program.</h2>
+        <p class="eyebrow">What we’ll do together</p>
+        <h2>Three Months. One Strategically Launched Coaching Program That Attracts Clients and Generates Income.</h2>
         <hr class="rule" />
       </div>
-      <div class="months ps">
-        {fourPs.map(([m, t, d]) => (
+      <div class="months">
+        {months.map(([m, t, d]) => (
           <div class="month"><p class="num">{m}</p><h3>{t}</h3><p>{d}</p></div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- What's included -->
-  <section class="band">
+  <!-- The offer -->
+  <section class="band offer" id="offer">
     <div class="wrap">
       <div class="section-head center">
-        <p class="eyebrow">Everything you get</p>
-        <h2>What’s Included</h2>
+        <p class="eyebrow">{A.name}</p>
+        <h2>Go From Called to Launched in 90 Days.</h2>
         <hr class="rule" />
+        <p class="narrow-copy offer-intro">A guided, live cohort for Christian women who want to turn what they know into a coaching offer and put it in front of the right people. In three months, you’ll discover your purpose, get clear on your niche, build your offer and run a launch campaign to sell it.</p>
       </div>
-      <div class="incl">
+
+      <div class="offer-grid">
         <div class="book-slot" aria-label="eBook cover coming soon"><span>eBook cover<br />coming soon</span></div>
-        <ul class="incl-list">
-          {included.map(([t, d]) => (
-            <li><h3>{t}</h3><p>{d}</p></li>
-          ))}
-        </ul>
+        <div class="offer-card">
+          <h3>What’s Included</h3>
+          <ul class="checks">{offerIncluded.map((n) => <li>{n}</li>)}</ul>
+        </div>
+      </div>
+
+      <div class="offer-card walk">
+        <h3>What You’ll Walk Away With</h3>
+        <ul class="checks two">{walkAway.map((n) => <li>{n}</li>)}</ul>
+      </div>
+
+      <h3 class="offer-sub">Your 90 Days</h3>
+      <div class="months">
+        {your90.map(([m, t, d]) => (
+          <div class="month"><p class="num">{m}</p><h3>{t}</h3><p>{d}</p></div>
+        ))}
+      </div>
+
+      <h3 class="offer-sub">How It Works</h3>
+      <p class="center how-note">Every month follows the same rhythm.</p>
+      <div class="weeks">
+        {weeks.map(([w, t, d]) => (
+          <div class="week"><p class="num">{w}</p><h4>{t}</h4><p>{d}</p></div>
+        ))}
+      </div>
+
+      <div class="details">
+        <h3>The Details</h3>
+        <p><strong>Starts:</strong> Tuesday, January 12, 2027, at 6:00 PM Central</p>
+        <p><strong>Investment:</strong> {A.price} (regularly {A.originalPrice}). Pay in full, or pay monthly with a $97 deposit and three payments of $300.</p>
+        <p><strong>Enrollment closes:</strong> {A.enrollmentCloses}</p>
+        <a class="btn" href="/accelerated-launch/enroll/">Join the Cohort <Fragment set:html={arrow} /></a>
+        <p class="fine">Results vary. Income and client results aren’t guaranteed. They depend on your effort, consistency and circumstances.</p>
       </div>
     </div>
   </section>
@@ -277,13 +335,30 @@ const notFor = [
   .month { border-top: 2px solid var(--pink-line); padding-top: 22px; display: grid; gap: 8px; align-content: start; }
   .month .num { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--pink-deep); }
   .month h3 { font-family: var(--display); font-size: 30px; }
-  .months.ps { grid-template-columns: repeat(4, 1fr); }
-  .incl { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: center; max-width: 980px; margin-inline: auto; }
-  .book-slot { aspect-ratio: 2 / 3; border: 2px dashed var(--pink-line); border-radius: var(--radius); display: grid; place-items: center; text-align: center; color: var(--pink-deep); font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; background: rgba(255,255,255,.5); }
-  .incl-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
-  .incl-list li { border-top: 2px solid var(--pink-line); padding-top: 16px; }
-  .incl-list h3 { font-family: var(--display); font-size: 26px; margin-bottom: 4px; }
-  @media (max-width: 960px) { .months.ps { grid-template-columns: 1fr 1fr; } .incl { grid-template-columns: 1fr; } .book-slot { max-width: 260px; margin-inline: auto; width: 100%; } }
+  .offer-intro { margin-top: 20px; font-size: 19px; }
+  .offer-grid { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: start; max-width: 1040px; margin: 0 auto; }
+  .book-slot { aspect-ratio: 2 / 3; border: 2px dashed var(--pink-line); border-radius: var(--radius); display: grid; place-items: center; text-align: center; color: var(--pink-deep); font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; background: rgba(255,255,255,.6); }
+  .offer-card { background: #fff; border-radius: var(--radius); padding: 36px 40px; display: grid; gap: 22px; align-content: start; box-shadow: 0 10px 30px rgba(40, 15, 10, .06); }
+  .offer-card h3, .details h3 { font-family: var(--display); font-size: clamp(26px, 3vw, 32px); }
+  .offer-card.walk { max-width: 1040px; margin: 40px auto 0; }
+  .checks.two { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .offer-sub { font-family: var(--display); font-size: clamp(28px, 3.4vw, 38px); text-align: center; margin: 72px 0 32px; }
+  .how-note { margin: -20px 0 28px; }
+  .weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .week { background: #fff; border-radius: var(--radius); padding: 24px; display: grid; gap: 6px; text-align: center; align-content: start; }
+  .week .num { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--pink-deep); }
+  .week h4 { font-family: var(--display); font-size: 28px; }
+  .details { max-width: 720px; margin: 72px auto 0; background: #fff; border-radius: var(--radius); padding: 40px; display: grid; gap: 12px; text-align: center; justify-items: center; box-shadow: 0 10px 30px rgba(40, 15, 10, .06); }
+  .details .btn { margin-top: 12px; }
+  .details .fine { margin-top: 8px; }
+  @media (max-width: 900px) {
+    .offer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .book-slot { max-width: 240px; width: 100%; margin-inline: auto; }
+    .offer-card { padding: 28px 22px; }
+    .checks.two { grid-template-columns: 1fr; }
+    .weeks { grid-template-columns: 1fr 1fr; }
+    .details { padding: 32px 22px; }
+  }
   .checks, .crosses { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; font-size: 18px; }
   .checks li, .crosses li { padding-left: 34px; position: relative; }
   .checks li::before { content: "✓"; position: absolute; left: 4px; color: var(--pink); font-weight: 700; }
@@ -356,7 +431,6 @@ const notFor = [
   .results { margin-top: 24px; }
   @media (max-width: 900px) {
     .two-col, .months { grid-template-columns: 1fr; gap: 40px; }
-    .months.ps { grid-template-columns: 1fr; }
     .portrait { width: calc(100% - 28px); max-width: 360px; }
   }
   @media (max-width: 600px) {
