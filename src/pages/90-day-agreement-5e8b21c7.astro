@@ -98,7 +98,7 @@ const SIGNED_BY_NAOMI = 'December 12, 2026';
         <p class="k">Client signature</p>
         <div class="fields">
           <label>Full name<input name="name" autocomplete="name" required /></label>
-          <label>Email (the one you paid with)<input name="email" type="email" autocomplete="email" required /></label>
+          <label>Email (the one you enrolled with)<input name="email" type="email" autocomplete="email" required /></label>
           <label>Date<input name="date" readonly /></label>
           <label class="wide">Signature (type your full name)<input name="signature" class="sig-input" autocomplete="off" required /></label>
         </div>
@@ -111,8 +111,11 @@ const SIGNED_BY_NAOMI = 'December 12, 2026';
       <div class="done" id="done" hidden>
         <p class="k">Signed</p>
         <h2>Thank you, <span id="done-name"></span>. Welcome to the cohort!</h2>
-        <p>Your signed agreement is saved, and I’ll email you a copy for your records.</p>
-        <p id="done-portal"><a class="btn" href={PRIVATE.portal}>Enter My Portal <Fragment set:html={arrow} /></a></p>
+        <p>Your signed agreement is saved.</p>
+        <div id="done-portal">
+          <p>Your portal is now open. Click the button below to go in. I’m also emailing you your portal link, so you can always find it.</p>
+          <p><a class="btn" href={PRIVATE.portal}>Enter My Portal <Fragment set:html={arrow} /></a></p>
+        </div>
         <p id="done-wait" hidden>Your payment is still being confirmed. Please check back in a few minutes and sign in to your portal with the same email. Questions? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
         <p><button type="button" class="linkish" onclick="window.print()">Print or save a copy</button></p>
       </div>
