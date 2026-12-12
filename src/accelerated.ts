@@ -1,0 +1,166 @@
+// The 90-Day Accelerated Launch Cohort: terms, schedule and private links.
+// The enroll page, the client agreement and the members' portal all read from this one file.
+// To change a date, a price or a term, edit it here.
+import { ACCELERATED as A, EMAIL } from './site';
+
+// Private pages. Not linked anywhere on the website and hidden from search.
+export const PRIVATE = {
+  // The client agreement. The welcome email links here after someone pays.
+  agreement: '/90-day-agreement-5e8b21c7/',
+  // The members' portal. Only emails that paid and signed the agreement can open it.
+  portal: '/90-day-portal-a7c3e19d/',
+};
+
+// Paste links between the quotes when they are ready. Empty links show "Coming soon".
+export const LINKS = {
+  zoom: '',
+  telegram: '',
+  welcomeVideo: '', // YouTube, Vimeo or Loom link for the welcome and instructions video
+  ebook: '', // Called. Now What? eBook (PDF)
+  assessment: '', // Marketplace Assessment
+  identityWorksheet: '', // Daughter's Identity Worksheet (PDF)
+  purposeWorksheet: '', // Purpose Birthing Worksheet (PDF)
+};
+
+export const TERMS_VERSION = 'December 12, 2026';
+
+// What the payment plans cost. Used on the enroll page, the agreement and the welcome email.
+export const PLANS = {
+  full: { label: 'Pay in Full', total: '$997', schedule: [['Due on signing up', '$997']] },
+  monthly: {
+    label: 'Pay Monthly',
+    total: '$1,072',
+    schedule: [
+      ['$97 deposit, due when you enroll', '$97'],
+      ['January 1 to 5, 2027', '$325'],
+      ['February 1 to 15, 2027', '$325'],
+      ['March 1 to 15, 2027', '$325'],
+    ],
+  },
+  january: {
+    label: 'Pay Monthly (enrolled January 6 to 10)',
+    total: '$1,072',
+    schedule: [
+      ['Due when you enroll: your $97 deposit and January payment of $325', '$422'],
+      ['February 1 to 15, 2027', '$325'],
+      ['March 1 to 15, 2027', '$325'],
+    ],
+  },
+} as const;
+
+// The program list. Shown on the enroll page and in the agreement.
+export const INCLUDED = [
+  'Starts Tuesday, January 12, 2027, at 6:00 PM Central, and runs 90 days',
+  'Monthly teaching and labs on Zoom',
+  'Access to your full Marketplace Assessment',
+  'A private group chat with like-minded women',
+  'Hands-on coaching with me, with questions welcome daily in the group',
+];
+
+export const PROMISE = 'Launch an aligned offer in 90 days that attracts the right audience and starts making sales.';
+
+// Extra services. Not included. Clients book these with Naomi.
+export const ADDONS = [
+  ['Website build', 'I build your website and collect and connect all of your links.', '$500'],
+  ['Content Pillars One-Sheet', 'We sit together and create your content profile, your three content pillars and your brand profile on one sheet.', '$298'],
+  ['60-Minute Call With Me', 'A one-on-one strategy or check-in call.', '$97'],
+];
+
+export type Session = { title: string; date: string; start: string };
+export type Module = {
+  n: number;
+  phase: string;
+  title: string;
+  unlocks: string; // ISO date and time, Central
+  unlocksLabel: string;
+  intro: string;
+  sessions: Session[];
+  fpa: { week: string; actions: string[] }[];
+  walk: string;
+  resources: { label: string; href: string }[];
+};
+
+const six = (d: string) => `${d}T18:00:00-06:00`;
+
+export const MODULES: Module[] = [
+  {
+    n: 1, phase: 'Month 1', title: 'Foundation',
+    unlocks: '2027-01-12T00:00:00-06:00', unlocksLabel: 'Tuesday, January 12, 2027',
+    intro: 'Before you build anything, you need to know who God made you to be, what He placed in your hands and who He sent you to serve.',
+    sessions: [
+      { title: 'Welcome and Teaching: Your Spiritual and Marketplace Identity', date: 'Tuesday, January 12, 2027, at 6:00 PM Central', start: six('2027-01-12') },
+      { title: 'Lab: Identity and Purpose Birthing', date: 'Tuesday, January 26, 2027, at 6:00 PM Central', start: six('2027-01-26') },
+    ],
+    fpa: [
+      { week: 'Week of January 12', actions: ['Attend the welcome and teaching on Zoom', 'Join the Telegram group and introduce yourself', 'Take your Marketplace Assessment', 'Read Chapter 1 of Called. Now What?'] },
+      { week: 'Week of January 19', actions: ['Complete your Daughter’s Identity Worksheet', 'Prayer, consecration and your mindset reset'] },
+      { week: 'Week of January 26', actions: ['Come to the lab', 'Complete your Purpose Birthing Worksheet and write your “I help...” statement'] },
+      { week: 'Week of February 2', actions: ['Choose your niche from the 3 money zones', 'Share your purpose statement in the Telegram group'] },
+    ],
+    walk: 'Your identity, your niche and your “I help...” statement.',
+    resources: [
+      { label: 'Daughter’s Identity Worksheet', href: LINKS.identityWorksheet },
+      { label: 'Purpose Birthing Worksheet', href: LINKS.purposeWorksheet },
+      { label: 'Your Marketplace Assessment', href: LINKS.assessment },
+    ],
+  },
+  {
+    n: 2, phase: 'Month 2', title: 'Client Attraction',
+    unlocks: '2027-02-09T00:00:00-06:00', unlocksLabel: 'Tuesday, February 9, 2027',
+    intro: 'Now we build the offer God gave you and the content that leads the right people to it.',
+    sessions: [
+      { title: 'Teaching: Build Your Aligned Offer', date: 'Tuesday, February 9, 2027, at 6:00 PM Central', start: six('2027-02-09') },
+      { title: 'Lab: Your Offer and Your Content Pillars', date: 'Tuesday, February 23, 2027, at 6:00 PM Central', start: six('2027-02-23') },
+    ],
+    fpa: [
+      { week: 'Week of February 9', actions: ['Attend the teaching on Zoom', 'Outline your signature coaching program and set your price'] },
+      { week: 'Week of February 16', actions: ['Set up your business basics: your digital tools, LLC, business bank account, client agreement and policies'] },
+      { week: 'Week of February 23', actions: ['Come to the lab', 'Create your 3 content pillars', 'Learn my Amen to Opt-In™ content strategy'] },
+      { week: 'Week of March 2', actions: ['Post consistently using your content pillars', 'Create your free gift'] },
+    ],
+    walk: 'Your offer, your price and your content plan.',
+    resources: [{ label: 'My Coaching Revenue Projection (calculator)', href: '/revenue-calculator-c41b7e2a/' }],
+  },
+  {
+    n: 3, phase: 'Month 3', title: 'Launch',
+    unlocks: '2027-03-09T00:00:00-06:00', unlocksLabel: 'Tuesday, March 9, 2027',
+    intro: 'It’s time to launch with my 4 P’s Launch Strategy: Pray, Plan, Post and Prosper.',
+    sessions: [
+      { title: 'Teaching: The 4 P’s Launch Strategy', date: 'Tuesday, March 9, 2027, at 6:00 PM Central', start: six('2027-03-09') },
+      { title: 'Lab: Your Sales Page, Checkout and Launch Content', date: 'Tuesday, March 23, 2027, at 6:00 PM Central', start: six('2027-03-23') },
+      { title: 'Launch Celebration and Next Steps', date: 'Tuesday, April 6, 2027, at 6:00 PM Central', start: six('2027-04-06') },
+    ],
+    fpa: [
+      { week: 'Week of March 9', actions: ['Attend the teaching on Zoom', 'Pray and plan your launch calendar'] },
+      { week: 'Week of March 16', actions: ['Build your sales page, checkout and booking link'] },
+      { week: 'Week of March 23', actions: ['Come to the lab', 'Create your launch content'] },
+      { week: 'Week of March 30', actions: ['Post: your launch campaign goes live', 'Invite people to your offer'] },
+      { week: 'Week of April 6', actions: ['Prosper: follow up, enroll clients and celebrate', 'The program ends Friday, April 9, 2027'] },
+    ],
+    walk: 'A live launch and your first sales conversations.',
+    resources: [],
+  },
+];
+
+// The terms. Shown on the enroll page (public) and in the client agreement (signed).
+export const TERMS: [string, string][] = [
+  ['The Program', `The ${A.name} (the “Program”) is offered by Naomi Roe LLC, doing business as Kingdom Roe Coaching &amp; Consulting. The Program runs from ${A.begins} to ${A.ends} and includes monthly teaching and labs held live on Zoom, a private Telegram group for conversations and support with Naomi Shaffer, access to your Marketplace Assessment, the Called. Now What? eBook and access to the Kingdom Roe members’ portal. Dates and times may change, and we will let you know as soon as possible if a session must be rescheduled.`],
+  ['Your Investment and Payment Commitment', `The regular investment for the Program is ${A.originalPrice}. The sale investment is ${A.price} when paid in full, or $1,072 on the monthly payment plan. The Program is not a pay-as-you-go program. By enrolling, you commit to the full investment. If you choose the payment plan, your remaining payments are still due, even if you stop participating or leave the Program early, except as the cancellation terms below allow.`],
+  ['Payment Options', `<strong>Pay in Full:</strong> ${A.price}, paid when you enroll.<br><strong>Pay Monthly (enroll by January 5, 2027):</strong> a $97 deposit when you enroll, then $325 due January 1 to 5, $325 due February 1 to 15 and $325 due March 1 to 15, 2027.<br><strong>Pay Monthly (enroll January 6 to 10, 2027):</strong> because you are enrolling after January 5, your first payment is $422, which includes your $97 deposit and your January payment of $325. Then $325 is due February 1 to 15 and $325 is due March 1 to 15, 2027.<br>You will receive an email with a link to pay before each payment is due. Enrollment closes ${A.enrollmentCloses}.`],
+  ['Late or Missed Payments', `If your January payment is not received by January 5, or your February or March payment is not received by the 15th of the month, your access to the live Zoom sessions, the Telegram group and the members’ portal may be paused until your payment is made. The full balance remains due.`],
+  ['Add-On Services', `These services are not included in the Program. You may add them at any time by letting Naomi know, and she will book them with you: a website build, including collecting and connecting all of your links ($500); a Content Pillars One-Sheet with your content profile, three content pillars and brand profile ($298); and a 60-minute call with Naomi ($97). Add-on services are paid separately when they are booked.`],
+  ['Digital Products and Portal Access', `Upon payment, you receive access to the Kingdom Roe members’ portal and the digital products in it. Because digital products can be accessed and downloaded right away, they cannot be returned.`],
+  ['Cancellation Within 3 Days', `You may cancel within three (3) calendar days of your payment date. Because of the immediate access to digital products and the administrative costs of enrollment, a non-refundable portion of twenty-five percent (25%) to forty percent (40%) of the amount paid will be retained by Naomi Roe LLC. Any refund issued will be the amount paid, minus the retained portion. The $97 deposit is non-refundable.`],
+  ['Cancellation After 3 Days', `After the three (3) day cancellation period, all refunds are at the sole discretion of Naomi Roe LLC. A request for a refund before the Program start date must be made in writing. Naomi Roe LLC will respond by email or schedule a call to review the request. Any approved refund remains subject to the retained portion described above.`],
+  ['Loss of Access', `Upon cancellation, your access to the members’ portal and all products in it will end within twenty-four (24) hours.`],
+  ['How to Cancel', `Email <a href="mailto:${EMAIL}">${EMAIL}</a> with “Cancel” in the subject line. Your cancellation date is the date Naomi Roe LLC receives your email.`],
+  ['Earnings Disclaimer', `Any income or earnings you receive is based upon your experience, expertise and work ethic. Earning potential and amount is not promised or guaranteed. Kingdom Roe Coaching &amp; Consulting, Naomi Roe LLC and Naomi Shaffer do not promise that you will earn a specific amount of income, gain a specific number of clients or reach a specific result. Testimonials and examples are the experiences of others and are not a promise of your results.`],
+  ['Coaching, Not Therapy, Legal or Financial Advice', `I am a consultant and a coach. I am not a psychologist or a licensed therapist, and I am not a lawyer or a financial advisor. Anything that calls for therapy, please take to a licensed therapist. For anything concerning your finances or legal matters, please seek a qualified financial advisor or lawyer. Everything taught in this Program is a suggestion. Your results are created by your own work ethic and are not guaranteed. You are responsible for your own decisions, actions and results.`],
+  ['Christian Coaching', `I am a Christian coach. I use biblical content and Christian spiritual practices, such as prayer and Scripture, in my coaching. By signing, you agree to receive coaching that includes them. Naomi Shaffer is a licensed pastor and minister. Any ministry counseling or emotional support offered is spiritual in nature and is received at your own discretion.`],
+  ['Your Participation', `You agree to attend live sessions or review the replays, complete your Faith-Performing Actions, and take part in the Telegram group with honor and respect. Your results depend on the work you put in.`],
+  ['Our Content Belongs to Us', `All Program materials, including teachings, the eBook, worksheets, templates, recordings, the portal and the name ${A.name}, belong to Naomi Roe LLC. They are for your personal use only. You may not copy, record, share, sell, teach or create products from them without written permission.`],
+  ['Community and Confidentiality', `Please keep what other members share confidential, and treat everyone with respect. Anyone who is disruptive or disrespectful may be removed from the Program and the community without a refund.`],
+  ['Governing Law', `This agreement is governed by the laws of the State of Mississippi. Any dispute will be brought in the state or federal courts located in or serving Lowndes County, Mississippi. Before filing any claim, you agree to first contact us in writing and allow thirty (30) days to resolve it in good faith.`],
+  ['Entire Agreement', `This agreement, your receipt, the terms shown at checkout and the <a href="/terms/" target="_blank" rel="noopener">Terms of Use</a> are the entire agreement between you and Naomi Roe LLC. If any part is found to be invalid, the rest remains in full effect.`],
+  ['Your Electronic Signature', `You confirm that you are at least 18 years old. Checking the box below and typing your name counts as your electronic signature, which Mississippi law recognizes under the Uniform Electronic Transactions Act.`],
+];

@@ -61,10 +61,13 @@ export const ACCELERATED = {
   open: true,
   // Pay in Full: $997, no deposit.
   payInFull: 'https://buy.stripe.com/dRm9ATeojaGc19H1bfgrS0p',
-  // Pay Monthly, before January 1: $97 deposit. Then $300 due Jan 1 to 5, Feb 1 to 5 and Mar 1 to 5.
+  // Pay Monthly, enroll by January 5: $97 deposit. Then $325 due Jan 1 to 5, Feb 1 to 15 and Mar 1 to 15.
   monthlyDeposit: 'https://buy.stripe.com/5kQdR9gwrcOkaKhcTXgrS0q',
-  // Pay Monthly, January 1 to 10: $397 (deposit and January). Then $300 due Feb 1 to 5 and Mar 1 to 5.
-  monthlyJanuary: 'https://buy.stripe.com/4gM00jbc7g0wcSpdY1grS0r',
+  // Pay Monthly, enroll January 6 to 10: $422 (the $97 deposit and the $325 January payment).
+  // Then $325 due Feb 1 to 15 and Mar 1 to 15.
+  monthlyJanuary: 'https://buy.stripe.com/9B600jgwr9C84lT2fjgrS0s',
+  // The $325 monthly payment link. Send it in the payment reminder emails. Not shown on the website.
+  monthlyPayment: 'https://buy.stripe.com/00wcN5cgb7u08C91bfgrS0t',
 };
 
 export const NAV = [

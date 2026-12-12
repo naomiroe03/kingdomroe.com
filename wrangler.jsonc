@@ -12,7 +12,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/back-office-83a89f18/prayer-list", "/back-office-83a89f18/prayer-list/*"]
+    "run_worker_first": ["/api/*", "/90-day-portal-a7c3e19d", "/90-day-portal-a7c3e19d/*", "/back-office-83a89f18/prayer-list", "/back-office-83a89f18/prayer-list/*"]
   },
   "kv_namespaces": [
     { "binding": "HOMEWORK", "id": "dcce710d74984f60ae54485e9468224b" }

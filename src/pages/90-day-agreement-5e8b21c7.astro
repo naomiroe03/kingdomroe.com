@@ -1,0 +1,231 @@
+---
+// The 90-Day Accelerated Launch Cohort: Client Agreement.
+// Private: not linked anywhere on the website and hidden from search. The welcome email links here
+// after someone pays (with ?email=...&name=...&plan=full|monthly|january filled in).
+// She reads it, types her name and signature, checks the box and signs. The signature is saved
+// on the website (D1), Naomi gets a copy by email, and her members' portal opens.
+// Wording lives in src/accelerated.ts.
+import Base from '../layouts/Base.astro';
+import { ACCELERATED as A, EMAIL } from '../site';
+import { ADDONS, INCLUDED, MODULES, PLANS, PRIVATE, PROMISE, TERMS, TERMS_VERSION } from '../accelerated';
+
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const SIGNED_BY_NAOMI = 'December 12, 2026';
+---
+<Base title="Client Agreement | 90-Day Accelerated Launch Cohort | Kingdom Roe" description="Client agreement for the 90-Day Accelerated Launch Cohort." noindex focused>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <section class="doc-wrap">
+    <article class="doc">
+      <header class="doc-head">
+        <p class="brand">Kingdom Roe <span>Coaching &amp; Consulting</span></p>
+        <h1>Client Agreement</h1>
+        <p class="prog">{A.name}</p>
+      </header>
+
+      <div class="grid2">
+        <div><p class="k">Prepared for</p><p class="v" id="for-name">You</p></div>
+        <div><p class="k">Coach</p><p class="v">Naomi Shaffer, Naomi Roe LLC DBA Kingdom Roe Coaching &amp; Consulting</p></div>
+        <div><p class="k">Program dates</p><p class="v">{A.begins} to {A.ends}</p></div>
+        <div><p class="k">Investment</p><p class="v" id="rate">{A.price} paid in full, or {PLANS.monthly.total} on the monthly plan</p></div>
+      </div>
+
+      <h2 class="k">Payment schedule</h2>
+      <div class="plan-pick" id="plan-pick">
+        <label><input type="radio" name="plan" value="full" /> Pay in Full</label>
+        <label><input type="radio" name="plan" value="monthly" /> Pay Monthly (enrolled by January 5)</label>
+        <label><input type="radio" name="plan" value="january" /> Pay Monthly (enrolled January 6 to 10)</label>
+      </div>
+      {Object.entries(PLANS).map(([key, p]) => (
+        <table class="sched" data-plan={key} hidden>
+          <thead><tr><th>Due date</th><th>Amount due</th></tr></thead>
+          <tbody>
+            {p.schedule.map(([d, amt]) => <tr><td>{d}</td><td>{amt}</td></tr>)}
+            <tr class="tot"><td>Total</td><td>{p.total}</td></tr>
+          </tbody>
+        </table>
+      ))}
+      <p class="small">This program is not pay-as-you-go. On the monthly plan, your remaining payments are still due even if you stop early, except as the refund policy below allows.</p>
+
+      <h2 class="k">The promise</h2>
+      <p class="promise">{PROMISE}</p>
+
+      <h2 class="k">Scope</h2>
+      <p class="sub-h">Included all 90 days</p>
+      <ul>
+        {INCLUDED.map((i) => <li>{i}</li>)}
+        <li>My eBook, Called. Now What?</li>
+        <li>Your private members’ portal with your worksheets, replays and Faith-Performing Actions</li>
+      </ul>
+      {MODULES.map((m) => (
+        <>
+          <p class="sub-h">Phase {m.n}: {m.title} ({m.phase})</p>
+          <ul>
+            {m.sessions.map((s) => <li>{s.title}: {s.date}</li>)}
+            <li>Weekly Faith-Performing Actions</li>
+            <li>You walk away with: {m.walk}</li>
+          </ul>
+        </>
+      ))}
+
+      <h2 class="k">Add-on services</h2>
+      <p class="small">These are not included in the program. To add one, just let me know and we’ll book it.</p>
+      <table class="sched addons">
+        <thead><tr><th>Service</th><th>Investment</th></tr></thead>
+        <tbody>{ADDONS.map(([n, d, p]) => <tr><td><b>{n}</b><br /><span>{d}</span></td><td>{p}</td></tr>)}</tbody>
+      </table>
+
+      <h2 class="k">Terms and conditions</h2>
+      <div class="terms">
+        {TERMS.map(([h, body]) => (
+          <section>
+            <h3>{h}</h3>
+            <p set:html={body}></p>
+          </section>
+        ))}
+        <p class="small">Terms last updated {TERMS_VERSION}.</p>
+      </div>
+
+      <div class="sigbox">
+        <p class="k">Coach</p>
+        <p class="script">Naomi Shaffer</p>
+        <p class="sig-line"><b>Naomi Shaffer, Naomi Roe LLC</b><br />{SIGNED_BY_NAOMI}</p>
+      </div>
+
+      <form class="sigbox client" id="sign" novalidate>
+        <p class="k">Client signature</p>
+        <div class="fields">
+          <label>Full name<input name="name" autocomplete="name" required /></label>
+          <label>Email (the one you paid with)<input name="email" type="email" autocomplete="email" required /></label>
+          <label>Date<input name="date" readonly /></label>
+          <label class="wide">Signature (type your full name)<input name="signature" class="sig-input" autocomplete="off" required /></label>
+        </div>
+        <label class="agree"><input type="checkbox" name="agree" /> <span>I have read and agree to the terms and conditions of this agreement, including the payment terms, the refund policy, the add-on services and the disclaimers.</span></label>
+        <input type="text" name="_hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="err" id="err" hidden></p>
+        <button class="btn" type="submit">Sign the Agreement <Fragment set:html={arrow} /></button>
+      </form>
+
+      <div class="done" id="done" hidden>
+        <p class="k">Signed</p>
+        <h2>Thank you, <span id="done-name"></span>. Welcome to the cohort!</h2>
+        <p>Your signed agreement is saved, and I’ll email you a copy for your records.</p>
+        <p id="done-portal"><a class="btn" href={PRIVATE.portal}>Enter My Portal <Fragment set:html={arrow} /></a></p>
+        <p id="done-wait" hidden>Your payment is still being confirmed. Please check back in a few minutes and sign in to your portal with the same email. Questions? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+        <p><button type="button" class="linkish" onclick="window.print()">Print or save a copy</button></p>
+      </div>
+    </article>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ TERMS_VERSION, PLAN_LABELS: { full: 'Pay in Full ($997)', monthly: 'Pay Monthly ($97 deposit, then $325 in January, February and March)', january: 'Pay Monthly ($422 at enrollment, then $325 in February and March)' } }}>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var form = document.getElementById('sign');
+    var today = new Date().toLocaleDateString('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: 'long', day: 'numeric' });
+    form.date.value = today;
+    if (q.get('email')) form.email.value = q.get('email');
+    if (q.get('name')) { form.name.value = q.get('name'); document.getElementById('for-name').textContent = q.get('name'); }
+    form.name.addEventListener('input', function () { document.getElementById('for-name').textContent = form.name.value.trim() || 'You'; });
+
+    // Payment schedule for the plan she chose.
+    var plan = q.get('plan');
+    if (!PLAN_LABELS[plan]) plan = 'full';
+    function showPlan(p) {
+      plan = p;
+      document.querySelectorAll('.sched[data-plan]').forEach(function (t) { t.hidden = t.dataset.plan !== p; });
+      document.querySelectorAll('#plan-pick input').forEach(function (r) { r.checked = r.value === p; });
+    }
+    document.querySelectorAll('#plan-pick input').forEach(function (r) { r.addEventListener('change', function () { showPlan(r.value); }); });
+    showPlan(plan);
+
+    var err = document.getElementById('err');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form._hp.value) return;
+      var name = form.name.value.trim(), email = form.email.value.trim(), signature = form.signature.value.trim();
+      if (name.length < 2 || signature.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !form.agree.checked) {
+        err.textContent = 'Please type your full name, your email and your signature, and check the box.';
+        err.hidden = false; return;
+      }
+      err.hidden = true;
+      var btn = form.querySelector('button'); btn.disabled = true; btn.firstChild.textContent = 'Signing... ';
+      fetch('/api/al/sign', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name: name, email: email, signature: signature, date: today, plan: PLAN_LABELS[plan], terms_version: TERMS_VERSION, agree: true }),
+      })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (x) {
+          if (!x.ok) throw new Error(x.d.error || 'error');
+          form.hidden = true;
+          document.getElementById('done-name').textContent = name.split(' ')[0];
+          document.getElementById('done-portal').hidden = !x.d.paid;
+          document.getElementById('done-wait').hidden = !!x.d.paid;
+          document.getElementById('done').hidden = false;
+          document.getElementById('plan-pick').hidden = true;
+        })
+        .catch(function (ex) {
+          btn.disabled = false; btn.firstChild.textContent = 'Sign the Agreement ';
+          err.textContent = ex.message && ex.message !== 'error' ? ex.message : 'Something went wrong. Please try again.';
+          err.hidden = false;
+        });
+    });
+  })();
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .doc-wrap { background: var(--canvas); padding: 48px 16px 80px; }
+  .doc { max-width: 820px; margin: 0 auto; background: #fff; border: 1px solid #222; border-top: 8px solid var(--pink); padding: 48px 44px; display: grid; gap: 14px; color: #222; }
+  .doc-head { text-align: center; padding-bottom: 18px; border-bottom: 1px solid #ddd; }
+  .brand { margin: 0; font-family: var(--display); font-size: 22px; letter-spacing: .12em; text-transform: uppercase; color: #111; }
+  .brand span { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: .3em; color: #555; }
+  .doc h1 { font-family: var(--display); font-size: clamp(34px, 5vw, 48px); margin: 14px 0 4px; }
+  .prog { margin: 0; color: var(--pink-deep); font-weight: 600; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; padding: 10px 0; }
+  .k { margin: 22px 0 4px; font: 700 12px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--pink-deep); }
+  .grid2 .k { margin-top: 0; }
+  .v { margin: 0; font-weight: 700; color: #111; }
+  .plan-pick { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+  .plan-pick label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  .plan-pick input { accent-color: var(--pink); }
+  .sched { border-collapse: collapse; width: 100%; max-width: 560px; font-size: 15px; }
+  .sched th { background: #111; color: #fff; text-align: left; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 10px 12px; }
+  .sched td { border: 1px solid #222; padding: 10px 12px; vertical-align: top; }
+  .sched .tot td { font-weight: 700; }
+  .addons { max-width: none; }
+  .addons span { color: #555; font-size: 14px; }
+  .small { font-size: 14px; color: #555; margin: 4px 0; }
+  .promise { font-family: var(--display); font-size: 24px; line-height: 1.3; color: #111; margin: 0; }
+  .sub-h { font-weight: 700; color: #111; margin: 14px 0 0; }
+  .doc ul { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+  .terms section { padding: 10px 0; border-bottom: 1px solid #eee; }
+  .terms h3 { font-family: var(--sans); font-size: 15px; font-weight: 700; color: #000; margin: 0 0 4px; }
+  .terms p { margin: 0; font-size: 15px; line-height: 1.65; }
+  .sigbox { border: 1px solid #222; background: #faf6f3; padding: 24px 26px; margin-top: 18px; display: grid; gap: 10px; }
+  .sigbox .k { margin: 0; color: #111; }
+  .script { font-family: 'Great Vibes', cursive; font-size: 40px; margin: 0; color: #111; border-bottom: 1px solid #222; max-width: 320px; line-height: 1.2; }
+  .sig-line { margin: 0; font-size: 14px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr 180px; gap: 14px; }
+  .fields label { display: grid; gap: 6px; font: 700 11px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #111; }
+  .fields .wide { grid-column: 1 / -1; }
+  .fields input { font: 16px/1.5 var(--sans); text-transform: none; letter-spacing: 0; padding: 10px 12px; border: 1px solid #222; background: #fff; width: 100%; }
+  .fields .sig-input { font-family: 'Great Vibes', cursive; font-size: 30px; padding: 4px 12px; }
+  .agree { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 600; color: #111; cursor: pointer; }
+  .agree input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--pink); flex: none; }
+  .client .btn { justify-self: start; }
+  .err { color: #b3261e; margin: 0; font-size: 14px; }
+  .hp { position: absolute; left: -9999px; }
+  .done { border: 1px solid #222; background: var(--pink-faint); padding: 28px; text-align: center; display: grid; gap: 10px; margin-top: 18px; }
+  .done h2 { font-family: var(--display); font-size: 30px; margin: 0; }
+  .linkish { background: none; border: 0; color: var(--pink-deep); text-decoration: underline; cursor: pointer; font: inherit; }
+  @media (max-width: 720px) {
+    .doc { padding: 32px 20px; }
+    .grid2, .fields { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .doc-wrap { padding: 0; background: #fff; }
+    .plan-pick, .client .btn, .linkish, #done-portal { display: none !important; }
+  }
+</style>
