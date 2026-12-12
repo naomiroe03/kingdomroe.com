@@ -25,6 +25,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
         <h2>Sign In to Your Portal</h2>
         <p class="si-note">Enter the email you enrolled with. This device will remember you.</p>
         <label>Your email<input name="email" type="email" autocomplete="email" required /></label>
+        <label id="code-row" hidden>Your 6-digit code<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" /></label>
         <p class="si-err" id="si-err" hidden></p>
         <button class="btn" type="submit">Enter My Portal <Fragment set:html={arrow} /></button>
         <p class="si-help">Questions? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
@@ -43,11 +44,15 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email.');
       err.hidden = true;
       var btn = form.querySelector('button'); btn.disabled = true;
-      fetch('/api/al/signin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email }) })
+      var code = form.code.value.trim();
+      fetch('/api/al/signin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email, code: code }) })
         .then(function (r) { return r.json(); })
         .then(function (d) {
           btn.disabled = false;
-          if (d.ok) { location.reload(); return; }
+          if (d.ok) { if (d.portal) location.href = d.portal; else location.reload(); return; }
+          if (d.reason === 'code-sent') { document.getElementById('code-row').hidden = false; form.code.focus(); return say('We emailed you a 6-digit code. Type it here, then click Enter My Portal again.'); }
+          if (d.reason === 'code-wrong') return say('That code is not right. Please try again.');
+          if (d.reason === 'code-expired') { form.code.value = ''; return say('That code expired. Click Enter My Portal to get a new one.'); }
           if (d.reason === 'not-signed') say('Welcome! Please sign your client agreement first. <a href="' + AGREEMENT + '?email=' + encodeURIComponent(email) + '">Open my agreement</a>.');
           else if (d.reason === 'paused') say('Your access is paused. Please email <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.');
           else say('We couldn’t find that email on the member list. Please use the email you paid with, or email <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.');

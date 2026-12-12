@@ -136,17 +136,45 @@ async function sign(request, env, hook) {
   return json({ signed: true, paid: s.paid, portal: AL_PORTAL }, 200, headers);
 }
 
-async function signin(request, env) {
+async function signin(request, env, hook) {
   let b;
   try { b = await request.json(); } catch { return json({ error: 'bad request' }, 400); }
   const email = normEmail(b.email);
   if (!okEmail(email)) return json({ reason: 'invalid' }, 400);
+  if (email === OWNER_EMAIL) return ownerSignin(env, b, hook);
   const s = await status(env, email);
   if (s.paused) return json({ reason: 'paused' }, 403);
   if (!s.paid) return json({ reason: 'not-enrolled' }, 403);
   if (!s.signed) return json({ reason: 'not-signed' }, 403);
   await env.DB.prepare('UPDATE al_enrollments SET last_signin = ?1 WHERE email = ?2').bind(nowCentral(), email).run();
   return json({ ok: true, portal: AL_PORTAL }, 200, { 'set-cookie': await makeCookie(env, email) });
+}
+
+// Naomi's master login with her email: we email her a 6-digit code, and the code lets her in as the owner.
+async function sha(text) {
+  return b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+}
+
+async function ownerSignin(env, b, hook) {
+  const KEY = 'al-owner-code';
+  const code = typeof b.code === 'string' ? b.code.replace(/\D/g, '') : '';
+  if (!code) {
+    const n = crypto.getRandomValues(new Uint32Array(1))[0] % 1000000;
+    const fresh = String(n).padStart(6, '0');
+    await env.HOMEWORK.put(KEY, JSON.stringify({ h: await sha(fresh), tries: 0 }), { expirationTtl: 600 });
+    if (hook) await fetch(hook, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'owner-code', code: fresh }) });
+    return json({ reason: 'code-sent' }, 200);
+  }
+  const saved = JSON.parse((await env.HOMEWORK.get(KEY)) || 'null');
+  if (!saved) return json({ reason: 'code-expired' }, 403);
+  if (saved.h !== (await sha(code))) {
+    saved.tries = (saved.tries || 0) + 1;
+    if (saved.tries >= 5) await env.HOMEWORK.delete(KEY);
+    else await env.HOMEWORK.put(KEY, JSON.stringify(saved), { expirationTtl: 600 });
+    return json({ reason: saved.tries >= 5 ? 'code-expired' : 'code-wrong' }, 403);
+  }
+  await env.HOMEWORK.delete(KEY);
+  return json({ ok: true, portal: AL_PORTAL + '?preview=all' }, 200, { 'set-cookie': await makeCookie(env, OWNER) });
 }
 
 async function gate(request, env, url) {
@@ -231,7 +259,7 @@ export async function handleAccelerated(request, env, url, hook) {
   const p = url.pathname;
   if (p === '/api/al/enroll' && request.method === 'POST') return enroll(request, env);
   if (p === '/api/al/sign' && request.method === 'POST') return sign(request, env, hook);
-  if (p === '/api/al/signin' && request.method === 'POST') return signin(request, env);
+  if (p === '/api/al/signin' && request.method === 'POST') return signin(request, env, hook);
   if (p === '/api/al/signout') {
     return new Response(null, { status: 303, headers: { location: AL_PORTAL, 'set-cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
   }
