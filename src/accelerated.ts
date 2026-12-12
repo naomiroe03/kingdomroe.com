@@ -18,8 +18,8 @@ export const LINKS = {
   welcomeVideo: '', // YouTube, Vimeo or Loom link for the welcome and instructions video
   ebook: '', // Called. Now What? eBook (PDF)
   assessment: '', // Marketplace Assessment
-  identityWorksheet: '', // Daughter's Identity Worksheet (PDF)
-  purposeWorksheet: '', // Purpose Birthing Worksheet (PDF)
+  identityWorksheet: '/90-day-portal-a7c3e19d/identity-worksheet/', // fillable, prints to PDF
+  purposeWorksheet: '/90-day-portal-a7c3e19d/purpose-worksheet/', // fillable, prints to PDF
 };
 
 export const TERMS_VERSION = 'December 12, 2026';
