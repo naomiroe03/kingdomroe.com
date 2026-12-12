@@ -175,6 +175,57 @@ async function gate(request, env, url) {
   return out;
 }
 
+// ---------- Naomi's master login ----------
+// Her back office login (Cloudflare Access, one-time code to her email) gives her browser a signed pass.
+// We check that pass is real, unexpired and hers, then let her into the portal as the owner.
+const OWNER_EMAIL = 'naomi@kingdomroe.com';
+
+function unb64url(s) {
+  const b = atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4));
+  return Uint8Array.from(b, (c) => c.charCodeAt(0));
+}
+
+async function accessEmail(request, env) {
+  let token = request.headers.get('cf-access-jwt-assertion') || '';
+  if (!token) {
+    const c = (request.headers.get('cookie') || '').split(/;\s*/).find((x) => x.startsWith('CF_Authorization='));
+    if (c) token = c.slice('CF_Authorization='.length);
+  }
+  const parts = token.split('.');
+  if (parts.length !== 3) return '';
+  let head, claims;
+  try {
+    head = JSON.parse(new TextDecoder().decode(unb64url(parts[0])));
+    claims = JSON.parse(new TextDecoder().decode(unb64url(parts[1])));
+  } catch { return ''; }
+  const iss = String(claims.iss || '');
+  if (!/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(iss)) return '';
+  if (!claims.exp || claims.exp < Date.now() / 1000) return '';
+  // Only Naomi's own Access team. The first good login saves her team, and every later one must match it.
+  const pinned = await config(env, 'access_iss');
+  if (pinned && pinned !== iss) return '';
+  const certs = await fetch(iss + '/cdn-cgi/access/certs').then((r) => r.json()).catch(() => null);
+  const jwk = certs && (certs.keys || []).find((k) => k.kid === head.kid);
+  if (!jwk) return '';
+  const key = await crypto.subtle.importKey('jwk', { kty: jwk.kty, n: jwk.n, e: jwk.e, alg: 'RS256', ext: true },
+    { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+  const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, unb64url(parts[2]), new TextEncoder().encode(parts[0] + '.' + parts[1]));
+  if (!ok) return '';
+  const email = String(claims.email || '').toLowerCase();
+  if (email !== OWNER_EMAIL) return '';
+  if (!pinned) await env.DB.prepare('INSERT OR IGNORE INTO al_config (key, value) VALUES (?1, ?2)').bind('access_iss', iss).run();
+  return email;
+}
+
+async function ownerOpen(request, env, url) {
+  const email = await accessEmail(request, env);
+  if (!email) {
+    // Not logged in to the back office yet: send her there to log in, then she clicks the link again.
+    return new Response(null, { status: 303, headers: { location: '/back-office-83a89f18/?master=login', 'cache-control': 'no-store' } });
+  }
+  return new Response(null, { status: 303, headers: { location: AL_PORTAL + '?preview=all', 'cache-control': 'no-store', 'set-cookie': await makeCookie(env, OWNER) } });
+}
+
 // Returns a Response for 90-Day routes, or null for everything else.
 export async function handleAccelerated(request, env, url, hook) {
   const p = url.pathname;
@@ -184,11 +235,7 @@ export async function handleAccelerated(request, env, url, hook) {
   if (p === '/api/al/signout') {
     return new Response(null, { status: 303, headers: { location: AL_PORTAL, 'set-cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
   }
-  if (p === OWNER_OPEN || p === OWNER_OPEN + '/') {
-    // Cloudflare Access adds this header after Naomi logs in. No header, no master login.
-    if (!request.headers.get('cf-access-jwt-assertion')) return new Response('Forbidden', { status: 403 });
-    return new Response(null, { status: 303, headers: { location: AL_PORTAL + '?preview=all', 'cache-control': 'no-store', 'set-cookie': await makeCookie(env, OWNER) } });
-  }
+  if (p === OWNER_OPEN || p === OWNER_OPEN + '/') return ownerOpen(request, env, url);
   if (p === AL_PORTAL.slice(0, -1) || p.startsWith(AL_PORTAL)) return gate(request, env, url);
   return null;
 }
