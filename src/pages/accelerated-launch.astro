@@ -55,10 +55,20 @@ const changes = [
   { word: 'Breakthrough', shots: ['t-3hours', 't-73', 't-gold'], text: 'Instead of posting inspiration and collecting hearts that are really just amens, you start attracting people who desire what you have to say. <strong>“I want what you have.”</strong>' },
 ];
 
-const months = [
-  ['Month 1', 'Foundation', 'Know who you are, what you offer and who it’s for. You’ll take my Marketplace Assessment and align your mindset for wealth.'],
-  ['Month 2', 'Client Attraction', 'Get clear on your client attraction and learn how to create content that attracts the right people.'],
-  ['Month 3', 'Launch', 'Launch your offer with confidence and learn a sales strategy that connects you with the right people.'],
+const fourPs = [
+  ['Month 1', 'Pray', 'Every launch starts on your knees. We seek God for the offer, the people and the timing, so you build what He told you to build.'],
+  ['Month 2', 'Plan', 'Map your offer, your content and your launch dates, so you know exactly what to post and when to invite.'],
+  ['Month 2', 'Post', 'Show up with content that attracts your ideal client, answers her questions and leads her to your offer.'],
+  ['Month 3', 'Prosper', 'Open the doors, invite her in, follow up with confidence and welcome your first paying clients.'],
+];
+
+// What's included. The eBook cover goes in the empty frame once the book has its new title.
+const included = [
+  ['eBook', 'Your step-by-step guide to building and launching your offer.'],
+  ['Private Group Cohort', 'Live group coaching on Zoom, where we build together.'],
+  ['Private Group Chat', 'Daily access to me in our private group chat, so you’re never figuring it out alone.'],
+  ['Worksheets', 'Worksheets for every step, so you walk away with your work done.'],
+  ['Hands-On Support', 'I’ll review your offer and your content and help you every step of the way.'],
 ];
 
 const forYou = [
@@ -120,18 +130,37 @@ const notFor = [
     </div>
   </section>
 
-  <!-- The 90 days -->
+  <!-- The 90 days: the 4 P's -->
   <section class="band white">
     <div class="wrap">
       <div class="section-head center">
-        <p class="eyebrow">What we’ll do together</p>
-        <h2>Three Months. One Strategically Launched Coaching Program That Attracts Clients and Generates Income.</h2>
+        <p class="eyebrow">My 4 P’s Launch Strategy</p>
+        <h2>It Only Takes 3 Months to Build Your Offer, Attract the Right Clients and Launch Your Program.</h2>
         <hr class="rule" />
       </div>
-      <div class="months">
-        {months.map(([m, t, d]) => (
+      <div class="months ps">
+        {fourPs.map(([m, t, d]) => (
           <div class="month"><p class="num">{m}</p><h3>{t}</h3><p>{d}</p></div>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- What's included -->
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Everything you get</p>
+        <h2>What’s Included</h2>
+        <hr class="rule" />
+      </div>
+      <div class="incl">
+        <div class="book-slot" aria-label="eBook cover coming soon"><span>eBook cover<br />coming soon</span></div>
+        <ul class="incl-list">
+          {included.map(([t, d]) => (
+            <li><h3>{t}</h3><p>{d}</p></li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
@@ -248,6 +277,13 @@ const notFor = [
   .month { border-top: 2px solid var(--pink-line); padding-top: 22px; display: grid; gap: 8px; align-content: start; }
   .month .num { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--pink-deep); }
   .month h3 { font-family: var(--display); font-size: 30px; }
+  .months.ps { grid-template-columns: repeat(4, 1fr); }
+  .incl { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: center; max-width: 980px; margin-inline: auto; }
+  .book-slot { aspect-ratio: 2 / 3; border: 2px dashed var(--pink-line); border-radius: var(--radius); display: grid; place-items: center; text-align: center; color: var(--pink-deep); font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; background: rgba(255,255,255,.5); }
+  .incl-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
+  .incl-list li { border-top: 2px solid var(--pink-line); padding-top: 16px; }
+  .incl-list h3 { font-family: var(--display); font-size: 26px; margin-bottom: 4px; }
+  @media (max-width: 960px) { .months.ps { grid-template-columns: 1fr 1fr; } .incl { grid-template-columns: 1fr; } .book-slot { max-width: 260px; margin-inline: auto; width: 100%; } }
   .checks, .crosses { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; font-size: 18px; }
   .checks li, .crosses li { padding-left: 34px; position: relative; }
   .checks li::before { content: "✓"; position: absolute; left: 4px; color: var(--pink); font-weight: 700; }
@@ -320,6 +356,7 @@ const notFor = [
   .results { margin-top: 24px; }
   @media (max-width: 900px) {
     .two-col, .months { grid-template-columns: 1fr; gap: 40px; }
+    .months.ps { grid-template-columns: 1fr; }
     .portrait { width: calc(100% - 28px); max-width: 360px; }
   }
   @media (max-width: 600px) {
