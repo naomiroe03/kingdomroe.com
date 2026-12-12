@@ -63,7 +63,7 @@ const months = [
 
 // The offer, in Naomi's words. The eBook cover goes in the empty frame once the book has its new title.
 const offerIncluded = [
-  'Live weekly teaching and hands-on labs on Zoom',
+  'Live group coaching on Zoom twice a month',
   'Learn my Amen to Opt-In™ content attraction strategy',
   'Learn my 4 P’s Launch Strategy (Pray, Plan, Post, Prosper)',
   'A hands-on walk-through of my Purpose Birthing Process™ questionnaire, with me',
@@ -90,13 +90,6 @@ const your90 = [
   ['Month 1', 'Foundation', 'Take the assessment, walk through the Purpose Birthing questionnaire, find your niche, reset your mindset and publish your first post.'],
   ['Month 2', 'Getting Clear', 'Learn Amen to Opt-In™, choose your platforms, read your analytics and build your content bank.'],
   ['Month 3', 'Launch', 'Learn to sell through content, lives and conversations. Build and price your program, then run the 4 P’s Launch Campaign.'],
-];
-
-const weeks = [
-  ['Week 1', 'Teach', 'Live'],
-  ['Week 2', 'Lab', 'Live'],
-  ['Week 3', 'Troubleshoot', 'In the group chat'],
-  ['Week 4', 'Test', 'Submit your work and results'],
 ];
 
 const forYou = [
@@ -205,12 +198,7 @@ const notFor = [
       </div>
 
       <h3 class="offer-sub">How It Works</h3>
-      <p class="center how-note">Every month follows the same rhythm.</p>
-      <div class="weeks">
-        {weeks.map(([w, t, d]) => (
-          <div class="week"><p class="num">{w}</p><h4>{t}</h4><p>{d}</p></div>
-        ))}
-      </div>
+      <p class="narrow-copy center how-text">We’ll meet live on Zoom twice a month. Each week, you’ll have group support in our private Telegram group while you work on your assignments for the month and build out your launch strategy to launch your offer.</p>
 
       <div class="details">
         <h3>The Details</h3>
@@ -343,11 +331,7 @@ const notFor = [
   .offer-card.walk { max-width: 1040px; margin: 40px auto 0; }
   .checks.two { grid-template-columns: 1fr 1fr; column-gap: 40px; }
   .offer-sub { font-family: var(--display); font-size: clamp(28px, 3.4vw, 38px); text-align: center; margin: 72px 0 32px; }
-  .how-note { margin: -20px 0 28px; }
-  .weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .week { background: #fff; border-radius: var(--radius); padding: 24px; display: grid; gap: 6px; text-align: center; align-content: start; }
-  .week .num { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--pink-deep); }
-  .week h4 { font-family: var(--display); font-size: 28px; }
+  .how-text { font-size: 19px; }
   .details { max-width: 720px; margin: 72px auto 0; background: #fff; border-radius: var(--radius); padding: 40px; display: grid; gap: 12px; text-align: center; justify-items: center; box-shadow: 0 10px 30px rgba(40, 15, 10, .06); }
   .details .btn { margin-top: 12px; }
   .details .fine { margin-top: 8px; }
@@ -356,7 +340,6 @@ const notFor = [
     .book-slot { max-width: 240px; width: 100%; margin-inline: auto; }
     .offer-card { padding: 28px 22px; }
     .checks.two { grid-template-columns: 1fr; }
-    .weeks { grid-template-columns: 1fr 1fr; }
     .details { padding: 32px 22px; }
   }
   .checks, .crosses { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; font-size: 18px; }
