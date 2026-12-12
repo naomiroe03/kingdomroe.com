@@ -112,7 +112,7 @@ const tabs: [string, string, string?][] = [
                 <div>
                   <h4>{w.week}</h4>
                   <ul class="checks">
-                    {w.actions.map((a, ai) => <li><label><input type="checkbox" data-check={`m${m.n}-${wi}-${ai}`} /> <span>{a}</span></label></li>)}
+                    {w.actions.map((a, ai) => <li><label><input type="checkbox" data-check={`m${m.n}-${wi}-${ai}`} /> <span>{typeof a === 'string' ? a : <>{a.text}: <a class="text-link" href={a.href} target="_blank" rel="noopener">Open my calculator</a></>}</span></label></li>)}
                   </ul>
                 </div>
               ))}

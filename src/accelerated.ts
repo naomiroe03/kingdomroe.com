@@ -91,7 +91,7 @@ export type Module = {
   unlocksLabel: string;
   intro: string;
   sessions: Session[];
-  fpa: { week: string; actions: string[] }[];
+  fpa: { week: string; actions: (string | { text: string; href: string })[] }[];
   walk: string;
   resources: { label: string; href: string; note?: string }[];
 };
@@ -130,7 +130,7 @@ export const MODULES: Module[] = [
       { title: 'Lab: Your Offer and Your Content Pillars', date: 'Tuesday, February 23, 2027, at 6:00 PM Central', start: six('2027-02-23') },
     ],
     fpa: [
-      { week: 'Week of February 9', actions: ['Attend the teaching on Zoom', 'Outline your signature coaching program and set your price'] },
+      { week: 'Week of February 9', actions: ['Attend the teaching on Zoom', 'Outline your signature coaching program and set your price', { text: 'Set your revenue goal with My Coaching Revenue Projection calculator', href: '/revenue-calculator-c41b7e2a/' }] },
       { week: 'Week of February 16', actions: ['Set up your business basics: your digital tools, LLC, business bank account, client agreement and policies'] },
       { week: 'Week of February 23', actions: ['Come to the lab', 'Create your 3 content pillars', 'Learn my Amen to Opt-In™ content strategy'] },
       { week: 'Week of March 2', actions: ['Post consistently using your content pillars', 'Create your free gift'] },
