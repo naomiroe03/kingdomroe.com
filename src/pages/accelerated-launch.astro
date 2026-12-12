@@ -163,37 +163,33 @@ const notFor = [
         <p class="narrow-copy offer-intro">Walk away with a niche, an offer, a content plan and a live launch campaign.</p>
       </div>
 
-      <div class="offer-card solo">
-        <p class="eyebrow">{A.name}</p>
+      <div class="offer-list">
+        <p class="eyebrow center">{A.name}</p>
         <h3>The Coaching Offer</h3>
         <ul class="checks">{coachingOffer.map((n) => <li>{n}</li>)}</ul>
       </div>
 
       <div class="ebook">
-        <p class="eyebrow center">Inside the eBook</p>
-        <div class="ebook-top">
-          <picture class="book-cover">
-            <source srcset="/images/called-now-what-ebook.webp" type="image/webp" />
-            <img src="/images/called-now-what-ebook.jpg" width="900" height="1200" loading="lazy" alt="The Called. Now What? eBook by Naomi Shaffer on a tablet: For Christian Coaches Called to the Online Space." />
-          </picture>
-          <div class="ebook-side">
-            <h3>Called. Now What?</h3>
-            <p class="ebook-blurb">This book is for Christians who are launching into the online space. It teaches you the foundational things you need to become a successful online coach and create offers people want to buy.</p>
-            <div class="chapters">
-              {ebook.map(([n, t, sub, items]) => (
-                <div class="chapter">
-                  <p class="num">{n}</p>
-                  <h4>{t}</h4>
-                  {sub && <p class="ch-sub">{sub}</p>}
-                  <ul>{(items as string[]).map((i) => <li>{i}</li>)}</ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div class="glossary">
-          <p class="num">Glossary in the back</p>
-          <p>50 niches in the 3 money zones (Health, Wealth and Relationships), plus the tools you need to use online.</p>
+        <picture class="book-cover">
+          <source srcset="/images/called-now-what-ebook.webp" type="image/webp" />
+          <img src="/images/called-now-what-ebook.png" width="935" height="1273" loading="lazy" alt="The Called. Now What? eBook by Naomi Shaffer on a tablet: For Christian Coaches Called to the Online Space." />
+        </picture>
+        <div class="ebook-side">
+          <p class="eyebrow">Inside the eBook</p>
+          <h3>Called. Now What?</h3>
+          <p class="ebook-blurb">This book is for Christians who are launching into the online space. It teaches you the foundational things you need to become a successful online coach and create offers people want to buy.</p>
+          <ol class="outline">
+            {ebook.map(([n, t, sub, items]) => (
+              <li>
+                <p class="ch"><span>{n}:</span> {t}{sub && <em> · {sub}</em>}</p>
+                <ul>{(items as string[]).map((i) => <li>{i}</li>)}</ul>
+              </li>
+            ))}
+            <li>
+              <p class="ch"><span>Glossary</span> in the back</p>
+              <ul><li>50 niches in the 3 money zones (Health, Wealth and Relationships)</li><li>The tools you need to use online</li></ul>
+            </li>
+          </ol>
         </div>
       </div>
 
@@ -322,35 +318,30 @@ const notFor = [
   .month .num { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--pink-deep); }
   .month h3 { font-family: var(--display); font-size: 30px; }
   .offer-intro { margin-top: 20px; font-size: 19px; }
-  .book-cover img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 14px 44px rgba(40, 15, 10, .18); }
-  .offer-card { background: #fff; border-radius: var(--radius); padding: 36px 40px; display: grid; gap: 22px; align-content: start; box-shadow: 0 10px 30px rgba(40, 15, 10, .06); }
-  .offer-card h3, .details h3 { font-family: var(--display); font-size: clamp(26px, 3vw, 32px); }
-  .offer-card.solo { max-width: 760px; margin: 0 auto; }
-  .offer-card.solo .eyebrow { margin-bottom: -12px; }
-  .ebook { max-width: 1080px; margin: 72px auto 0; display: grid; gap: 24px; }
-  .ebook-top { display: grid; grid-template-columns: 340px 1fr; gap: 44px; align-items: start; }
-  .ebook-side { display: grid; gap: 16px; }
+  .offer-list h3, .ebook-side h3, .details h3 { font-family: var(--display); font-size: clamp(26px, 3vw, 32px); }
   .ebook-side h3 { font-family: var(--display); font-size: clamp(30px, 3.6vw, 40px); }
+  .offer-list { max-width: 1080px; margin: 8px auto 0; display: grid; gap: 22px; }
+  .offer-list h3 { text-align: center; margin-top: -8px; }
+  .offer-list .checks { grid-template-columns: 1fr 1fr; column-gap: 48px; row-gap: 14px; font-size: 17px; }
+  .ebook { max-width: 1120px; margin: 80px auto 0; display: grid; grid-template-columns: 480px 1fr; gap: 56px; align-items: center; }
+  .book-cover img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 30px rgba(40, 15, 10, .22)); }
+  .ebook-side { display: grid; gap: 14px; }
+  .ebook-side .eyebrow { margin-bottom: -6px; }
+  .outline { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 16px; }
+  .outline .ch { font-family: var(--display); font-size: 22px; color: var(--ink); margin: 0; }
+  .outline .ch span { color: var(--pink-deep); }
+  .outline .ch em { font-family: var(--body, inherit); font-size: 15px; color: var(--pink-deep); }
+  .outline ul { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15.5px; }
   .spots { font-weight: 700; color: var(--pink-deep); font-size: 18px; }
   .ebook-blurb { font-size: 19px; }
-  .chapters { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 8px; }
-  .chapter { background: #fff; border-radius: var(--radius); border-top: 3px solid var(--pink); padding: 24px 22px; display: grid; gap: 6px; align-content: start; box-shadow: 0 10px 30px rgba(40, 15, 10, .06); }
-  .chapter .num, .glossary .num { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--pink-deep); }
-  .chapter h4 { font-family: var(--display); font-size: 26px; line-height: 1.15; }
-  .chapter > * { margin: 0; }
-  .chapter h4 { margin-top: 4px; }
-  .ch-sub { font-style: italic; color: var(--pink-deep); }
-  .chapter ul { margin: 10px 0 0 !important; padding-left: 18px; display: grid; gap: 8px; font-size: 15px; }
-  .glossary { background: #fff; border: 1px dashed var(--pink-line); border-radius: var(--radius); padding: 20px 24px; text-align: center; display: grid; gap: 6px; }
   .details { max-width: 720px; margin: 72px auto 0; background: #fff; border-radius: var(--radius); padding: 40px; display: grid; gap: 12px; text-align: center; justify-items: center; box-shadow: 0 10px 30px rgba(40, 15, 10, .06); }
   .details .btn { margin-top: 12px; }
   .details .fine { margin-top: 8px; }
   @media (max-width: 900px) {
-      .ebook-top { grid-template-columns: 1fr; gap: 28px; }
-    .book-cover { max-width: 320px; width: 100%; margin-inline: auto; }
-    .chapters { grid-template-columns: 1fr; }
-    .offer-card { padding: 28px 22px; }
-      .details { padding: 32px 22px; }
+              .details { padding: 32px 22px; }
+    .offer-list .checks { grid-template-columns: 1fr; }
+    .ebook { grid-template-columns: 1fr; gap: 28px; }
+    .book-cover { max-width: 340px; width: 100%; margin-inline: auto; }
   }
   .checks, .crosses { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; font-size: 18px; }
   .checks li, .crosses li { padding-left: 34px; position: relative; }
