@@ -118,12 +118,16 @@ async function sign(request, env, hook) {
   ).bind(email, name, signature, rec.plan, rec.terms_version, rec.signed_date,
     request.headers.get('cf-connecting-ip') || '', clean(request.headers.get('user-agent') || '', 300), rec.submitted_at).run();
 
-  // Email Naomi a copy (same Zapier step as the other agreements). A failure here never blocks the signature.
+  const s = await status(env, email);
+
+  // Email Naomi a copy, and (once paid) email the member their portal link, through Zapier.
+  // A failure here never blocks the signature.
+  rec.portal_open = s.paid;
+  rec.portal_url = new URL(AL_PORTAL, request.url).toString();
   try {
     if (hook) await fetch(hook, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(rec) });
   } catch {}
 
-  const s = await status(env, email);
   const headers = s.paid ? { 'set-cookie': await makeCookie(env, email) } : {};
   return json({ signed: true, paid: s.paid, portal: AL_PORTAL }, 200, headers);
 }
