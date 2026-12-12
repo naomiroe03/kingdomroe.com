@@ -35,8 +35,6 @@ const startHere = [
 const replays: { title: string; date: string; href: string }[] = [];
 const pdfs = [
   { label: 'Called. Now What? eBook (PDF)', href: LINKS.ebook },
-  { label: 'Daughter’s Identity Worksheet', href: LINKS.identityWorksheet },
-  { label: 'Purpose Birthing Worksheet', href: LINKS.purposeWorksheet },
   { label: 'My Coaching Revenue Projection (calculator)', href: '/revenue-calculator-c41b7e2a/' },
 ];
 
@@ -122,8 +120,9 @@ const tabs: [string, string, string?][] = [
             {m.resources.length > 0 && (
               <>
                 <h3>Your worksheets and tools</h3>
+                <p class="ws-tip">These are the worksheets from your eBook as Google Docs. Click one and Google will make you your own copy to type in.</p>
                 <ul class="list">
-                  {m.resources.map((d) => <li>{d.href ? <a class="text-link" href={d.href} target="_blank" rel="noopener">{d.label}</a> : <span>{d.label}</span>}{!d.href && <span class="soon-tag">Coming soon</span>}</li>)}
+                  {m.resources.map((d) => <li>{d.href ? <a class="text-link" href={d.href} target="_blank" rel="noopener">{d.label}</a> : <span>{d.label}</span>}{!d.href && <span class="soon-tag">{d.note ?? 'Coming soon'}</span>}</li>)}
                 </ul>
               </>
             )}
@@ -141,6 +140,7 @@ const tabs: [string, string, string?][] = [
 
       <div class="panel" role="tabpanel" id="panel-pdfs" aria-labelledby="tab-pdfs" hidden>
         <h2>eBook and Worksheets</h2>
+        <p>Your eBook has every worksheet inside. If you’d rather type your answers, each month gives you the same worksheets as Google Docs when that month opens. Click a worksheet and Google will make you your own copy.</p>
         <ul class="list">
           {pdfs.map((d) => <li>{d.href ? <a class="text-link" href={d.href} target="_blank" rel="noopener">{d.label}</a> : <span>{d.label}</span>}{!d.href && <span class="soon-tag">Coming soon</span>}</li>)}
         </ul>
@@ -263,5 +263,6 @@ const tabs: [string, string, string?][] = [
   .mod h3 { font-family: var(--display); font-size: 24px; margin: 26px 0 4px; }
   .walk { margin-top: 22px; padding: 16px 18px; border-radius: 12px; background: var(--brown); color: #f7e8ef; }
   .walk b { color: #fff; }
+  .ws-tip { font-size: 14px; color: var(--muted); margin: 0; }
   .tabs .lk::after { content: " 🔒"; }
 </style>

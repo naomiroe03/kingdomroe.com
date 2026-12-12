@@ -18,9 +18,25 @@ export const LINKS = {
   welcomeVideo: '', // YouTube, Vimeo or Loom link for the welcome and instructions video
   ebook: '', // Called. Now What? eBook (PDF)
   assessment: '', // Marketplace Assessment
-  identityWorksheet: '/90-day-portal-a7c3e19d/identity-worksheet/', // fillable, prints to PDF
-  purposeWorksheet: '/90-day-portal-a7c3e19d/purpose-worksheet/', // fillable, prints to PDF
 };
+
+// The Called. Now What? worksheets as Google Docs. The /copy link gives each member her own copy to type in.
+// They live in Naomi's Drive folder "90-Day Cohort Worksheets (Called. Now What?)".
+const doc = (id: string) => `https://docs.google.com/document/d/${id}/copy`;
+export const WORKSHEETS = {
+  identity: { label: 'Chapter 1: Spiritual and Marketplace Identity Assessment (worksheet)', href: doc('1t7Yw4Iyc-G7iiaVoBlQV0F59mWBRj97dD_8l-C49FCk') },
+  mindset: { label: 'Chapter 2: 7-Day Mindset Reset and 21-Day Prayer Guide', href: doc('1g3FAocIdtpIGVg5OYvo7P0ocT_s7plv1SJZD3gyb414') },
+  purpose: { label: 'Chapter 3: Purpose Birthing Worksheet', href: doc('1_TDMgbOIvULHBWHfJCNtbW46rnyPz9-kKT3g7tcOkyg') },
+  infrastructure: { label: 'Chapter 4: Digital Business Infrastructure Checklist', href: doc('1oyLmfwM1QvAAt7waq2rFn3ktU2JuDBJSNO7a5Bj99zA') },
+  rhythm: { label: 'Chapter 5: Revenue Goal and Weekly Operating Rhythm Planner', href: doc('1FNb-1GjRLQXPWI4aMN-VFugbk5S15ws4I2F2-qSJpHE') },
+  program: { label: 'Chapter 6: Signature Coaching Program Builder', href: doc('1BE0nLVrht0dtI3YQvm3dg_oODsGBiCihubL5EDnrvqY') },
+  protection: { label: 'Chapter 7: Business Protection Checklist', href: doc('1rV6NQYWoPwt88VHKrvYmg8Q4l_ZGqUyj38zcEaaucac') },
+  content: { label: 'Chapter 8: Amen to Opt-In™ Content Bank and Five-Part Video Script', href: doc('1j-FPqgR9sKLpd2gJ8Yiu5K93PDOg3uXXwqMIb9JaXo0') },
+  launch: { label: 'Chapter 9: 4 P’s Launch Campaign Planner', href: doc('1tUAcatguiXhaWYEQn6ETdOc1jNjEMnSm9DCXJv5srHk') },
+  review: { label: 'Chapter 10: Implementation Review and Accountability Tracker', href: doc('1z0AH0L4kU78TLQ94j-mfpfE9cse2k97w_KFD5cxyo_c') },
+  sustain: { label: 'Chapter 11: Business Sustainability Assessment (for after the program)', href: doc('136-TAOj3LNF25rFmIMX8RvAqlrVXJOCTI3M4C78Ndfg') },
+};
+const W = WORKSHEETS;
 
 export const TERMS_VERSION = 'December 12, 2026';
 
@@ -77,7 +93,7 @@ export type Module = {
   sessions: Session[];
   fpa: { week: string; actions: string[] }[];
   walk: string;
-  resources: { label: string; href: string }[];
+  resources: { label: string; href: string; note?: string }[];
 };
 
 const six = (d: string) => `${d}T18:00:00-06:00`;
@@ -93,15 +109,16 @@ export const MODULES: Module[] = [
     ],
     fpa: [
       { week: 'Week of January 12', actions: ['Attend the welcome and teaching on Zoom', 'Join the Telegram group and introduce yourself', 'Take your Marketplace Assessment with me in class', 'Read Chapter 1 of Called. Now What?'] },
-      { week: 'Week of January 19', actions: ['Complete your Daughter’s Identity Worksheet', 'Prayer, consecration and your mindset reset'] },
+      { week: 'Week of January 19', actions: ['Complete your Spiritual and Marketplace Identity Assessment worksheet', 'Start your 7-Day Mindset Reset and 21 days of prayer'] },
       { week: 'Week of January 26', actions: ['Come to the lab', 'Complete your Purpose Birthing Worksheet and write your “I help...” statement'] },
       { week: 'Week of February 2', actions: ['Choose your niche from the 3 money zones', 'Share your purpose statement in the Telegram group'] },
     ],
     walk: 'Your identity, your niche and your “I help...” statement.',
     resources: [
-      { label: 'Daughter’s Identity Worksheet', href: LINKS.identityWorksheet },
-      { label: 'Purpose Birthing Worksheet', href: LINKS.purposeWorksheet },
-      { label: 'Your Marketplace Assessment', href: LINKS.assessment },
+      W.identity,
+      W.mindset,
+      W.purpose,
+      { label: 'Your Marketplace Assessment', href: LINKS.assessment, note: 'We take it together in class' },
     ],
   },
   {
@@ -119,7 +136,7 @@ export const MODULES: Module[] = [
       { week: 'Week of March 2', actions: ['Post consistently using your content pillars', 'Create your free gift'] },
     ],
     walk: 'Your offer, your price and your content plan.',
-    resources: [{ label: 'My Coaching Revenue Projection (calculator)', href: '/revenue-calculator-c41b7e2a/' }],
+    resources: [W.program, W.rhythm, { label: 'My Coaching Revenue Projection (calculator)', href: '/revenue-calculator-c41b7e2a/' }, W.infrastructure, W.protection, W.content],
   },
   {
     n: 3, phase: 'Month 3', title: 'Launch',
@@ -138,7 +155,7 @@ export const MODULES: Module[] = [
       { week: 'Week of April 6', actions: ['Prosper: follow up, enroll clients and celebrate', 'The program ends Friday, April 9, 2027'] },
     ],
     walk: 'A live launch and your first sales conversations.',
-    resources: [],
+    resources: [W.launch, W.review, W.sustain],
   },
 ];
 
