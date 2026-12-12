@@ -6,11 +6,19 @@ import { APPLY_URL, COHORT } from '../site';
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 const focus = [
-  'Christian identity and purpose',
-  'Ministry leadership and transferable expertise',
-  'Coaching and service-business creation',
-  'Organic content and online visibility',
-  'Client attraction and enrollment',
+  'Spiritual and marketplace advisory',
+  'Organic content strategy that attracts clients',
+  'Online sales strategy',
+  'Branding and visibility',
+  'Website audits and creation',
+];
+
+const offerings = [
+  ['One-on-One Consulting and Spiritual Advisory', 'For Christian coaches who want private, personal guidance.'],
+  ['Group Coaching Programs', 'For new and emerging online Christian coaches.'],
+  ['Training Materials and Digital Products', 'Resources you can use at your own pace.'],
+  ['Live Online Workshops', 'Focused teaching you can join from anywhere.'],
+  ['In-Person Events and Speaking Engagements', 'For churches, conferences and gatherings.'],
 ];
 
 const whereYouAre = [
@@ -21,10 +29,10 @@ const whereYouAre = [
 ];
 
 const phases = [
-  ['I', 'Identity', 'When your identity is intact and you understand your spiritual side and how you function in the marketplace, you show up with confidence. We start with my Marketplace Assessment.'],
-  ['II', 'Purpose and Alignment', 'When you understand the purpose God has called you to, you understand the people you serve. Things become clear, and you align with your assignment.'],
-  ['III', 'Build', 'Now you build offers and programs that attract the right people. You create from foundation, not inspiration.'],
-  ['IV', 'Impact and Income', 'When these three align with who you are as a daughter of the King, you attract the right audience, ready to buy. You make impact while making income.'],
+  ['I', 'We Don’t Do Business Like Everyone Else', 'As Christian women in business, we are different. We must understand our spiritual identity to show up in our businesses with power and authority.'],
+  ['II', 'Purpose Is Birthed From Identity', 'When you know your spiritual identity, purpose is birthed. It’s what you were created to be and called to do. When you move from purpose, it’s a drive like no other, and it’s the only way you should do anything.'],
+  ['III', 'Purpose Builds With Confidence', 'Because you’re moving from purpose, you build with confidence and intentionality.'],
+  ['IV', 'Then You Launch Into the Deep', 'You launch out into the deep with full authority and power, because you’re backed by heaven’s alignment and God’s assignment on your life.'],
 ];
 
 const testimonies = [
@@ -119,10 +127,10 @@ const piles = [
         <img src="/images/naomi-black.jpg" alt="Prophet Naomi Shaffer, Christian Content Sales Strategist, in a black shirt" width="900" height="1080" />
       </div>
       <div class="hero-copy">
-        <p class="eyebrow">For the called woman</p>
+        <p class="eyebrow">Welcome to Kingdom Roe Coaching &amp; Consulting</p>
         <h2>You Carry Authority in Every Room. It’s Time Your Content Attracted Clients Too.</h2>
         <hr class="rule" />
-        <p class="lede">I’m Naomi Shaffer, a Christian Content Sales Strategist. I help online Christian coaches create aligned offers and strategically market them through organic content designed to attract their ideal clients and create more sales opportunities on social media, even if they’re just getting started online.</p>
+        <p class="lede">I’m Naomi Shaffer, Christian Content Sales Strategist and spiritual advisor. I help online Christian coaches create aligned offers and strategically market them through organic content designed to attract their ideal clients and create more sales opportunities on social media, even if they’re just getting started online.</p>
         <div class="cta-pair"><a class="btn" href="#apply">I’m Ready to Attract Clients <Fragment set:html={arrow} /></a></div>
       </div>
     </div>
@@ -133,7 +141,7 @@ const piles = [
     <div class="wrap center">
       <p class="belief-line">Your years of service were preparation. What you have learned, developed and carried can become the solution someone else is praying for, with the right strategy and positioning.</p>
       <hr class="rule" />
-      <p class="eyebrow">What we focus on at Kingdom Roe Coaching &amp; Consulting</p>
+      <p class="eyebrow">How we help you grow</p>
       <ul class="chips focus-chips">{focus.map((f) => <li>{f}</li>)}</ul>
     </div>
   </section>
@@ -176,17 +184,33 @@ const piles = [
   <section class="band" id="method">
     <div class="wrap">
       <div class="section-head center">
-        <p class="eyebrow">Let me introduce you to</p>
+        <p class="eyebrow">What I believe</p>
         <h2>The Called Method™</h2>
         <hr class="rule" />
-        <p class="lede narrow">This is the method I use in my programs. It takes you from knowing who you are to a sustainable online coaching business that creates impact and income.</p>
+        <p class="lede narrow">I call this The Called Method™. I believe every Christian woman should walk in her purposeful coaching business aligned with heaven. Her spiritual identity births her purpose, and her purpose helps her build with structure, strategy and confidence. This is the methodology I use in all of my offers.</p>
       </div>
       <div class="phases">
         {phases.map(([n, t, d]) => (
           <div class="phase"><span class="num">{n}</span><h3>{t}</h3><p>{d}</p></div>
         ))}
       </div>
-      <p class="phases-tag">Identity. Purpose and Alignment. Build. Impact and Income.</p>
+      <p class="phases-tag">Identity. Purpose. Build. Launch.</p>
+    </div>
+  </section>
+
+  <!-- What we offer -->
+  <section class="band white" id="offerings">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Kingdom Roe Coaching &amp; Consulting</p>
+        <h2>What We Offer</h2>
+        <hr class="rule" />
+      </div>
+      <div class="offerings">
+        {offerings.map(([t, d]) => (
+          <div class="where-item"><h3>{t}</h3><p>{d}</p></div>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -268,6 +292,30 @@ const piles = [
   </section>
 
   <!-- Closing -->
+  <section class="band white" id="work-with-me">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Ways to work with me</p>
+        <h2>Choose Your Next Step</h2>
+        <hr class="rule" />
+      </div>
+      <div class="offer-pair">
+        <div class="offer-card">
+          <p class="offer-tag">Group cohort · 90 days</p>
+          <h3>90-Day Accelerated Launch Cohort</h3>
+          <p>For new and emerging online Christian coaches ready to build an aligned offer and launch it with organic content. We begin Tuesday, January 12, 2027. Only 12 spots.</p>
+          <a class="btn" href="/accelerated-launch/">See the Cohort <Fragment set:html={arrow} /></a>
+        </div>
+        <div class="offer-card">
+          <p class="offer-tag">One-on-one · Six months</p>
+          <h3>Called to Coach Private Advisory™</h3>
+          <p>For online Christian coaches ready to attract more clients, increase sales and build sustainable income. Six months of one-on-one private coaching and strategic advisory.</p>
+          <a class="btn" href="/discovery-call/">Apply for Private Advisory <Fragment set:html={arrow} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="band closing-band" id="apply">
     <div class="wrap">
       <div class="closing">
@@ -324,6 +372,15 @@ const piles = [
   #apply { scroll-margin-top: 80px; }
   .belief-line { font-family: var(--display); font-style: italic; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.35; color: var(--ink); max-width: 1000px; margin: 0 auto; }
   .belief .rule { margin: 32px auto 30px; }
+  .offerings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 48px; max-width: 1000px; margin-inline: auto; }
+  .offerings .where-item h3 { font-family: var(--display); font-size: 23px; font-weight: 600; line-height: 1.3; }
+  .offer-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1000px; margin-inline: auto; }
+  .offer-card { background: var(--cream, #faf5f2); border-top: 6px solid var(--pink); border-radius: 16px; padding: 40px 32px; display: grid; gap: 14px; align-content: start; justify-items: start; }
+  .offer-card h3 { font-family: var(--display); font-size: 30px; font-weight: 600; line-height: 1.2; }
+  .offer-tag { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 600; color: var(--pink-deep); }
+  .offer-card .btn { margin-top: 8px; }
+  @media (max-width: 900px) { .offerings { grid-template-columns: 1fr 1fr; } .offer-pair { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .offerings { grid-template-columns: 1fr; } .offer-card { padding: 32px 22px; } }
   .chips.focus-chips { justify-content: center; max-width: 1000px; margin: 20px auto 0; }
   .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .chips li { background: var(--pink-soft); color: var(--pink-deep); font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; border-radius: 4px; }
