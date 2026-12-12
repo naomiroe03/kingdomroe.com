@@ -1,81 +1,14 @@
 ---
-import MyStory from '../../components/MyStory.astro';
-import NetworkCollage from '../../components/NetworkCollage.astro';
-// The 90-Day Accelerated Launch Cohort: the page to enroll. She reads the terms, checks the box,
-// types her full name and email, then picks Pay in Full or Pay Monthly and goes to Stripe.
-// A copy of her signed agreement is saved on the website and emailed to Naomi.
+// The 90-Day Accelerated Launch Cohort: the page to enroll.
+// She sees what she gets and the promise, then picks Pay in Full or Pay Monthly and goes to Stripe.
+// After she pays, Zapier sends her the welcome email with her client agreement to sign.
+// Once she signs, her members' portal opens.
+// Prices, dates and terms live in src/accelerated.ts and src/site.ts.
 import Base from '../../layouts/Base.astro';
 import { ACCELERATED as A, EMAIL } from '../../site';
+import { INCLUDED, PROMISE, TERMS, TERMS_VERSION } from '../../accelerated';
 
-const TERMS_VERSION = 'December 8, 2026';
-
-// Same terms as Visible & Launched™, changed for the 90 days. Edit the wording here.
-const terms = [
-  ['The Program', `The ${A.name} (the “Program”), built on The Called Method™, is offered by Naomi Roe LLC, doing business as Kingdom Roe Coaching &amp; Consulting. The Program runs from ${A.begins} to ${A.ends} and includes live group coaching held on Zoom, access to a private Telegram group for conversations and support with Naomi Shaffer, the Called. Now What? Workbook (PDF) and access to the Kingdom Roe digital portal. Dates and times may change, and we will let you know as soon as possible if a session must be rescheduled.`],
-  ['Your Investment and Payment Commitment', `The regular investment for the Program is ${A.originalPrice}. The sale investment is ${A.price}. The Program is not a pay-as-you-go program. By enrolling, you commit to the full investment. If you choose a payment plan, the full balance remains due and payable to Naomi Roe LLC, regardless of your attendance, participation or withdrawal from the Program.`],
-  ['Payment Options', `<strong>Pay in Full:</strong> ${A.price}, paid when you enroll. No deposit is needed.<br><strong>Pay Monthly (enroll before January 1, 2027):</strong> a $97 deposit when you enroll, then $300 due January 1 to 5, $300 due February 1 to 5 and $300 due March 1 to 5, 2027.<br><strong>Pay Monthly (enroll January 1 to 10, 2027):</strong> $397 when you enroll (the $97 deposit and your January payment), then $300 due February 1 to 5 and $300 due March 1 to 5, 2027.<br>Monthly payments total ${A.price}. You will receive an email with a link to pay before each payment is due. Enrollment closes ${A.enrollmentCloses}.`],
-  ['Late or Missed Payments', `If a monthly payment is not received by the 5th of the month, your access to the live Zoom sessions, the Telegram group and the digital portal may be paused until your payment is made. The full balance remains due.`],
-  ['Digital Products and Portal Access', `Upon payment, you receive immediate access to the Kingdom Roe digital portal and the digital products in it. Because digital products can be accessed and downloaded right away, they cannot be returned.`],
-  ['Cancellation Within 3 Days', `You may cancel within three (3) calendar days of your payment date. Because of the immediate access to digital products and the administrative costs of enrollment, a non-refundable portion of twenty-five percent (25%) to forty percent (40%) of the amount paid will be retained by Naomi Roe LLC. Any refund issued will be the amount paid, minus the retained portion. The $97 deposit is non-refundable.`],
-  ['Cancellation After 3 Days', `After the three (3) day cancellation period, all refunds are at the sole discretion of Naomi Roe LLC. A request for a refund before the Program start date must be made in writing. Naomi Roe LLC will respond by email or schedule a call to review the request. Any approved refund remains subject to the retained portion described above.`],
-  ['Loss of Access', `Upon cancellation, your access to the digital portal and all products in it will end within twenty-four (24) hours.`],
-  ['How to Cancel', `Email <a href="mailto:${EMAIL}">${EMAIL}</a> with “Cancel” in the subject line. Your cancellation date is the date Naomi Roe LLC receives your email.`],
-  ['Earnings Disclaimer', `Any income or earnings you receive is based upon your experience, expertise and work ethic. Earning potential and amount is not promised or guaranteed. Kingdom Roe Coaching &amp; Consulting, Naomi Roe LLC and Naomi Shaffer do not promise that you will earn a specific amount of income, gain a specific number of clients or reach a specific result. Testimonials and examples are the experiences of others and are not a promise of your results.`],
-  ['Consulting and Coaching, Not Legal Advice or Therapy', `The Program provides consulting and coaching. It is not legal advice or therapy. Naomi Shaffer is a licensed pastor and minister. Any ministry counseling or emotional support offered is spiritual in nature and is received at your own discretion. You are responsible for your own decisions, actions and results.`],
-  ['Your Participation', `You agree to attend live sessions or review the replays, complete your faith-performing actions, and take part in the Telegram group with honor and respect. Your results depend on the work you put in.`],
-  ['Our Content Belongs to Us', `All Program materials, including teachings, workbooks, templates, recordings, the portal and the names The Called Method™ and ${A.name}, belong to Naomi Roe LLC. They are for your personal use only. You may not copy, record, share, sell, teach or create products from them without written permission.`],
-  ['Community and Confidentiality', `Please keep what other members share confidential, and treat everyone with respect. Anyone who is disruptive or disrespectful may be removed from the Program and the community without a refund.`],
-  ['Governing Law', `This agreement is governed by the laws of the State of Mississippi. Any dispute will be brought in the state or federal courts located in or serving Lowndes County, Mississippi. Before filing any claim, you agree to first contact us in writing and allow thirty (30) days to resolve it in good faith.`],
-  ['Entire Agreement', `These terms, your receipt, the terms shown at checkout and the <a href="/terms/" target="_blank" rel="noopener">Terms of Use</a> are the entire agreement between you and Naomi Roe LLC. If any part is found to be invalid, the rest remains in full effect.`],
-  ['Your Electronic Signature', `You confirm that you are at least 18 years old. Checking the box below and typing your name counts as your electronic signature, which Mississippi law recognizes under the Uniform Electronic Transactions Act.`],
-];
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-
-// Sales stories from the Proof Bank. Initials only.
-const sales = [
-  { initials: 'L', label: 'L. · Brand New to Business', title: '“I Wasn’t an Entrepreneur”',
-    quote: 'I wasn’t an entrepreneur and didn’t think I had anything to offer. I made my post. Not even 12 hours later, I received my first inquiry. Then 24 hours later, that inquiry turned into a paid booking!' },
-  { initials: 'KG', label: 'K.G. · Service Provider', title: 'From 21 Followers to Her Best Month',
-    body: 'She came in with 21 TikTok followers. We built her offer and her content strategy. One post brought over 1,100 followers and more than 100 messages in a single day, and she booked new clients straight from TikTok.' },
-  { initials: 'K', label: 'K. · From a Corporate Career', title: 'From the Corporate World to Her Own Offer',
-    quote: 'I had worked in the corporate world right out of high school. I knew it was in me, but little did I know it was my purpose. On day 7, I posted my offer and got someone wanting to hear more about what I do, and also job offers.' },
-  { initials: 'KP', label: 'K.P. · Cohort Client', title: 'Clarity, a Full Offer and the Confidence to Invite',
-    quote: 'I got clarity on who I’m called to serve and how to speak to her. By the end, I had a full offer mapped out, and the confidence to go live, post consistently, and actually invite people into what I offer.' },
-  { initials: 'Z', label: 'Z. · Cohort Client', title: 'An Offer by Day 5',
-    quote: 'The Holy Spirit gave me vision to launch a business that pertained to something I have already been doing. I actually created that business years ago but never went forward. I was able to come up with a business offer during day 5. I am more confident, excited, and ready to do what God has called me to do.' },
-  { initials: 'TH', label: 'T.H. · Pastor', title: 'An Offer Built From Her Expertise and Ministry',
-    body: 'She came in with business knowledge and years of pastoral experience, but no offer bringing them together. In 90 days, she combined both into an offer for churches and pastors who want home-based businesses like hers.' },
-];
-
-const picks = ['TH', 'KP', 'K', 'KG'].map((i) => sales.find((t) => t.initials === i)!);
-
-const changes = [
-  { word: 'Sales', shots: ['t-sale', 't-books', 't-97'], text: 'Here’s what happens when you start connecting with the people you’re called to serve. They start asking you questions about how they can join what you have.' },
-  { word: 'Clarity', shots: ['t-plan', 't-hands', 't-first'], text: 'You start answering questions through your content for people who want what you’ve got. People who are looking for you. People who are ready to work with you.' },
-  { word: 'Breakthrough', shots: ['t-3hours', 't-73', 't-gold'], text: 'Instead of posting inspiration and collecting hearts that are really just amens, you start attracting people who desire what you have to say. <strong>“I want what you have.”</strong>' },
-];
-
-const months = [
-  ['Month 1', 'Foundation', 'Know who you are, what you offer and who it’s for. You’ll take my Marketplace Assessment and align your mindset for wealth.'],
-  ['Month 2', 'Client Attraction', 'Get clear on your client attraction and learn how to create content that attracts the right people.'],
-  ['Month 3', 'Launch', 'Launch your offer with confidence and learn a sales strategy that connects you with the right people.'],
-];
-
-const forYou = [
-  'You’re ready for sisterhood, to connect with like-minded women who are on the same journey.',
-  'You need intimate support through a group chat where we can talk at any time.',
-  'You’re able to be coached and follow a strategic plan.',
-  'You’re ready to build together in online sessions.',
-  'You’re ready to take that leap of faith and invest in your future.',
-];
-
-const notFor = [
-  'You want overnight results without doing the work.',
-  'You aren’t willing to show up online and post consistently.',
-  'You want the information but won’t complete the homework.',
-  'You don’t want prayer and faith to be part of your business.',
-  'You aren’t ready to make a decision for your business now.',
-];
 ---
 <Base
   focused
@@ -85,13 +18,19 @@ const notFor = [
   <section class="band agree" id="enroll">
     <div class="wrap">
       <div class="card">
-        <p class="eyebrow">The Called Method™</p>
+        <p class="eyebrow">Enroll</p>
         <h1>{A.name}</h1>
         <hr class="rule" />
-        <div class="welcome">
-          <p>Many Christian coaches have a hard time anchoring their true self in their coaching. They feel they have to measure up to someone else’s idea of how a coach should be. But if God led you here, there is purpose and truth in what you have to offer.</p>
-          <p>In 90 days, we anchor who you are, align your offer with your calling and create content that attracts paying clients. <strong>It’s time to walk in your truth.</strong></p>
-          <p class="sig">Naomi</p>
+
+        <div class="get">
+          <h2>Here’s What You’ll Get in Your 90 Days</h2>
+          <ul class="ticks">{INCLUDED.map((i) => <li>{i}</li>)}</ul>
+          <p class="plus">And on top of that, you’ll get my eBook, <em>Called. Now What?</em></p>
+        </div>
+
+        <div class="promise-box">
+          <p class="eyebrow">The promise</p>
+          <p class="promise-line">{PROMISE}</p>
         </div>
 
         <dl class="facts">
@@ -100,66 +39,53 @@ const notFor = [
           <div><dt>Enrollment closes</dt><dd>{A.enrollmentCloses}</dd></div>
         </dl>
 
-        <div class="price">
+        <div class="price" id="pay">
           <p class="was">Regular price <s>{A.originalPrice}</s></p>
-          <p class="now">Sale price {A.price}</p>
-          <div class="plans">
-            <div class="plan">
-              <h3>Pay in Full</h3>
-              <p class="amt">{A.price}</p>
-              <p>Paid when you enroll. No deposit needed.</p>
-            </div>
-            <div class="plan">
-              <h3>Pay Monthly</h3>
-              <p class="amt" id="m-amt">$300 a month</p>
-              <p class="dep" id="m-desc">Deposit is $97 today. Next payment is due January 1 to 5, 2027.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="step" id="terms-step">
-          <h2>Before You Enroll</h2>
-          <p>Please take a few quiet moments to carefully read the terms and conditions below. When you reach the end, check the box to confirm that you have read and agree to them. Then type your full name and email, and choose how you would like to pay.</p>
-        </div>
-
-        {A.open ? (
-          <form id="agree-form" novalidate>
-            <details class="terms" id="terms">
-              <summary>Read the Terms and Conditions <span class="hint">Tap to open</span></summary>
-              <div class="scroll" id="scroll" tabindex="0">
-                {terms.map(([h, body]) => (
-                  <section>
-                    <h3>{h}</h3>
-                    <p set:html={body}></p>
-                  </section>
-                ))}
-                <p class="end">End of the terms and conditions. Last updated {TERMS_VERSION}.</p>
+          <p class="spots">Only 12 spots to fill.</p>
+          {A.open ? (
+            <div class="plans">
+              <div class="plan">
+                <h3>Pay in Full</h3>
+                <p class="amt">{A.price}</p>
+                <p>Paid when you enroll. No deposit and no monthly payments.</p>
+                <a class="btn" href={A.payInFull}>Pay in Full: {A.price} <Fragment set:html={arrow} /></a>
               </div>
-            </details>
-
-            <label class="agreebox">
-              <input type="checkbox" id="cb" disabled />
-              <span>I have read and agree to all of the {A.name} Terms and Conditions, including the Earnings Disclaimer and the payment terms.</span>
-            </label>
-            <p class="note" id="cbnote">Open the terms and read to the end to check the box.</p>
-
-            <div class="fields">
-              <label>Your full legal name<input type="text" id="f-name" autocomplete="name" required /></label>
-              <label>Your email<input type="email" id="f-email" autocomplete="email" required /></label>
+              <div class="plan">
+                <h3>Pay Monthly</h3>
+                <p class="amt">$325 a month</p>
+                <p class="dep" id="m-desc">A $97 deposit today. Then $325 is due January 1 to 5, February 1 to 15 and March 1 to 15, 2027.</p>
+                <a class="btn brown" id="go-monthly" href={A.monthlyDeposit} data-jan={A.monthlyJanuary}>Pay Monthly: $97 Deposit <Fragment set:html={arrow} /></a>
+              </div>
             </div>
-            <input type="text" id="f-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          ) : (
+            <p class="closed">Enrollment is closed. Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> to be the first to know when it opens again.</p>
+          )}
+          <p class="closed" id="closed" hidden>Enrollment for this cohort closed {A.enrollmentCloses}. Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> to be the first to know when it opens again.</p>
+        </div>
 
-            <div class="paybtns">
-              <button type="submit" class="btn off" data-plan="full" aria-disabled="true">Pay in Full: {A.price}</button>
-              <button type="submit" class="btn brown off" data-plan="monthly" id="go-monthly" aria-disabled="true">Pay Monthly: $97 Deposit</button>
-            </div>
-            <p class="note" id="note">Check the box and type your name and email to continue.</p>
-          </form>
-        ) : (
-          <p class="closed">Enrollment is closed. Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> to be the first to know when it opens again.</p>
-        )}
-        <p class="closed" id="closed" hidden>Enrollment for this cohort closed {A.enrollmentCloses}. Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> to be the first to know when it opens again.</p>
-        <p class="fine">Your payment is completed securely through Stripe. Questions first? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+        <div class="next">
+          <p class="next-h">What happens after you pay</p>
+          <ol>
+            <li>You’ll get a welcome email with your client agreement.</li>
+            <li>Read your agreement and sign it electronically.</li>
+            <li>Your private members’ portal opens, and we begin Tuesday, January 12, 2027.</li>
+          </ol>
+        </div>
+
+        <details class="terms" id="terms">
+          <summary>Read the Terms and Conditions <span class="hint">Tap to open</span></summary>
+          <div class="scroll" tabindex="0">
+            {TERMS.map(([h, body]) => (
+              <section>
+                <h3>{h}</h3>
+                <p set:html={body}></p>
+              </section>
+            ))}
+            <p class="end">End of the terms and conditions. Last updated {TERMS_VERSION}.</p>
+          </div>
+        </details>
+
+        <p class="fine">Your payment is completed securely through Stripe. Results vary. Income and client results aren’t guaranteed. Questions first? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
         <div class="talk">
           <p class="talk-h">Want to talk first?</p>
           <p>Jump on a free 20-minute call with me, and let’s talk about you joining the 90-Day Accelerated Launch Cohort.</p>
@@ -170,87 +96,42 @@ const notFor = [
   </section>
 </Base>
 
-<script is:inline define:vars={{ links: { full: A.payInFull, deposit: A.monthlyDeposit, january: A.monthlyJanuary }, version: TERMS_VERSION, cohort: A.name }}>
+<script is:inline>
   (function () {
-    var form = document.getElementById('agree-form');
-    if (!form) return;
     // Dates are checked in Central time.
     var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); // YYYY-MM-DD
-    var january = today >= '2027-01-01';
+    var plans = document.querySelector('.plans');
+    if (!plans) return;
     if (today > '2027-01-10') {
-      form.hidden = true;
-      document.getElementById('terms-step').hidden = true;
+      plans.hidden = true;
       document.getElementById('closed').hidden = false;
       return;
     }
-    if (january) {
-      document.getElementById('m-amt').textContent = '$300 a month';
-      document.getElementById('m-desc').textContent = 'Today is $397 (deposit and January). Next payment is due February 1 to 5, 2027.';
-      document.getElementById('go-monthly').textContent = 'Pay Monthly: $397 Today';
+    // Enrolling January 6 to 10: the first payment is $422 (the $97 deposit and the January payment).
+    if (today >= '2027-01-06') {
+      var b = document.getElementById('go-monthly');
+      b.href = b.dataset.jan;
+      b.firstChild.textContent = 'Pay Monthly: $422 Today ';
+      document.getElementById('m-desc').textContent = 'Because you are enrolling after January 5, today’s payment is $422: your $97 deposit and your January payment of $325. Then $325 is due February 1 to 15 and March 1 to 15, 2027.';
     }
-    var terms = document.getElementById('terms');
-    var scroll = document.getElementById('scroll');
-    var cb = document.getElementById('cb');
-    var cbnote = document.getElementById('cbnote');
-    var nameEl = document.getElementById('f-name');
-    var emailEl = document.getElementById('f-email');
-    var btns = form.querySelectorAll('button[data-plan]');
-    var note = document.getElementById('note');
-    var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
-
-    // The box unlocks once she has opened the terms and scrolled to the end.
-    function checkEnd() {
-      if (!terms.open || !cb.disabled) return;
-      if (scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 24) {
-        cb.disabled = false;
-        cbnote.textContent = 'Thank you for reading. You may now check the box.';
-      }
-    }
-    terms.addEventListener('toggle', function () { if (terms.open) setTimeout(checkEnd, 50); });
-    scroll.addEventListener('scroll', checkEnd);
-
-    function ready() {
-      var ok = cb.checked && nameEl.value.trim().length > 1 && emailOk(emailEl.value.trim());
-      btns.forEach(function (b) { b.classList.toggle('off', !ok); b.setAttribute('aria-disabled', ok ? 'false' : 'true'); });
-      note.textContent = ok ? 'Thank you. Choose how you would like to pay.' : 'Check the box and type your name and email to continue.';
-      return ok;
-    }
-    cb.addEventListener('change', ready);
-    nameEl.addEventListener('input', ready);
-    emailEl.addEventListener('input', ready);
-    ready();
-
-    var plan = 'full';
-    btns.forEach(function (b) { b.addEventListener('click', function () { plan = b.dataset.plan; }); });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (e.submitter && e.submitter.dataset.plan) plan = e.submitter.dataset.plan;
-      if (!ready() || document.getElementById('f-hp').value) return;
-      btns.forEach(function (b) { b.classList.add('off'); });
-      note.textContent = 'One moment. Opening your secure payment...';
-      var name = nameEl.value.trim(), email = emailEl.value.trim();
-      var url = plan === 'full' ? links.full : (january ? links.january : links.deposit);
-      var planText = plan === 'full' ? 'Pay in Full ($997)' : (january ? 'Pay Monthly ($397 today, then $300 in February and March)' : 'Pay Monthly ($97 deposit, then $300 in January, February and March)');
-      var data = {
-        program: cohort,
-        name: name,
-        email: email,
-        plan: planText,
-        terms_version: version,
-        agreed: 'Yes: read to the end and checked the box. I have read and agree to all of the ' + cohort + ' Terms and Conditions, including the Earnings Disclaimer and the payment terms.',
-      };
-      var dest = url + (url.indexOf('?') < 0 ? '?' : '&') + 'prefilled_email=' + encodeURIComponent(email);
-      var done = false;
-      function leave() { if (!done) { done = true; window.location.href = dest; } }
-      setTimeout(leave, 4000);
-      fetch('/api/agreement', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-        .then(leave, leave);
-    });
+    if (location.hash === '#terms') document.getElementById('terms').open = true;
   })();
 </script>
 
 <style>
+  .get { display: grid; gap: 14px; }
+  .get h2 { font-size: clamp(24px, 3vw, 30px); text-align: center; }
+  .ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .ticks li { position: relative; padding-left: 30px; font-size: 17px; line-height: 1.55; }
+  .ticks li::before { content: "✓"; position: absolute; left: 4px; top: 0; color: var(--pink); font-weight: 700; }
+  .plus { text-align: center; font-family: var(--display); font-size: 22px; color: var(--ink); margin: 6px 0 0; }
+  .promise-box { text-align: center; display: grid; gap: 10px; padding: 26px 18px; border-radius: 12px; background: var(--pink-faint, #fbeef4); }
+  .promise-line { font-family: var(--display); font-size: clamp(24px, 3vw, 32px); line-height: 1.25; color: var(--ink); margin: 0; }
+  .spots { color: var(--pink-deep, #a0306a); font-weight: 700; margin: 0; }
+  .plan .btn { justify-content: center; margin-top: 8px; white-space: normal; }
+  .next { border: 1px solid var(--pink-line); border-radius: 12px; padding: 20px 22px; }
+  .next-h { font-weight: 700; color: #111; margin: 0 0 8px; }
+  .next ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
   .opening { padding-block: 96px 64px; }
   .opening h1 { font-size: clamp(38px, 6vw, 64px); max-width: 860px; margin-inline: auto; margin-top: 14px; }
   .opening-cta { justify-content: center; margin-top: 32px; }

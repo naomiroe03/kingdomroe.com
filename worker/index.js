@@ -5,9 +5,11 @@
 // POST /api/portal-signin saves a 90-Day portal sign-in (name and email) in KV.
 // POST /api/agreement  saves a signed enrollment agreement and emails Naomi a copy through Zapier.
 // The Rules of Engagement prayer portal routes live in ./roe.js.
+// The 90-Day enrollments, client agreement and private portal live in ./al.js.
 // Everything else is the normal static site.
 
 import { handleRoe } from './roe.js';
+import { handleAccelerated } from './al.js';
 
 const PORTAL = '/8-day-shift-portal-fok2mhs2/';
 const MAX_FILE = 10 * 1024 * 1024;
@@ -172,6 +174,8 @@ export default {
     const url = new URL(request.url);
     const roe = await handleRoe(request, env, url, ctx);
     if (roe) return roe;
+    const al = await handleAccelerated(request, env, url, hook(env));
+    if (al) return al;
     if (url.pathname === '/api/homework') {
       if (request.method !== 'POST') return go(url, PORTAL + '#homework');
       return handleHomework(request, env);
