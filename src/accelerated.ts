@@ -130,13 +130,13 @@ export const MODULES: Module[] = [
       { title: 'Lab: Your Offer and Your Content Pillars', date: 'Tuesday, February 23, 2027, at 6:00 PM Central', start: six('2027-02-23') },
     ],
     fpa: [
-      { week: 'Week of February 9', actions: ['Attend the teaching on Zoom', 'Outline your signature coaching program and set your price', { text: 'Set your revenue goal with My Coaching Revenue Projection calculator', href: '/revenue-calculator-c41b7e2a/' }] },
+      { week: 'Week of February 9', actions: ['Attend the teaching on Zoom', 'Outline your signature coaching program and set your price', { text: 'Set your revenue goal with the Coaching Revenue Potential Calculator', href: '/revenue-calculator-c41b7e2a/' }] },
       { week: 'Week of February 16', actions: ['Set up your business basics: your digital tools, LLC, business bank account, client agreement and policies'] },
       { week: 'Week of February 23', actions: ['Come to the lab', 'Create your 3 content pillars', 'Learn my Amen to Opt-In™ content strategy'] },
       { week: 'Week of March 2', actions: ['Post consistently using your content pillars', 'Create your free gift'] },
     ],
     walk: 'Your offer, your price and your content plan.',
-    resources: [W.program, W.rhythm, { label: 'My Coaching Revenue Projection (calculator)', href: '/revenue-calculator-c41b7e2a/' }, W.infrastructure, W.protection, W.content],
+    resources: [W.program, W.rhythm, { label: 'Coaching Revenue Potential Calculator', href: '/revenue-calculator-c41b7e2a/' }, W.infrastructure, W.protection, W.content],
   },
   {
     n: 3, phase: 'Month 3', title: 'Launch',
