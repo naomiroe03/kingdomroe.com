@@ -68,7 +68,7 @@ const offerIncluded = [
   'Learn my 4 P’s Launch Strategy (Pray, Plan, Post, Prosper)',
   'A hands-on walk-through of my Purpose Birthing Process™ questionnaire, with me',
   'Access to my full Marketplace Assessment, with your results across 12 areas',
-  'A copy of my digital eBook',
+  'A copy of my digital eBook, Called. Now What?',
   'A private group chat with like-minded women',
   'Hands-on coaching with me: ask your questions in the group daily',
   '7-Day Mindset Reset and 21 days of prayer and Scripture',
@@ -185,7 +185,10 @@ const notFor = [
       </div>
 
       <div class="offer-grid">
-        <div class="book-slot" aria-label="eBook cover coming soon"><span>eBook cover<br />coming soon</span></div>
+        <picture class="book-cover">
+          <source srcset="/images/called-now-what-ebook.webp" type="image/webp" />
+          <img src="/images/called-now-what-ebook.jpg" width="900" height="1200" loading="lazy" alt="The Called. Now What? eBook by Naomi Shaffer on a tablet: For Christian Coaches Called to the Online Space." />
+        </picture>
         <div class="offer-card">
           <h3>What’s Included</h3>
           <ul class="checks">{offerIncluded.map((n) => <li>{n}</li>)}</ul>
@@ -351,7 +354,7 @@ const notFor = [
   .month h3 { font-family: var(--display); font-size: 30px; }
   .offer-intro { margin-top: 20px; font-size: 19px; }
   .offer-grid { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: start; max-width: 1040px; margin: 0 auto; }
-  .book-slot { aspect-ratio: 2 / 3; border: 2px dashed var(--pink-line); border-radius: var(--radius); display: grid; place-items: center; text-align: center; color: var(--pink-deep); font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; background: rgba(255,255,255,.6); }
+  .book-cover img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 14px 44px rgba(40, 15, 10, .18); }
   .offer-card { background: #fff; border-radius: var(--radius); padding: 36px 40px; display: grid; gap: 22px; align-content: start; box-shadow: 0 10px 30px rgba(40, 15, 10, .06); }
   .offer-card h3, .details h3 { font-family: var(--display); font-size: clamp(26px, 3vw, 32px); }
   .offer-card.walk { max-width: 1040px; margin: 40px auto 0; }
@@ -374,7 +377,7 @@ const notFor = [
   .details .fine { margin-top: 8px; }
   @media (max-width: 900px) {
     .offer-grid { grid-template-columns: 1fr; gap: 32px; }
-    .book-slot { max-width: 240px; width: 100%; margin-inline: auto; }
+    .book-cover { max-width: 320px; width: 100%; margin-inline: auto; }
     .offer-card { padding: 28px 22px; }
     .checks.two { grid-template-columns: 1fr; }
     .chapters { grid-template-columns: 1fr; }
