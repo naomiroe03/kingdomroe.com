@@ -1,0 +1,51 @@
+---
+// Layout for the ministry arm: Kingdom Roe Prophetic Business Hub.
+// Same fonts and colors as the coaching website, with its own header and footer and no coaching menu.
+import '../styles/global.css';
+import { EMAIL } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+const { title, description, noindex = false } = Astro.props;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/images/naomi.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <span class="logo" aria-label="Kingdom Roe Prophetic Business Hub"><b>KINGDOM ROE</b><span>PROPHETIC BUSINESS HUB</span></span>
+        <slot name="header-end" />
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="bottom">
+          <span class="logo"><b>KINGDOM ROE</b><span>PROPHETIC BUSINESS HUB</span></span>
+          <span>© {year} Naomi Roe LLC · <a class="legal-link" href={`mailto:${EMAIL}`}>{EMAIL}</a> · <a class="legal-link" href="/privacy/">Privacy Policy</a> · <a class="legal-link" href="/terms/">Terms</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

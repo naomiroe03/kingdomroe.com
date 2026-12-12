@@ -4,7 +4,10 @@
 // POST /api/discovery  saves Discovery Call answers the same way.
 // POST /api/portal-signin saves a 90-Day portal sign-in (name and email) in KV.
 // POST /api/agreement  saves a signed enrollment agreement and emails Naomi a copy through Zapier.
+// The Rules of Engagement prayer portal routes live in ./roe.js.
 // Everything else is the normal static site.
+
+import { handleRoe } from './roe.js';
 
 const PORTAL = '/8-day-shift-portal-fok2mhs2/';
 const MAX_FILE = 10 * 1024 * 1024;
@@ -165,8 +168,10 @@ async function serveFile(path, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const roe = await handleRoe(request, env, url, ctx);
+    if (roe) return roe;
     if (url.pathname === '/api/homework') {
       if (request.method !== 'POST') return go(url, PORTAL + '#homework');
       return handleHomework(request, env);

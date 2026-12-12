@@ -5,16 +5,26 @@
   // through the extra workers.dev or preview addresses.
   "workers_dev": false,
   "preview_urls": false,
-  // Small script that handles the Homework Portal form (/api/*). Everything else is the static site.
+  // Small script that handles the Homework Portal form and the Rules of Engagement prayer portal (/api/*),
+  // plus the prayer list in the back office. Everything else is the static site.
   "main": "./worker/index.js",
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/back-office-83a89f18/prayer-list", "/back-office-83a89f18/prayer-list/*"]
   },
   "kv_namespaces": [
     { "binding": "HOMEWORK", "id": "dcce710d74984f60ae54485e9468224b" }
+  ],
+  // Rules of Engagement email list and portal messages (shown in the back office).
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kingdomroe-prayer",
+      "database_id": "76a3f0fb-e178-4d5b-85c9-fb7cfb1ba7f0",
+      "migrations_dir": "migrations"
+    }
   ],
   // ZAPIER_WEBHOOK (the Zapier address) is set in the Cloudflare dashboard, not stored here.
   // keep_vars stops each deploy from erasing it.

@@ -93,3 +93,17 @@ export const CHALLENGE = {
   homeworkForm: '',
 };
 
+// The Rules of Engagement™ prayer portal: kingdomroe.com/rules-of-engagement (not in the menu, hidden from search).
+// Anyone can sign in with a name and email. Every sign-in is saved to the list in the back office (kingdomroe.com/back-office).
+export const ROE = {
+  name: 'The Rules of Engagement™',
+  host: 'Prophetess Naomi Shaffer',
+  portal: 'https://kingdomroe.com/rules-of-engagement/',
+  prayerLine: 'https://join.freeconferencecall.com/naomi123',
+  // The prayer guide PDF in Google Drive (shared so anyone with the link can view it).
+  guidePdf: 'https://drive.google.com/file/d/1bAa-T4jX1NZw1uw5AOcHUkkcM_6PviHi/view?usp=sharing',
+  seedLink: 'https://buy.stripe.com/4gwaFc4A43lFgJqaEL',
+  cashApp: '$KDROE3',
+  cashAppLink: 'https://cash.app/$KDROE3',
+  kingdomDaughters: 'https://www.skool.com/kingdom-daughters/about',
+};
