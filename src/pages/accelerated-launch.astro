@@ -66,7 +66,6 @@ const coachingOffer = [
   'Starts Tuesday, January 12, 2027, at 6:00 PM Central, and runs 90 days',
   'Monthly teaching and labs on Zoom',
   'Access to your full Marketplace Assessment',
-  'A copy of your digital eBook, Called. Now What?',
   'A private group chat with like-minded women',
   'Hands-on coaching with me, with questions welcome daily in the group',
 ];
@@ -157,18 +156,16 @@ const notFor = [
   <section class="band offer" id="offer">
     <div class="wrap">
       <div class="section-head center">
-        <p class="eyebrow">The promise</p>
-        <h2>Go From Called to Launched in 90 Days.</h2>
+        <p class="eyebrow">The program</p>
+        <h2>Here’s What You’ll Get in the 90-Day Accelerated Launch Cohort.</h2>
         <hr class="rule" />
-        <p class="narrow-copy offer-intro">Walk away with a niche, an offer, a content plan and a live launch campaign.</p>
       </div>
 
       <div class="offer-list">
-        <p class="eyebrow center">{A.name}</p>
-        <h3>The Coaching Offer</h3>
         <ul class="checks">{coachingOffer.map((n) => <li>{n}</li>)}</ul>
       </div>
 
+      <h3 class="ebook-lead">And on top of that, you’ll get my eBook.</h3>
       <div class="ebook">
         <picture class="book-cover">
           <source srcset="/images/called-now-what-ebook.webp" type="image/webp" />
@@ -191,6 +188,11 @@ const notFor = [
             </li>
           </ol>
         </div>
+      </div>
+
+      <div class="promise-box">
+        <p class="eyebrow">The promise</p>
+        <p class="promise-line">Launch an aligned offer in 90 days that attracts the right audience and starts making sales.</p>
       </div>
 
       <div class="details">
@@ -323,7 +325,10 @@ const notFor = [
   .offer-list { max-width: 1080px; margin: 8px auto 0; display: grid; gap: 22px; }
   .offer-list h3 { text-align: center; margin-top: -8px; }
   .offer-list .checks { grid-template-columns: 1fr 1fr; column-gap: 48px; row-gap: 14px; font-size: 17px; }
-  .ebook { max-width: 1120px; margin: 80px auto 0; display: grid; grid-template-columns: 480px 1fr; gap: 56px; align-items: center; }
+  .ebook-lead { font-family: var(--display); font-size: clamp(26px, 3vw, 34px); text-align: center; margin-top: 72px; }
+  .promise-box { max-width: 860px; margin: 72px auto 0; text-align: center; display: grid; gap: 14px; }
+  .promise-line { font-family: var(--display); font-size: clamp(28px, 3.6vw, 42px); line-height: 1.2; color: var(--ink, #1d0f12); }
+  .ebook { max-width: 1120px; margin: 32px auto 0; display: grid; grid-template-columns: 480px 1fr; gap: 56px; align-items: center; }
   .book-cover img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 30px rgba(40, 15, 10, .22)); }
   .ebook-side { display: grid; gap: 14px; }
   .ebook-side .eyebrow { margin-bottom: -6px; }
