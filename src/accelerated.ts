@@ -17,6 +17,7 @@ export const LINKS = {
   telegram: '',
   welcomeVideo: '', // YouTube, Vimeo or Loom link for the welcome and instructions video
   ebook: '', // Called. Now What? eBook (PDF)
+  assessment: '', // Marketplace Assessment
   identityWorksheet: '', // Daughter's Identity Worksheet (PDF)
   purposeWorksheet: '', // Purpose Birthing Worksheet (PDF)
 };
@@ -91,7 +92,7 @@ export const MODULES: Module[] = [
       { title: 'Lab: Identity and Purpose Birthing', date: 'Tuesday, January 26, 2027, at 6:00 PM Central', start: six('2027-01-26') },
     ],
     fpa: [
-      { week: 'Week of January 12', actions: ['Attend the welcome and teaching on Zoom', 'Join the Telegram group and introduce yourself', 'Read Chapter 1 of Called. Now What?'] },
+      { week: 'Week of January 12', actions: ['Attend the welcome and teaching on Zoom', 'Join the Telegram group and introduce yourself', 'Take your Marketplace Assessment with me in class', 'Read Chapter 1 of Called. Now What?'] },
       { week: 'Week of January 19', actions: ['Complete your Daughter’s Identity Worksheet', 'Prayer, consecration and your mindset reset'] },
       { week: 'Week of January 26', actions: ['Come to the lab', 'Complete your Purpose Birthing Worksheet and write your “I help...” statement'] },
       { week: 'Week of February 2', actions: ['Choose your niche from the 3 money zones', 'Share your purpose statement in the Telegram group'] },
@@ -100,6 +101,7 @@ export const MODULES: Module[] = [
     resources: [
       { label: 'Daughter’s Identity Worksheet', href: LINKS.identityWorksheet },
       { label: 'Purpose Birthing Worksheet', href: LINKS.purposeWorksheet },
+      { label: 'Your Marketplace Assessment', href: LINKS.assessment },
     ],
   },
   {
