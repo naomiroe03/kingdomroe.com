@@ -16,7 +16,7 @@ export const LINKS = {
   zoom: '',
   telegram: '',
   welcomeVideo: '', // YouTube, Vimeo or Loom link for the welcome and instructions video
-  ebook: 'https://docs.google.com/document/d/1-DloFfC_dcE8rTaN7emQ-OI0sUjKfgknsIYkS0CQlik/copy', // Called. Now What? fillable eBook (Google Doc, makes her own copy)
+  ebook: 'https://docs.google.com/document/d/1q2p6e7J6QB5MJL4d2Aafg8OWnNiJAVtdn-9tG5JGOv8/copy', // Called. Now What? fillable eBook with the workbook at the back (Google Doc, makes her own copy)
   schedule: 'https://docs.google.com/document/d/1ZKHzv_JpsC7jH57GZZ7FoZfreLIPnAmTnV2NS3cxHkE/copy', // Your Class and Homework Schedule (Google Doc, makes her own copy)
   assessment: '', // Marketplace Assessment
 };
