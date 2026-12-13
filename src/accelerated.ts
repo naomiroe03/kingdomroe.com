@@ -104,13 +104,13 @@ export const MODULES: Module[] = [
     intro: 'Before you build anything, you need to know who God made you to be, what He placed in your hands and who He sent you to serve. This month covers Chapters 1 to 3 and Workbook Sections 1 to 3.',
     sessions: [
       { title: 'Welcome and Teaching: Your Spiritual and Marketplace Identity (Chapters 1 and 2)', date: 'Tuesday, January 12, 2027, at 6:00 PM Central', start: six('2027-01-12') },
-      { title: 'Lab: Purpose Birthing and Your Niche (Chapter 3)', date: 'Tuesday, January 26, 2027, at 6:00 PM Central', start: six('2027-01-26') },
+      { title: 'Lab: Purpose Birthing and Your Niche (Chapter 3)', date: 'Tuesday, January 19, 2027, at 6:00 PM Central', start: six('2027-01-19') },
     ],
     fpa: [
-      { week: 'Week of January 12', actions: ['Attend the welcome and teaching on Zoom', 'Join the Telegram group and introduce yourself', 'Take your Marketplace Assessment with me in class', 'Read Chapter 1 and complete Workbook Section 1: Your Spiritual and Marketplace Identity'] },
-      { week: 'Week of January 19', actions: ['Read Chapter 2 and complete Workbook Section 2: Prayer, Consecration and the Mindset Reset', 'Start your 7-Day Mindset Reset and the 21-Day Prayer Guide'] },
-      { week: 'Week of January 26', actions: ['Come to the lab', 'Read Chapter 3 and work through Workbook Section 3: Purpose Birthing', 'Write your purpose story and your “I help...” statement'] },
-      { week: 'Week of February 2', actions: ['Finish Workbook Section 3: choose your marketplace territory from the 3 money zones, then complete the Five Layers Deep Questionnaire, the Show Me Test and the Aligned Niche Formula', 'Share your purpose statement in the Telegram group'] },
+      { week: 'Week of January 12', actions: ['Attend the welcome and teaching on Zoom', 'Join the Telegram group and introduce yourself', 'Take your Marketplace Assessment with me in class', 'Read Chapter 1 and complete Workbook Section 1: Your Spiritual and Marketplace Identity', 'Read Chapter 2 and start Workbook Section 2: Prayer, Consecration and the Mindset Reset', 'Start your 7-Day Mindset Reset and the 21-Day Prayer Guide'] },
+      { week: 'Week of January 19', actions: ['Come to the lab', 'Read Chapter 3 and work through Workbook Section 3: Purpose Birthing', 'Write your purpose story and your “I help...” statement'] },
+      { week: 'Week of January 26', actions: ['Finish Workbook Section 2 and keep praying through the 21-Day Prayer Guide', 'Finish Workbook Section 3: choose your marketplace territory from the 3 money zones, then complete the Five Layers Deep Questionnaire, the Show Me Test and the Aligned Niche Formula'] },
+      { week: 'Week of February 2', actions: ['Share your purpose statement in the Telegram group', 'Review Workbook Sections 1 to 3 and come ready for Month 2'] },
     ],
     walk: 'Your identity, your purpose story, your niche and your “I help...” statement.',
     resources: [
@@ -126,12 +126,12 @@ export const MODULES: Module[] = [
     intro: 'Now we build the offer God gave you, set up your business and create the content that leads the right people to it. This month covers Chapters 4, 5, 8 and 6 and Workbook Sections 4, 5, 8 and 6.',
     sessions: [
       { title: 'Teaching: Build Your Aligned Offer (Chapters 4 and 5)', date: 'Tuesday, February 9, 2027, at 6:00 PM Central', start: six('2027-02-09') },
-      { title: 'Lab: Your Offer and Your Content Pillars (Chapter 6)', date: 'Tuesday, February 23, 2027, at 6:00 PM Central', start: six('2027-02-23') },
+      { title: 'Lab: Your Offer and Your Content Pillars (Chapter 6)', date: 'Tuesday, February 16, 2027, at 6:00 PM Central', start: six('2027-02-16') },
     ],
     fpa: [
       { week: 'Week of February 9', actions: ['Attend the teaching on Zoom', 'Read Chapter 4 and complete Workbook Section 4: Goals, Value Pricing and Your Operating Rhythm', { text: 'Set your revenue goal with the Coaching Revenue Potential Calculator', href: '/revenue-calculator-c41b7e2a/' }, 'Read Chapter 5 and complete Workbook Section 5: outline your signature coaching program, its steps and goals, and set your price'] },
-      { week: 'Week of February 16', actions: ['Read Chapter 8 and complete Workbook Section 8: Establishing and Protecting Your Business', 'Set up your business basics: your digital tools, LLC, business bank account, client agreement and policies'] },
-      { week: 'Week of February 23', actions: ['Come to the lab', 'Read Chapter 6 and start Workbook Section 6: Amen to Opt-In™', 'Create your 3 content pillars and learn my Amen to Opt-In™ content strategy'] },
+      { week: 'Week of February 16', actions: ['Come to the lab', 'Read Chapter 6 and start Workbook Section 6: Amen to Opt-In™', 'Create your 3 content pillars and learn my Amen to Opt-In™ content strategy'] },
+      { week: 'Week of February 23', actions: ['Read Chapter 8 and complete Workbook Section 8: Establishing and Protecting Your Business', 'Set up your business basics: your digital tools, LLC, business bank account, client agreement and policies'] },
       { week: 'Week of March 2', actions: ['Finish Workbook Section 6', 'Post consistently using your content pillars', 'Create your free gift'] },
     ],
     walk: 'Your offer, your price, your business basics and your content plan.',
@@ -143,13 +143,12 @@ export const MODULES: Module[] = [
     intro: 'It’s time to launch with my 4 P’s Launch Strategy: Pray, Plan, Post and Prosper. This month covers Chapter 7, Workbook Section 7 and the tools in Chapter 8.',
     sessions: [
       { title: 'Teaching: The 4 P’s Launch Strategy (Chapter 7)', date: 'Tuesday, March 9, 2027, at 6:00 PM Central', start: six('2027-03-09') },
-      { title: 'Lab: Your Sales Page, Checkout and Launch Content (Chapters 7 and 8)', date: 'Tuesday, March 23, 2027, at 6:00 PM Central', start: six('2027-03-23') },
-      { title: 'Launch Celebration and Next Steps', date: 'Tuesday, April 6, 2027, at 6:00 PM Central', start: six('2027-04-06') },
+      { title: 'Lab: Your Sales Page, Checkout and Launch Content (Chapters 7 and 8)', date: 'Tuesday, March 16, 2027, at 6:00 PM Central', start: six('2027-03-16') },
     ],
     fpa: [
       { week: 'Week of March 9', actions: ['Attend the teaching on Zoom', 'Read Chapter 7 and start Workbook Section 7: Launching Your Offer', 'Pray and plan your launch calendar'] },
-      { week: 'Week of March 16', actions: ['Use the tools in Chapter 8 to build your sales page, checkout and booking link'] },
-      { week: 'Week of March 23', actions: ['Come to the lab', 'Create your launch content in Workbook Section 7'] },
+      { week: 'Week of March 16', actions: ['Come to the lab', 'Use the tools in Chapter 8 to build your sales page, checkout and booking link', 'Create your launch content in Workbook Section 7'] },
+      { week: 'Week of March 23', actions: ['Finish your sales page, checkout and booking link', 'Get your launch content ready to post'] },
       { week: 'Week of March 30', actions: ['Post: your launch campaign goes live', 'Invite people to your offer'] },
       { week: 'Week of April 6', actions: ['Prosper: follow up, enroll clients and celebrate', 'Finish Workbook Section 7', 'The program ends Friday, April 9, 2027'] },
     ],
