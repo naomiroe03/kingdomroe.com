@@ -47,7 +47,6 @@ const sales = [
     body: 'She came in with business knowledge and years of pastoral experience, but no offer bringing them together. In 90 days, she combined both into an offer for churches and pastors who want home-based businesses like hers.' },
 ];
 
-const picks = ['TH', 'KP', 'K', 'KG'].map((i) => sales.find((t) => t.initials === i)!);
 
 const changes = [
   { word: 'Sales', shots: ['t-sale', 't-books', 't-97'], text: 'Here’s what happens when you start connecting with the people you’re called to serve. They start asking you questions about how they can join what you have.' },
@@ -255,31 +254,6 @@ const notFor = [
         </div>
       ))}
       <p class="big change-close"><strong>So let’s get you started now.</strong> Don’t wait until 2027 to make this decision. Make it now, and we’ll get started at the start of the new year.</p>
-    </div>
-  </section>
-
-  <!-- Testimonials -->
-  <section class="band white">
-    <div class="wrap">
-      <div class="section-head center">
-        <p class="eyebrow">Real results</p>
-        <h2>Real Results From Women Who Have Used My Coaching Methods</h2>
-        <hr class="rule" />
-        <p class="narrow-copy">Even if you’re transitioning from ministry or a career and you’re just starting out online, I can still help you build a profitable, attractive online coaching business in 90 days.</p>
-      </div>
-      <div class="squares">
-        {picks.map((t) => (
-          <article class="square">
-            <div class="stack">
-              <p class="eyebrow">{t.label}</p>
-              <h3>{t.title}</h3>
-              {t.body && <p>{t.body}</p>}
-              {t.quote && <blockquote>“{t.quote}”</blockquote>}
-            </div>
-          </article>
-        ))}
-      </div>
-      <p class="fine center results">Results vary based on each woman’s effort and season.</p>
     </div>
   </section>
 
