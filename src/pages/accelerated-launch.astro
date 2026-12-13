@@ -199,7 +199,11 @@ const notFor = [
         <h3>The Details</h3>
         <p class="spots">Only 12 spots to fill.</p>
         <p><strong>Starts:</strong> Tuesday, January 12, 2027, at 6:00 PM Central, and runs 90 days</p>
-        <p><strong>Investment:</strong> {A.price} (regularly {A.originalPrice}). Pay in full, or pay monthly with a $97 deposit and three payments of $300.</p>
+        <div class="price-box">
+          <p class="was">Original price <s>{A.originalPrice}</s></p>
+          <p class="now"><span class="now-label">Promotional price</span> {A.price} <span class="now-sub">pay in full</span></p>
+          <p class="pp-avail">Payment plans available</p>
+        </div>
         <p><strong>Enrollment closes:</strong> {A.enrollmentCloses}</p>
         <a class="btn" href="/accelerated-launch/enroll/">Join the Cohort <Fragment set:html={arrow} /></a>
         <p class="fine">Results vary. Income and client results aren’t guaranteed. They depend on your effort, consistency and circumstances.</p>
@@ -347,6 +351,13 @@ const notFor = [
   .details { max-width: 720px; margin: 72px auto 0; background: #fff; border-radius: var(--radius); padding: 40px; display: grid; gap: 12px; text-align: center; justify-items: center; box-shadow: 0 10px 30px rgba(40, 15, 10, .06); }
   .details .btn { margin-top: 12px; }
   .details .fine { margin-top: 8px; }
+  .price-box { display: grid; gap: 4px; justify-items: center; margin: 6px 0; }
+  .price-box .was { color: var(--muted, #8a7c78); opacity: .7; font-size: 17px; }
+  .price-box .was s { text-decoration-thickness: 2px; }
+  .price-box .now { font-family: var(--display); font-size: clamp(34px, 5vw, 44px); font-weight: 700; color: var(--ink); line-height: 1.15; }
+  .price-box .now-label { display: block; font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--pink-deep); }
+  .price-box .now-sub { font-family: var(--sans); font-size: 16px; font-weight: 600; color: var(--ink); }
+  .price-box .pp-avail { font-weight: 600; color: var(--pink-deep); }
   @media (max-width: 900px) {
               .details { padding: 32px 22px; }
     .offer-list .checks { grid-template-columns: 1fr; }
