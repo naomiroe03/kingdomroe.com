@@ -74,7 +74,6 @@ export const NAV = [
   { label: 'About', href: '/about/' },
   { label: 'Method', href: '/#method' },
   { label: '90-Day Cohort', href: '/accelerated-launch/' },
-  { label: 'Testimonies', href: '/#testimonies' },
   { label: 'FAQ', href: '/#faq' },
   { label: 'Monthly Prayer', href: '/rules-of-engagement/' },
 ];
