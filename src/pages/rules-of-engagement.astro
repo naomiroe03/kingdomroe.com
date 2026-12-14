@@ -115,7 +115,7 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
           <h2 id="word-welcome">Welcome to Day 1</h2>
           <p class="word-title" id="word-title"></p>
           <p class="word-fast" id="word-fast"></p>
-          <p class="word-fast">Make sure you have your communion crackers and juice ready.</p>
+          <p class="word-fast">Take communion every day. Make sure you have your communion crackers and juice ready.</p>
           <p class="word-label">Here is your Scripture for today:</p>
           <blockquote class="word-verse"><p id="word-verse"></p><cite id="word-ref"></cite></blockquote>
           <p class="word-also" id="word-also" hidden></p>
@@ -572,9 +572,7 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       $('word-date').textContent = `Day ${n} of 14 · ${weekday(p.y, p.m, d)}, ${MONTH_NAMES[p.m - 1]} ${d}`;
       $('word-welcome').textContent = `Welcome to Day ${n}!`;
       $('word-title').textContent = info.title;
-      $('word-fast').textContent = n === 1
-        ? 'Tomorrow, Day 2, we begin fasting as we consecrate ourselves and pray.'
-        : 'We are fasting, consecrating and praying.';
+      $('word-fast').textContent = 'We are fasting, consecrating and praying all 14 days.';
       $('word-verse').textContent = `"${info.verse}"`;
       $('word-ref').textContent = `${info.verseRef} (KJV)`;
       const also = $('word-also');
