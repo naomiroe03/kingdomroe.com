@@ -56,6 +56,14 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
   </section>
 
   <div id="portal" hidden>
+    <!-- Notification: shows on a prayer day once that day's replay is added in src/data/roe.ts -->
+    <div class="replay-note" id="replay-note" role="status" hidden>
+      <div class="wrap">
+        <p><b>Today's replay is now available!</b> Click <b>"Access All the Old Replays,"</b> scroll down to the <b id="replay-note-month">December</b> prayers, and you will find today's replay.</p>
+        <a class="btn" href="#replays" id="replay-note-btn">Take Me to the Replays</a>
+      </div>
+    </div>
+
     <!-- Welcome -->
     <section class="hero">
       <div class="wrap center">
@@ -442,11 +450,13 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
     copyButton('copy-line', 'line-link', 'copied-line');
 
     // ---------- Replays button: open every month that has replays ----------
-    $('open-replays').addEventListener('click', () => {
+    const openReplays = () => {
       document.querySelectorAll<HTMLDetailsElement>('.past-month').forEach((d) => {
         if (!d.hidden && Number(d.dataset.replays) > 0) d.open = true;
       });
-    });
+    };
+    $('open-replays').addEventListener('click', openReplays);
+    $('replay-note-btn').addEventListener('click', openReplays);
 
     // ---------- Central Time ----------
     const TZ = 'America/Chicago';
@@ -551,7 +561,8 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       const now = Date.now();
       document.querySelectorAll<HTMLElement>('.past-month').forEach((el) => {
         const y = Number(el.dataset.year), m = Number(el.dataset.month);
-        el.hidden = now < ct(y, m, 27, 7, 0);
+        // A month shows once it is over, or sooner once it has a replay.
+        el.hidden = now < ct(y, m, 27, 7, 0) && Number(el.dataset.replays) === 0;
       });
     }
 
@@ -580,10 +591,21 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       band.hidden = false;
     }
 
+    function renderReplayNote(now: number) {
+      const p = ctParts(now);
+      const md = monthData(p.y, p.m);
+      const info = p.d >= 14 && p.d <= 27 && md && md.days[p.d - 14];
+      const note = $('replay-note');
+      const show = !!(info && info.replay);
+      if (show) $('replay-note-month').textContent = `${MONTH_NAMES[p.m - 1]} ${p.y}`;
+      if (note.hidden === show) note.hidden = !show;
+    }
+
     const pad = (n: number) => String(n);
     function tick() {
       const now = Date.now();
       renderWord(now);
+      renderReplayNote(now);
       const s = state(now);
       renderMonth(s);
       const btn = $('join-btn');
@@ -704,6 +726,11 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
   .copied { font-size: 14px; color: var(--pink-deep); margin-top: 8px; min-height: 1em; }
 
   /* Status */
+  .replay-note { background: var(--brown); color: #fff; padding: 14px 0; }
+  .replay-note[hidden] { display: none; }
+  .replay-note .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; text-align: center; }
+  .replay-note p { margin: 0; font-size: 15px; }
+  .replay-note .btn { padding: 10px 20px; font-size: 14px; }
   .word-band { background: var(--pink-faint); }
   .word-band[hidden] { display: none; }
   .word-card { max-width: 820px; margin: 0 auto; background: var(--white); border: 1px solid var(--pink-line); border-top: 4px solid #c9971f; border-radius: var(--radius); padding: 36px 32px; text-align: center; }
