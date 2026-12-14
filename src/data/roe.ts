@@ -6,6 +6,9 @@
 export interface PrayerDay {
   title: string;
   scriptures: string;
+  verse?: string; // the day's key verse (KJV), shown in the portal's daily word at 5:15 AM Central
+  verseRef?: string;
+  also?: string; // more Scriptures for the day
   replay?: string;
 }
 
@@ -99,6 +102,21 @@ export const MONTHS: PrayerMonth[] = [
     theme: 'Healing and Deliverance',
     subtitle: 'Engaging in Spiritual Warfare Through Prayer',
     themeScriptures: "Matthew 15:26-28 (deliverance is the children's bread); Isaiah 53:5; Psalm 107:20; Luke 4:18; John 8:36",
-    days: [],
+    days: [
+      { title: "By His Stripes We Are Healed", scriptures: "Isaiah 53:5; Isaiah 53:4; 1 Peter 2:24", verseRef: "Isaiah 53:5", verse: "But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed.", also: "Isaiah 53:4; 1 Peter 2:24" },
+      { title: "The Lord Our Healer", scriptures: "Exodus 15:26; Psalm 103:2-3; Psalm 30:2", verseRef: "Exodus 15:26", verse: "\u2026for I am the LORD that healeth thee.", also: "Psalm 103:2-3; Psalm 30:2" },
+      { title: "Healing of the Broken Heart", scriptures: "Psalm 147:3; Psalm 34:18; Isaiah 61:1", verseRef: "Psalm 147:3", verse: "He healeth the broken in heart, and bindeth up their wounds.", also: "Psalm 34:18; Isaiah 61:1" },
+      { title: "The Word That Heals", scriptures: "Psalm 107:20; Proverbs 4:20-22", verseRef: "Psalm 107:20", verse: "He sent his word, and healed them, and delivered them from their destructions.", also: "Proverbs 4:20-22" },
+      { title: "Deliverance Is the Children's Bread", scriptures: "Psalm 34:19; Mark 7:27; Matthew 15:26", verseRef: "Psalm 34:19", verse: "Many are the afflictions of the righteous: but the LORD delivereth him out of them all.", also: "Mark 7:27; Matthew 15:26" },
+      { title: "Every Yoke Destroyed", scriptures: "Isaiah 10:27; Luke 4:18; Galatians 5:1", verseRef: "Isaiah 10:27", verse: "\u2026and the yoke shall be destroyed because of the anointing.", also: "Luke 4:18; Galatians 5:1" },
+      { title: "Healing of the Mind", scriptures: "Isaiah 26:3; Romans 12:2; Philippians 4:7-8", verseRef: "Isaiah 26:3", verse: "Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.", also: "Romans 12:2; Philippians 4:7-8" },
+      { title: "Deliverance from Generational Bondage", scriptures: "Galatians 3:13; John 8:36; Ezekiel 18:2-3", verseRef: "Galatians 3:13", verse: "Christ hath redeemed us from the curse of the law, being made a curse for us\u2026", also: "John 8:36; Ezekiel 18:2-3" },
+      { title: "Healing in the Body", scriptures: "Jeremiah 17:14; Jeremiah 30:17; Matthew 8:16-17; 3 John 2", verseRef: "Jeremiah 17:14", verse: "Heal me, O LORD, and I shall be healed; save me, and I shall be saved: for thou art my praise.", also: "Jeremiah 30:17; Matthew 8:16-17; 3 John 2" },
+      { title: "Authority Over the Enemy", scriptures: "Luke 10:19; Mark 16:17-18; James 4:7", verseRef: "Luke 10:19", verse: "Behold, I give unto you power to tread on serpents and scorpions, and over all the power of the enemy: and nothing shall by any means hurt you.", also: "Mark 16:17-18; James 4:7" },
+      { title: "Deliverance from Fear", scriptures: "Psalm 34:4; Isaiah 41:10; 2 Timothy 1:7; 1 John 4:18", verseRef: "Psalm 34:4", verse: "I sought the LORD, and he heard me, and delivered me from all my fears.", also: "Isaiah 41:10; 2 Timothy 1:7; 1 John 4:18" },
+      { title: "Healing Through Forgiveness", scriptures: "James 5:16; Mark 11:25; Psalm 32:3-5", verseRef: "James 5:16", verse: "Confess your faults one to another, and pray one for another, that ye may be healed. The effectual fervent prayer of a righteous man availeth much.", also: "Mark 11:25; Psalm 32:3-5" },
+      { title: "Delivered Out of Them All: The Testimony", scriptures: "Psalm 107:2; Psalm 91:14-16; 2 Corinthians 1:10; Revelation 12:11", verseRef: "Psalm 107:2", verse: "Let the redeemed of the LORD say so, whom he hath redeemed from the hand of the enemy.", also: "Psalm 91:14-16; 2 Corinthians 1:10; Revelation 12:11" },
+      { title: "Walking in Wholeness: Praise & Worship", scriptures: "Malachi 4:2; Mark 5:34; 1 Thessalonians 5:23", verseRef: "Malachi 4:2", verse: "But unto you that fear my name shall the Sun of righteousness arise with healing in his wings\u2026", also: "Mark 5:34; 1 Thessalonians 5:23" },
+    ],
   },
 ];
