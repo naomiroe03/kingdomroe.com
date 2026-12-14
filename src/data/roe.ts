@@ -103,7 +103,7 @@ export const MONTHS: PrayerMonth[] = [
     subtitle: 'Engaging in Spiritual Warfare Through Prayer',
     themeScriptures: "Matthew 15:26-28 (deliverance is the children's bread); Isaiah 53:5; Psalm 107:20; Luke 4:18; John 8:36",
     days: [
-      { title: "By His Stripes We Are Healed", scriptures: "Isaiah 53:5; Isaiah 53:4; 1 Peter 2:24", verseRef: "Isaiah 53:5", verse: "But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed.", also: "Isaiah 53:4; 1 Peter 2:24" },
+      { title: "By His Stripes We Are Healed", scriptures: "Isaiah 53:5; Isaiah 53:4; 1 Peter 2:24", replay: "https://fccdl.in/bUCpfRu1mt", verseRef: "Isaiah 53:5", verse: "But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed.", also: "Isaiah 53:4; 1 Peter 2:24" },
       { title: "The Lord Our Healer", scriptures: "Exodus 15:26; Psalm 103:2-3; Psalm 30:2", verseRef: "Exodus 15:26", verse: "\u2026for I am the LORD that healeth thee.", also: "Psalm 103:2-3; Psalm 30:2" },
       { title: "Healing of the Broken Heart", scriptures: "Psalm 147:3; Psalm 34:18; Isaiah 61:1", verseRef: "Psalm 147:3", verse: "He healeth the broken in heart, and bindeth up their wounds.", also: "Psalm 34:18; Isaiah 61:1" },
       { title: "The Word That Heals", scriptures: "Psalm 107:20; Proverbs 4:20-22", verseRef: "Psalm 107:20", verse: "He sent his word, and healed them, and delivered them from their destructions.", also: "Proverbs 4:20-22" },
