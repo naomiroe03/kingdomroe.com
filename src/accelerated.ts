@@ -73,7 +73,7 @@ export const INCLUDED = [
   'Hands-on coaching with me, with questions welcome daily in the group',
 ];
 
-export const PROMISE = 'Launch an aligned offer in 90 days that attracts the right audience and starts making sales.';
+export const PROMISE = 'In 90 days, you will launch an aligned offer, create content that attracts the right audience, and start making sales.';
 
 // Extra services. Not included. Clients book these with Naomi.
 export const ADDONS = [
