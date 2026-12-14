@@ -64,6 +64,19 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       </div>
     </div>
 
+    <!-- Next prayer timer: from 12 noon Central until the next morning's 5:30 AM prayer (prayer days only) -->
+    <div class="next-timer" id="next-timer" role="timer" aria-live="off" hidden>
+      <div class="wrap">
+        <p class="nt-label" id="nt-label">Next prayer</p>
+        <div class="nt-grid">
+          <div><b id="nt-hours">0</b><span>Hours</span></div>
+          <div><b id="nt-mins">0</b><span>Minutes</span></div>
+          <div><b id="nt-secs">0</b><span>Seconds</span></div>
+        </div>
+        <p class="nt-when">5:30 AM Central · <a href={ROE.prayerLine} target="_blank" rel="noopener">Join the Prayer Line</a></p>
+      </div>
+    </div>
+
     <!-- Welcome -->
     <section class="hero">
       <div class="wrap center">
@@ -601,9 +614,36 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       if (note.hidden === show) note.hidden = !show;
     }
 
+    // Next prayer timer: shows at 12 noon Central the day before each prayer (the 13th to the 26th)
+    // and counts down to 5:30 AM Central the next morning.
+    function renderNextTimer(now: number) {
+      const p = ctParts(now);
+      const el = $('next-timer');
+      let target = 0, dayNum = 0, y = p.y, m = p.m, d = p.d;
+      if (p.h >= 12 && p.d >= 13 && p.d <= 26) { d = p.d + 1; }
+      else if (p.h < 6 && p.d >= 14 && p.d <= 27) { d = p.d; }
+      else d = 0;
+      if (d) {
+        const t = ct(y, m, d, 5, 30);
+        if (now < t && (y - DATA.start.year) * 12 + (m - DATA.start.month) >= 0 && (y - DATA.start.year) * 12 + (m - DATA.start.month) < DATA.length) { target = t; dayNum = d - 13; }
+      }
+      if (!target) { if (!el.hidden) el.hidden = true; return; }
+      let diff = target - now;
+      const hours = Math.floor(diff / 3600000); diff -= hours * 3600000;
+      const mins = Math.floor(diff / 60000); diff -= mins * 60000;
+      $('nt-hours').textContent = String(hours);
+      $('nt-mins').textContent = String(mins);
+      $('nt-secs').textContent = String(Math.floor(diff / 1000));
+      const md = monthData(y, m);
+      const info = md && md.days[dayNum - 1];
+      $('nt-label').textContent = `Countdown to Day ${dayNum}` + (info ? `: ${info.title}` : '');
+      if (el.hidden) el.hidden = false;
+    }
+
     const pad = (n: number) => String(n);
     function tick() {
       const now = Date.now();
+      renderNextTimer(now);
       renderWord(now);
       renderReplayNote(now);
       const s = state(now);
@@ -726,6 +766,15 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
   .copied { font-size: 14px; color: var(--pink-deep); margin-top: 8px; min-height: 1em; }
 
   /* Status */
+  .next-timer { background: var(--pink); color: #fff; padding: 16px 0 18px; text-align: center; }
+  .next-timer[hidden] { display: none; }
+  .nt-label { margin: 0; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+  .nt-grid { display: flex; justify-content: center; gap: 22px; margin-top: 8px; }
+  .nt-grid div { display: flex; flex-direction: column; align-items: center; min-width: 64px; }
+  .nt-grid b { font-family: var(--display); font-size: 40px; line-height: 1; }
+  .nt-grid span { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-top: 4px; }
+  .nt-when { margin: 10px 0 0; font-size: 14px; }
+  .nt-when a { color: #fff; font-weight: 600; text-decoration: underline; }
   .replay-note { background: var(--brown); color: #fff; padding: 14px 0; }
   .replay-note[hidden] { display: none; }
   .replay-note .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; text-align: center; }
