@@ -107,6 +107,30 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       </div>
     </section>
 
+    <!-- Today's word: appears at 5:15 AM Central on each prayer day -->
+    <section class="band word-band" id="word-band" hidden>
+      <div class="wrap">
+        <div class="word-card">
+          <p class="eyebrow" id="word-date">Today</p>
+          <h2 id="word-welcome">Welcome to Day 1</h2>
+          <p class="word-title" id="word-title"></p>
+          <p class="word-fast" id="word-fast"></p>
+          <p class="word-fast">Make sure you have your communion crackers and juice ready.</p>
+          <p class="word-label">Here is your Scripture for today:</p>
+          <blockquote class="word-verse"><p id="word-verse"></p><cite id="word-ref"></cite></blockquote>
+          <p class="word-also" id="word-also" hidden></p>
+          <ol class="word-steps">
+            <li>Write it out.</li>
+            <li>Read it again, more than twice.</li>
+            <li>Meditate on it.</li>
+            <li>Take faith-performing actions.</li>
+          </ol>
+          <p class="word-cta">Click the button below to join the prayer line.</p>
+          <a class="btn join-btn" href={ROE.prayerLine} target="_blank" rel="noopener">Join the Prayer Line</a>
+        </div>
+      </div>
+    </section>
+
     <!-- This month: counter, countdown, Join Prayer -->
     <section class="band">
       <div class="wrap">
@@ -531,9 +555,37 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       });
     }
 
+    // Today's word: from 5:15 AM Central on each prayer day until 5:15 AM the next day (through the 27th).
+    let wordFor = '';
+    function renderWord(now: number) {
+      const p = ctParts(now);
+      let n = 0;
+      if (p.d >= 14 && p.d <= 27) n = now >= ct(p.y, p.m, p.d, 5, 15) ? p.d - 13 : p.d - 14;
+      const md = monthData(p.y, p.m);
+      const info = n >= 1 && md && md.days[n - 1];
+      const band = $('word-band');
+      if (!info || !info.verse) { band.hidden = true; wordFor = ''; return; }
+      const key = `${p.y}-${p.m}-${n}`;
+      if (key === wordFor) return;
+      wordFor = key;
+      const d = 13 + n;
+      $('word-date').textContent = `Day ${n} of 14 · ${weekday(p.y, p.m, d)}, ${MONTH_NAMES[p.m - 1]} ${d}`;
+      $('word-welcome').textContent = `Welcome to Day ${n}!`;
+      $('word-title').textContent = info.title;
+      $('word-fast').textContent = n === 1
+        ? 'Tomorrow, Day 2, we begin fasting as we consecrate ourselves and pray.'
+        : 'We are fasting, consecrating and praying.';
+      $('word-verse').textContent = `"${info.verse}"`;
+      $('word-ref').textContent = `${info.verseRef} (KJV)`;
+      const also = $('word-also');
+      if (info.also) { also.textContent = `Also read: ${info.also}`; also.hidden = false; } else { also.hidden = true; }
+      band.hidden = false;
+    }
+
     const pad = (n: number) => String(n);
     function tick() {
       const now = Date.now();
+      renderWord(now);
       const s = state(now);
       renderMonth(s);
       const btn = $('join-btn');
@@ -654,6 +706,21 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
   .copied { font-size: 14px; color: var(--pink-deep); margin-top: 8px; min-height: 1em; }
 
   /* Status */
+  .word-band { background: var(--pink-faint); }
+  .word-band[hidden] { display: none; }
+  .word-card { max-width: 820px; margin: 0 auto; background: var(--white); border: 1px solid var(--pink-line); border-top: 4px solid #c9971f; border-radius: var(--radius); padding: 36px 32px; text-align: center; }
+  .word-card h2 { font-size: clamp(34px, 5vw, 48px); margin-top: 10px; }
+  .word-title { font-family: var(--display); font-size: clamp(22px, 2.6vw, 28px); font-style: italic; color: var(--pink-deep); margin: 6px 0 14px; }
+  .word-fast { margin: 4px 0; font-weight: 600; color: var(--ink); }
+  .word-label { margin: 22px 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .word-verse { margin: 0 auto; max-width: 640px; padding: 18px 22px; border-left: 3px solid var(--pink); background: #fbf7f6; text-align: left; border-radius: 0 10px 10px 0; }
+  .word-verse p { margin: 0; font-family: var(--display); font-size: clamp(20px, 2.4vw, 25px); line-height: 1.4; color: var(--ink); }
+  .word-verse cite { display: block; margin-top: 10px; font-style: normal; font-weight: 700; font-size: 14px; color: var(--pink-deep); }
+  .word-also { margin: 12px 0 0; font-size: 15px; color: var(--muted); }
+  .word-steps { list-style: none; counter-reset: s; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 8px; padding: 0; }
+  .word-steps li { counter-increment: s; background: var(--pink-faint); border: 1px solid var(--pink-line); border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .word-steps li::before { content: counter(s) ". "; color: var(--pink-deep); }
+  .word-cta { margin: 18px 0 12px; }
   .status-card { max-width: 820px; margin: 0 auto; background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--pink); border-radius: var(--radius); padding: 36px 32px; text-align: center; }
   .status-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
   .remaining { font-size: 14px; font-weight: 600; color: var(--brown); background: var(--tan); border-radius: 999px; padding: 4px 14px; }
@@ -751,6 +818,7 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
     .toolbar-grid, .verses, .cards, .msg-form .two { grid-template-columns: 1fr; }
     .count-grid { gap: 6px; }
     .status-card { padding: 28px 18px; }
+    .word-card { padding: 28px 18px; }
     .gate { padding-top: 32px; }
     .gate-wrap { grid-template-columns: 1fr; grid-template-areas: "copy" "photo" "card"; }
     .gate-photo { max-width: 380px; margin: 18px auto 0; }
