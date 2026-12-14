@@ -22,7 +22,7 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
 ---
 <Ministry
   title="The Rules of Engagement™ Prayer Portal | Kingdom Roe"
-  description="14 days of prophetic prayer every month at 5:30 AM Central, hosted by Prophetess Naomi Shaffer."
+  description="14 days of prophetic prayer every month at 5:30 AM Central, hosted by Prophet Naomi Shaffer."
   noindex
 >
   <!-- Landing + sign in: name and email -->
@@ -33,12 +33,12 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
         <h1 class="gate-title"><span>The Rules of</span> <em>Engagement™</em></h1>
         <div class="gate-orn" aria-hidden="true"><i></i><svg viewBox="0 0 60 20"><path d="M30 10c-6-7-14-8-18-4s-2 10 4 10 10-6 14-6 8 6 14 6 8-6 4-10-12 3-18 4z" fill="none" stroke="currentColor" stroke-width="2"/></svg><i></i></div>
         <p class="gate-subtitle"><b>14 Days</b> of Engaging in Spiritual Warfare for Your Spiritual Inheritance</p>
-        <p class="gate-host">Prophetess Naomi Shaffer</p>
+        <p class="gate-host">Prophet Naomi Shaffer</p>
         <p class="gate-hub">Kingdom Roe Prophetic Business Hub</p>
       </div>
       <picture class="gate-photo">
         <source srcset="/images/naomi-roe-rules-of-engagement.webp" type="image/webp" />
-        <img src="/images/naomi-roe-rules-of-engagement.jpg" width="742" height="1162" alt="Prophetess Naomi Shaffer" fetchpriority="high" />
+        <img src="/images/naomi-roe-rules-of-engagement.jpg" width="742" height="1162" alt="Prophet Naomi Shaffer" fetchpriority="high" />
       </picture>
       <div class="gate-card">
         <h2 class="gate-login">Log In Below</h2>
@@ -250,7 +250,7 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
         <p>We have been seated in heavenly places in Christ Jesus. <i>Yet</i> there are also realms and places in the spirit where what belongs to us has been held back. <i>That's why</i> we must position ourselves <b>in the spirit and in the natural</b> to engage in this warfare: to access what God has already released and to stand until we receive it.</p>
         <p>We pray in the spirit, <i>and</i> we obey in the natural. We repent where repentance is needed, correct what needs correcting, and steward what God places in our hands. <b>Engage spiritually. Counter naturally.</b></p>
         <p><i>And here is the good news:</i> <b>we are not fighting for victory. We are fighting from victory.</b> Jesus already won the battle. We are on the winning team, <i>so</i> now we go and get what belongs to us.</p>
-        <p class="signed">Prophetess Naomi Shaffer</p>
+        <p class="signed">Prophet Naomi Shaffer</p>
       </div>
     </section>
 
@@ -302,7 +302,7 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
         </div>
         <div class="disclaimer">
           <p class="disclaimer-title">About Replays</p>
-          <p>Replays are shared at the discretion of Prophetess Naomi and are not posted every month. Each replay is dated by the day we prayed. New replays are added here when they are released. <i>So,</i> the best way to receive is to join us live at 5:30 AM Central.</p>
+          <p>Replays are shared at the discretion of Prophet Naomi and are not posted every month. Each replay is dated by the day we prayed. New replays are added here when they are released. <i>So,</i> the best way to receive is to join us live at 5:30 AM Central.</p>
         </div>
         <div class="library">
           {MONTHS.map((mo) => (
@@ -350,7 +350,7 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
           <h2>Share Your Testimony or Ask a Question</h2>
           <hr class="rule" />
         </div>
-        <p class="center msg-intro">Has God moved in your life during these 14 days? Do you have a question or a concern? Send it here, and it will come straight to Prophetess Naomi.</p>
+        <p class="center msg-intro">Has God moved in your life during these 14 days? Do you have a question or a concern? Send it here, and it will come straight to Prophet Naomi.</p>
         <form id="msg-form" class="msg-form" novalidate>
           <div class="two">
             <label>Name<input name="name" autocomplete="name" required maxlength="120" /></label>
@@ -367,7 +367,7 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
           <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
           <p class="form-error" id="msg-error" role="alert" hidden></p>
           <button class="btn" type="submit">Send</button>
-          <p class="msg-done" id="msg-done" role="status" hidden>Thank you. Your message was sent to Prophetess Naomi. 🙏</p>
+          <p class="msg-done" id="msg-done" role="status" hidden>Thank you. Your message was sent to Prophet Naomi. 🙏</p>
           <p class="fine">You can also email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
         </form>
       </div>
@@ -702,7 +702,7 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
         err.append('Your message did not send. Please try again, or ');
         const a = document.createElement('a');
         a.href = 'mailto:naomi@kingdomroe.com?subject=' + encodeURIComponent(`Rules of Engagement ${body.kind}`) + '&body=' + encodeURIComponent(body.message);
-        a.textContent = 'email it to Prophetess Naomi';
+        a.textContent = 'email it to Prophet Naomi';
         err.append(a, '.');
         err.hidden = false;
       } finally {
