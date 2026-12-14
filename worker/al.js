@@ -177,7 +177,18 @@ async function ownerSignin(env, b, hook) {
   return json({ ok: true, portal: AL_PORTAL + '?preview=all' }, 200, { 'set-cookie': await makeCookie(env, OWNER) });
 }
 
-async function gate(request, env, url) {
+// The first time a member opens her portal, tell Naomi once through Zapier.
+async function firstEntry(env, email, hook, ctx) {
+  const r = await env.DB.prepare('UPDATE al_enrollments SET first_portal_at = ?1 WHERE email = ?2 AND first_portal_at IS NULL')
+    .bind(nowCentral(), email).run();
+  if (!hook || !r.meta || !r.meta.changes) return;
+  const row = await env.DB.prepare('SELECT name, plan, first_portal_at FROM al_enrollments WHERE email = ?1').bind(email).first();
+  const send = fetch(hook, { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ type: 'portal-first-entry', program: '90-Day Accelerated Launch Cohort', name: (row && row.name) || '', email, plan: (row && row.plan) || '', submitted_at: (row && row.first_portal_at) || nowCentral() }) }).catch(() => {});
+  if (ctx && ctx.waitUntil) ctx.waitUntil(send); else await send;
+}
+
+async function gate(request, env, url, hook, ctx) {
   const email = await readCookie(request, env);
   if (email === OWNER) {
     const res = await env.ASSETS.fetch(request);
@@ -189,6 +200,7 @@ async function gate(request, env, url) {
   if (email) {
     const s = await status(env, email);
     if (s.paid && s.signed) {
+      try { await firstEntry(env, email, hook, ctx); } catch {}
       const res = await env.ASSETS.fetch(request);
       const out = new Response(res.body, res);
       out.headers.set('cache-control', 'private, no-store');
@@ -255,7 +267,7 @@ async function ownerOpen(request, env, url) {
 }
 
 // Returns a Response for 90-Day routes, or null for everything else.
-export async function handleAccelerated(request, env, url, hook) {
+export async function handleAccelerated(request, env, url, hook, ctx) {
   const p = url.pathname;
   if (p === '/api/al/enroll' && request.method === 'POST') return enroll(request, env);
   if (p === '/api/al/sign' && request.method === 'POST') return sign(request, env, hook);
@@ -264,6 +276,6 @@ export async function handleAccelerated(request, env, url, hook) {
     return new Response(null, { status: 303, headers: { location: AL_PORTAL, 'set-cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
   }
   if (p === OWNER_OPEN || p === OWNER_OPEN + '/') return ownerOpen(request, env, url);
-  if (p === AL_PORTAL.slice(0, -1) || p.startsWith(AL_PORTAL)) return gate(request, env, url);
+  if (p === AL_PORTAL.slice(0, -1) || p.startsWith(AL_PORTAL)) return gate(request, env, url, hook, ctx);
   return null;
 }

@@ -174,7 +174,7 @@ export default {
     const url = new URL(request.url);
     const roe = await handleRoe(request, env, url, ctx);
     if (roe) return roe;
-    const al = await handleAccelerated(request, env, url, hook(env));
+    const al = await handleAccelerated(request, env, url, hook(env), ctx);
     if (al) return al;
     if (url.pathname === '/api/homework') {
       if (request.method !== 'POST') return go(url, PORTAL + '#homework');
