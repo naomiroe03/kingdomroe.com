@@ -56,6 +56,27 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
   </section>
 
   <div id="portal" hidden>
+    <!-- Notification: shows on a prayer day once that day's replay is added in src/data/roe.ts -->
+    <div class="replay-note" id="replay-note" role="status" hidden>
+      <div class="wrap">
+        <p><b>Today's replay is now available!</b> Click <b>"Access All the Old Replays,"</b> scroll down to the <b id="replay-note-month">December</b> prayers, and you will find today's replay.</p>
+        <a class="btn" href="#replays" id="replay-note-btn">Take Me to the Replays</a>
+      </div>
+    </div>
+
+    <!-- Next prayer timer: from 12 noon Central until the next morning's 5:30 AM prayer (prayer days only) -->
+    <div class="next-timer" id="next-timer" role="timer" aria-live="off" hidden>
+      <div class="wrap">
+        <p class="nt-label" id="nt-label">Next prayer</p>
+        <div class="nt-grid">
+          <div><b id="nt-hours">0</b><span>Hours</span></div>
+          <div><b id="nt-mins">0</b><span>Minutes</span></div>
+          <div><b id="nt-secs">0</b><span>Seconds</span></div>
+        </div>
+        <p class="nt-when">5:30 AM Central · <a href={ROE.prayerLine} target="_blank" rel="noopener">Join the Prayer Line</a></p>
+      </div>
+    </div>
+
     <!-- Welcome -->
     <section class="hero">
       <div class="wrap center">
@@ -103,6 +124,30 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
             <button class="btn brown" type="button" id="copy-line">Copy Link</button>
           </div>
           <p class="copied" id="copied-line" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Today's word: appears at 5:15 AM Central on each prayer day -->
+    <section class="band word-band" id="word-band" hidden>
+      <div class="wrap">
+        <div class="word-card">
+          <p class="eyebrow" id="word-date">Today</p>
+          <h2 id="word-welcome">Welcome to Day 1</h2>
+          <p class="word-title" id="word-title"></p>
+          <p class="word-fast" id="word-fast"></p>
+          <p class="word-fast">Take communion every day. Make sure you have your communion crackers and juice ready.</p>
+          <p class="word-label">Here is your Scripture for today:</p>
+          <blockquote class="word-verse"><p id="word-verse"></p><cite id="word-ref"></cite></blockquote>
+          <p class="word-also" id="word-also" hidden></p>
+          <ol class="word-steps">
+            <li>Write it out.</li>
+            <li>Read it again, more than twice.</li>
+            <li>Meditate on it.</li>
+            <li>Take faith-performing actions.</li>
+          </ol>
+          <p class="word-cta">Click the button below to join the prayer line.</p>
+          <a class="btn join-btn" href={ROE.prayerLine} target="_blank" rel="noopener">Join the Prayer Line</a>
         </div>
       </div>
     </section>
@@ -418,11 +463,13 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
     copyButton('copy-line', 'line-link', 'copied-line');
 
     // ---------- Replays button: open every month that has replays ----------
-    $('open-replays').addEventListener('click', () => {
+    const openReplays = () => {
       document.querySelectorAll<HTMLDetailsElement>('.past-month').forEach((d) => {
         if (!d.hidden && Number(d.dataset.replays) > 0) d.open = true;
       });
-    });
+    };
+    $('open-replays').addEventListener('click', openReplays);
+    $('replay-note-btn').addEventListener('click', openReplays);
 
     // ---------- Central Time ----------
     const TZ = 'America/Chicago';
@@ -527,13 +574,78 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       const now = Date.now();
       document.querySelectorAll<HTMLElement>('.past-month').forEach((el) => {
         const y = Number(el.dataset.year), m = Number(el.dataset.month);
-        el.hidden = now < ct(y, m, 27, 7, 0);
+        // A month shows once it is over, or sooner once it has a replay.
+        el.hidden = now < ct(y, m, 27, 7, 0) && Number(el.dataset.replays) === 0;
       });
+    }
+
+    // Today's word: from 5:15 AM Central on each prayer day until 5:15 AM the next day (through the 27th).
+    let wordFor = '';
+    function renderWord(now: number) {
+      const p = ctParts(now);
+      let n = 0;
+      if (p.d >= 14 && p.d <= 27) n = now >= ct(p.y, p.m, p.d, 5, 15) ? p.d - 13 : p.d - 14;
+      const md = monthData(p.y, p.m);
+      const info = n >= 1 && md && md.days[n - 1];
+      const band = $('word-band');
+      if (!info || !info.verse) { band.hidden = true; wordFor = ''; return; }
+      const key = `${p.y}-${p.m}-${n}`;
+      if (key === wordFor) return;
+      wordFor = key;
+      const d = 13 + n;
+      $('word-date').textContent = `Day ${n} of 14 · ${weekday(p.y, p.m, d)}, ${MONTH_NAMES[p.m - 1]} ${d}`;
+      $('word-welcome').textContent = `Welcome to Day ${n}!`;
+      $('word-title').textContent = info.title;
+      $('word-fast').textContent = 'We are fasting, consecrating and praying all 14 days.';
+      $('word-verse').textContent = `"${info.verse}"`;
+      $('word-ref').textContent = `${info.verseRef} (KJV)`;
+      const also = $('word-also');
+      if (info.also) { also.textContent = `Also read: ${info.also}`; also.hidden = false; } else { also.hidden = true; }
+      band.hidden = false;
+    }
+
+    function renderReplayNote(now: number) {
+      const p = ctParts(now);
+      const md = monthData(p.y, p.m);
+      const info = p.d >= 14 && p.d <= 27 && md && md.days[p.d - 14];
+      const note = $('replay-note');
+      const show = !!(info && info.replay);
+      if (show) $('replay-note-month').textContent = `${MONTH_NAMES[p.m - 1]} ${p.y}`;
+      if (note.hidden === show) note.hidden = !show;
+    }
+
+    // Next prayer timer: shows at 12 noon Central the day before each prayer (the 13th to the 26th)
+    // and counts down to 5:30 AM Central the next morning.
+    function renderNextTimer(now: number) {
+      const p = ctParts(now);
+      const el = $('next-timer');
+      let target = 0, dayNum = 0, y = p.y, m = p.m, d = p.d;
+      if (p.h >= 12 && p.d >= 13 && p.d <= 26) { d = p.d + 1; }
+      else if (p.h < 6 && p.d >= 14 && p.d <= 27) { d = p.d; }
+      else d = 0;
+      if (d) {
+        const t = ct(y, m, d, 5, 30);
+        if (now < t && (y - DATA.start.year) * 12 + (m - DATA.start.month) >= 0 && (y - DATA.start.year) * 12 + (m - DATA.start.month) < DATA.length) { target = t; dayNum = d - 13; }
+      }
+      if (!target) { if (!el.hidden) el.hidden = true; return; }
+      let diff = target - now;
+      const hours = Math.floor(diff / 3600000); diff -= hours * 3600000;
+      const mins = Math.floor(diff / 60000); diff -= mins * 60000;
+      $('nt-hours').textContent = String(hours);
+      $('nt-mins').textContent = String(mins);
+      $('nt-secs').textContent = String(Math.floor(diff / 1000));
+      const md = monthData(y, m);
+      const info = md && md.days[dayNum - 1];
+      $('nt-label').textContent = `Countdown to Day ${dayNum}` + (info ? `: ${info.title}` : '');
+      if (el.hidden) el.hidden = false;
     }
 
     const pad = (n: number) => String(n);
     function tick() {
       const now = Date.now();
+      renderNextTimer(now);
+      renderWord(now);
+      renderReplayNote(now);
       const s = state(now);
       renderMonth(s);
       const btn = $('join-btn');
@@ -654,6 +766,35 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
   .copied { font-size: 14px; color: var(--pink-deep); margin-top: 8px; min-height: 1em; }
 
   /* Status */
+  .next-timer { background: var(--pink); color: #fff; padding: 16px 0 18px; text-align: center; }
+  .next-timer[hidden] { display: none; }
+  .nt-label { margin: 0; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+  .nt-grid { display: flex; justify-content: center; gap: 22px; margin-top: 8px; }
+  .nt-grid div { display: flex; flex-direction: column; align-items: center; min-width: 64px; }
+  .nt-grid b { font-family: var(--display); font-size: 40px; line-height: 1; }
+  .nt-grid span { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-top: 4px; }
+  .nt-when { margin: 10px 0 0; font-size: 14px; }
+  .nt-when a { color: #fff; font-weight: 600; text-decoration: underline; }
+  .replay-note { background: var(--brown); color: #fff; padding: 14px 0; }
+  .replay-note[hidden] { display: none; }
+  .replay-note .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; text-align: center; }
+  .replay-note p { margin: 0; font-size: 15px; }
+  .replay-note .btn { padding: 10px 20px; font-size: 14px; }
+  .word-band { background: var(--pink-faint); }
+  .word-band[hidden] { display: none; }
+  .word-card { max-width: 820px; margin: 0 auto; background: var(--white); border: 1px solid var(--pink-line); border-top: 4px solid #c9971f; border-radius: var(--radius); padding: 36px 32px; text-align: center; }
+  .word-card h2 { font-size: clamp(34px, 5vw, 48px); margin-top: 10px; }
+  .word-title { font-family: var(--display); font-size: clamp(22px, 2.6vw, 28px); font-style: italic; color: var(--pink-deep); margin: 6px 0 14px; }
+  .word-fast { margin: 4px 0; font-weight: 600; color: var(--ink); }
+  .word-label { margin: 22px 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .word-verse { margin: 0 auto; max-width: 640px; padding: 18px 22px; border-left: 3px solid var(--pink); background: #fbf7f6; text-align: left; border-radius: 0 10px 10px 0; }
+  .word-verse p { margin: 0; font-family: var(--display); font-size: clamp(20px, 2.4vw, 25px); line-height: 1.4; color: var(--ink); }
+  .word-verse cite { display: block; margin-top: 10px; font-style: normal; font-weight: 700; font-size: 14px; color: var(--pink-deep); }
+  .word-also { margin: 12px 0 0; font-size: 15px; color: var(--muted); }
+  .word-steps { list-style: none; counter-reset: s; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 8px; padding: 0; }
+  .word-steps li { counter-increment: s; background: var(--pink-faint); border: 1px solid var(--pink-line); border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .word-steps li::before { content: counter(s) ". "; color: var(--pink-deep); }
+  .word-cta { margin: 18px 0 12px; }
   .status-card { max-width: 820px; margin: 0 auto; background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--pink); border-radius: var(--radius); padding: 36px 32px; text-align: center; }
   .status-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
   .remaining { font-size: 14px; font-weight: 600; color: var(--brown); background: var(--tan); border-radius: 999px; padding: 4px 14px; }
@@ -751,6 +892,7 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
     .toolbar-grid, .verses, .cards, .msg-form .two { grid-template-columns: 1fr; }
     .count-grid { gap: 6px; }
     .status-card { padding: 28px 18px; }
+    .word-card { padding: 28px 18px; }
     .gate { padding-top: 32px; }
     .gate-wrap { grid-template-columns: 1fr; grid-template-areas: "copy" "photo" "card"; }
     .gate-photo { max-width: 380px; margin: 18px auto 0; }
