@@ -18,7 +18,7 @@ export const LINKS = {
   welcomeVideo: '', // YouTube, Vimeo or Loom link for the welcome and instructions video
   ebook: 'https://docs.google.com/document/d/1q2p6e7J6QB5MJL4d2Aafg8OWnNiJAVtdn-9tG5JGOv8/copy', // Called. Now What? fillable eBook with the workbook at the back (Google Doc, makes her own copy)
   schedule: 'https://docs.google.com/document/d/1ZKHzv_JpsC7jH57GZZ7FoZfreLIPnAmTnV2NS3cxHkE/copy', // Your Class and Homework Schedule (Google Doc, makes her own copy)
-  assessment: '', // Marketplace Assessment
+  assessment: '', // Spiritual Marketplace Identity Assessment
 };
 
 // The Called. Now What? worksheets as Google Docs. The /copy link gives each member her own copy to type in.
@@ -68,7 +68,7 @@ export const PLANS = {
 export const INCLUDED = [
   'Starts Tuesday, January 12, 2027, at 6:00 PM Central, and runs 90 days',
   'Monthly teaching and labs on Zoom',
-  'Access to your full Marketplace Assessment',
+  'Access to your full Spiritual Marketplace Identity Assessment',
   'A private group chat with like-minded women',
   'Hands-on coaching with me, with questions welcome daily in the group',
 ];
@@ -108,7 +108,7 @@ export const MODULES: Module[] = [
       { title: 'Lab: Purpose Birthing and Your Niche (Chapter 3)', date: 'Tuesday, January 19, 2027, at 6:00 PM Central', start: six('2027-01-19') },
     ],
     fpa: [
-      { week: 'Week of January 12', actions: ['Attend the welcome and teaching on Zoom', 'Join the Telegram group and introduce yourself', 'Take your Marketplace Assessment with me in class', 'Read Chapter 1 and complete Workbook Section 1: Your Spiritual and Marketplace Identity', 'Read Chapter 2 and start Workbook Section 2: Prayer, Consecration and the Mindset Reset', 'Start your 7-Day Mindset Reset and the 21-Day Prayer Guide'] },
+      { week: 'Week of January 12', actions: ['Attend the welcome and teaching on Zoom', 'Join the Telegram group and introduce yourself', 'Take your Spiritual Marketplace Identity Assessment with me in class', 'Read Chapter 1 and complete Workbook Section 1: Your Spiritual and Marketplace Identity', 'Read Chapter 2 and start Workbook Section 2: Prayer, Consecration and the Mindset Reset', 'Start your 7-Day Mindset Reset and the 21-Day Prayer Guide'] },
       { week: 'Week of January 19', actions: ['Come to the lab', 'Read Chapter 3 and work through Workbook Section 3: Purpose Birthing', 'Write your purpose story and your “I help...” statement'] },
       { week: 'Week of January 26', actions: ['Finish Workbook Section 2 and keep praying through the 21-Day Prayer Guide', 'Finish Workbook Section 3: choose your marketplace territory from the 3 money zones, then complete the Five Layers Deep Questionnaire, the Show Me Test and the Aligned Niche Formula'] },
       { week: 'Week of February 2', actions: ['Share your purpose statement in the Telegram group', 'Review Workbook Sections 1 to 3 and come ready for Month 2'] },
@@ -118,7 +118,7 @@ export const MODULES: Module[] = [
       W.identity,
       W.mindset,
       W.purpose,
-      { label: 'Your Marketplace Assessment', href: LINKS.assessment, note: 'We take it together in class' },
+      { label: 'Your Spiritual Marketplace Identity Assessment', href: LINKS.assessment, note: 'We take it together in class' },
     ],
   },
   {
@@ -160,7 +160,7 @@ export const MODULES: Module[] = [
 
 // The terms. Shown on the enroll page (public) and in the client agreement (signed).
 export const TERMS: [string, string][] = [
-  ['The Program', `The ${A.name} (the “Program”) is offered by Naomi Roe LLC, doing business as Kingdom Roe Coaching &amp; Consulting. The Program runs from ${A.begins} to ${A.ends} and includes monthly teaching and labs held live on Zoom, a private Telegram group for conversations and support with Naomi Shaffer, access to your Marketplace Assessment, the Called. Now What? eBook and access to the Kingdom Roe members’ portal. Dates and times may change, and we will let you know as soon as possible if a session must be rescheduled.`],
+  ['The Program', `The ${A.name} (the “Program”) is offered by Naomi Roe LLC, doing business as Kingdom Roe Coaching &amp; Consulting. The Program runs from ${A.begins} to ${A.ends} and includes monthly teaching and labs held live on Zoom, a private Telegram group for conversations and support with Naomi Shaffer, access to your Spiritual Marketplace Identity Assessment, the Called. Now What? eBook and access to the Kingdom Roe members’ portal. Dates and times may change, and we will let you know as soon as possible if a session must be rescheduled.`],
   ['Your Investment and Payment Commitment', `The regular investment for the Program is ${A.originalPrice}. The sale investment is ${A.price} when paid in full, or $1,072 on the monthly payment plan. The Program is not a pay-as-you-go program. By enrolling, you commit to the full investment. If you choose the payment plan, your remaining payments are still due, even if you stop participating or leave the Program early, except as the cancellation terms below allow.`],
   ['Payment Options', `<strong>Pay in Full:</strong> ${A.price}, paid when you enroll.<br><strong>Pay Monthly (enroll by January 5, 2027):</strong> a $97 deposit when you enroll, then $325 due January 1 to 5, $325 due February 1 to 15 and $325 due March 1 to 15, 2027.<br><strong>Pay Monthly (enroll January 6 to 10, 2027):</strong> because you are enrolling after January 5, your first payment is $422, which includes your $97 deposit and your January payment of $325. Then $325 is due February 1 to 15 and $325 is due March 1 to 15, 2027.<br>You will receive an email with a link to pay before each payment is due. Enrollment closes ${A.enrollmentCloses}.`],
   ['Scholarships', `If you received a scholarship, Naomi Roe LLC covers your investment and no payment is due from you. The payment sections of this agreement do not apply to you. A scholarship has no cash value and cannot be transferred to anyone else. All other terms of this agreement apply.`],
