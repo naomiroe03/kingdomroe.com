@@ -76,6 +76,7 @@ export const NAV = [
   { label: '90-Day Cohort', href: '/accelerated-launch/' },
   { label: 'Testimonies', href: '/#testimonies' },
   { label: 'FAQ', href: '/#faq' },
+  { label: 'Monthly Prayer', href: '/rules-of-engagement/' },
 ];
 
 // The 8-Day Purposeful Content Shift™. Its page is kingdomroe.com/8-day-shift (not in the menu).
