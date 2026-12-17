@@ -47,13 +47,13 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
               <div class="plan">
                 <h3>Pay in Full</h3>
                 <p class="amt">{A.price}</p>
-                <p>Paid when you enroll. No deposit and no monthly payments.</p>
+                <p>Paid when you enroll. No deposit and no monthly payments. Klarna, Afterpay and Affirm are available at checkout.</p>
                 <a class="btn" href={A.payInFull}>Pay in Full: {A.price} <Fragment set:html={arrow} /></a>
               </div>
               <div class="plan">
                 <h3>Pay Monthly</h3>
                 <p class="amt">$325 a month</p>
-                <p class="dep" id="m-desc">A $97 deposit today. Then $325 is due January 1 to 5, February 1 to 15 and March 1 to 15, 2027.</p>
+                <p class="dep" id="m-desc">Only $97 is due today. Then $325 is charged automatically on January 1, February 1 and March 1, 2027. After that, the payments stop.</p>
                 <a class="btn brown" id="go-monthly" href={A.monthlyDeposit} data-jan={A.monthlyJanuary}>Pay Monthly: $97 Deposit <Fragment set:html={arrow} /></a>
               </div>
             </div>
@@ -112,7 +112,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
       var b = document.getElementById('go-monthly');
       b.href = b.dataset.jan;
       b.firstChild.textContent = 'Pay Monthly: $422 Today ';
-      document.getElementById('m-desc').textContent = 'Because you are enrolling after January 5, today’s payment is $422: your $97 deposit and your January payment of $325. Then $325 is due February 1 to 15 and March 1 to 15, 2027.';
+      document.getElementById('m-desc').textContent = 'Because you are enrolling after January 5, today’s payment is $422: your $97 deposit and your January payment of $325. Then $325 is due February 1 to 5 and March 1 to 5, 2027.';
     }
     if (location.hash === '#terms') document.getElementById('terms').open = true;
   })();
