@@ -37,19 +37,19 @@ export const WORKSHEETS = {
 };
 const W = WORKSHEETS;
 
-export const TERMS_VERSION = 'December 12, 2026';
+export const TERMS_VERSION = 'December 17, 2026';
 
 // What the payment plans cost. Used on the enroll page, the agreement and the welcome email.
 export const PLANS = {
   full: { label: 'Pay in Full', total: '$997', schedule: [['Due on signing up', '$997']] },
   monthly: {
-    label: 'Pay Monthly',
+    label: 'Pay Monthly (automatic payments)',
     total: '$1,072',
     schedule: [
       ['$97 deposit, due when you enroll', '$97'],
-      ['January 1 to 5, 2027', '$325'],
-      ['February 1 to 15, 2027', '$325'],
-      ['March 1 to 15, 2027', '$325'],
+      ['January 1, 2027 (charged automatically)', '$325'],
+      ['February 1, 2027 (charged automatically)', '$325'],
+      ['March 1, 2027 (charged automatically)', '$325'],
     ],
   },
   january: {
@@ -57,8 +57,8 @@ export const PLANS = {
     total: '$1,072',
     schedule: [
       ['Due when you enroll: your $97 deposit and January payment of $325', '$422'],
-      ['February 1 to 15, 2027', '$325'],
-      ['March 1 to 15, 2027', '$325'],
+      ['February 1 to 5, 2027', '$325'],
+      ['March 1 to 5, 2027', '$325'],
     ],
   },
   scholarship: { label: 'Scholarship', total: '$0', schedule: [['Scholarship: no payment due', '$0']] },
@@ -162,9 +162,9 @@ export const MODULES: Module[] = [
 export const TERMS: [string, string][] = [
   ['The Program', `The ${A.name} (the “Program”) is offered by Naomi Roe LLC, doing business as Kingdom Roe Coaching &amp; Consulting. The Program runs from ${A.begins} to ${A.ends} and includes monthly teaching and labs held live on Zoom, a private Telegram group for conversations and support with Naomi Shaffer, access to your Spiritual Marketplace Identity Assessment, the Called. Now What? eBook and access to the Kingdom Roe members’ portal. Dates and times may change, and we will let you know as soon as possible if a session must be rescheduled.`],
   ['Your Investment and Payment Commitment', `The regular investment for the Program is ${A.originalPrice}. The sale investment is ${A.price} when paid in full, or $1,072 on the monthly payment plan. The Program is not a pay-as-you-go program. By enrolling, you commit to the full investment. If you choose the payment plan, your remaining payments are still due, even if you stop participating or leave the Program early, except as the cancellation terms below allow.`],
-  ['Payment Options', `<strong>Pay in Full:</strong> ${A.price}, paid when you enroll.<br><strong>Pay Monthly (enroll by January 5, 2027):</strong> a $97 deposit when you enroll, then $325 due January 1 to 5, $325 due February 1 to 15 and $325 due March 1 to 15, 2027.<br><strong>Pay Monthly (enroll January 6 to 10, 2027):</strong> because you are enrolling after January 5, your first payment is $422, which includes your $97 deposit and your January payment of $325. Then $325 is due February 1 to 15 and $325 is due March 1 to 15, 2027.<br>You will receive an email with a link to pay before each payment is due. Enrollment closes ${A.enrollmentCloses}.`],
+  ['Payment Options', `<strong>Pay in Full:</strong> ${A.price}, paid when you enroll. Klarna, Afterpay and Affirm are available at checkout.<br><strong>Pay Monthly with Automatic Payments (enroll by January 5, 2027):</strong> a $97 deposit when you enroll, then $325 charged automatically to the card you enroll with on January 1, February 1 and March 1, 2027. After the March 1 payment, the plan ends and there are no more charges. If you enroll January 1 to 5, your first $325 payment is charged when you enroll, and your next two payments are charged automatically one month apart.<br><strong>Pay Monthly (enroll January 6 to 10, 2027):</strong> because you are enrolling after January 5, your first payment is $422, which includes your $97 deposit and your January payment of $325. Then $325 is due February 1 to 5 and $325 is due March 1 to 5, 2027. You will receive an email with a link to pay before each of these payments is due.<br>Enrollment closes ${A.enrollmentCloses}.`],
   ['Scholarships', `If you received a scholarship, Naomi Roe LLC covers your investment and no payment is due from you. The payment sections of this agreement do not apply to you. A scholarship has no cash value and cannot be transferred to anyone else. All other terms of this agreement apply.`],
-  ['Late or Missed Payments', `If your January payment is not received by January 5, or your February or March payment is not received by the 15th of the month, your access to the live Zoom sessions, the Telegram group and the members’ portal may be paused until your payment is made. The full balance remains due.`],
+  ['Automatic Payments and Due Dates', `Automatic payments are charged on the 1st of the month. If an automatic payment does not go through, you have until the 5th of that month to pay it. If you are not on automatic payments, your payment is due between the 1st and the 5th of the month. If a payment is not received by the 5th, your access to the live Zoom sessions, the Telegram group and the members’ portal may be paused until your payment is made. The full balance remains due.`],
   ['Add-On Services', `These services are not included in the Program. You may add them at any time by letting Naomi know, and she will book them with you: a website build, including collecting and connecting all of your links ($500); a Content Pillars One-Sheet with your content profile, three content pillars and brand profile ($97), which you request by emailing Naomi an overview of what you do; and the Called & Visible™ Strategy Session, a 60-minute one-on-one strategy session with Naomi ($298). Add-on services are paid separately when they are booked.`],
   ['Digital Products and Portal Access', `Upon payment, you receive access to the Kingdom Roe members’ portal and the digital products in it. Because digital products can be accessed and downloaded right away, they cannot be returned.`],
   ['Cancellation Within 3 Days', `You may cancel within three (3) calendar days of your payment date. Because of the immediate access to digital products and the administrative costs of enrollment, a non-refundable portion of twenty-five percent (25%) to forty percent (40%) of the amount paid will be retained by Naomi Roe LLC. Any refund issued will be the amount paid, minus the retained portion. The $97 deposit is non-refundable.`],
