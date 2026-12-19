@@ -64,6 +64,17 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       </div>
     </div>
 
+    <!-- Thank you to those who sowed: shows from data-start until data-end (Central). -->
+    <div class="sow-note" id="sow-note" data-start="2026-12-19T00:00:00-06:00" data-end="2026-12-28T00:00:00-06:00" hidden>
+      <div class="wrap">
+        <p class="sn-eyebrow">Thank You for Sowing</p>
+        <p>To every one of you who sowed, thank you. Your seed has not gone unseen. May the Lord increase you more and more, you and your children.</p>
+        <p class="sn-verse">"The LORD shall increase you more and more, you and your children."</p>
+        <p class="sn-ref">Psalm 115:14 (KJV)</p>
+        <p class="sn-note">If you do not have children, this word is for you, your family and your bloodline as well.</p>
+      </div>
+    </div>
+
     <!-- Event announcement: shows from data-start until data-end (Central). Prophetic Forecasting, Dec 19, 2026. -->
     <div class="event-note" id="event-note" data-start="2026-12-18T12:00:00-06:00" data-end="2026-12-19T12:00:00-06:00" hidden>
       <div class="wrap">
@@ -660,6 +671,11 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       renderNextTimer(now);
       renderWord(now);
       renderReplayNote(now);
+      for (const id of ['sow-note']) {
+        const n = $(id);
+        const on = now >= Date.parse(n.dataset.start!) && now < Date.parse(n.dataset.end!);
+        if (n.hidden === on) n.hidden = !on;
+      }
       const ev = $('event-note');
       const evOn = now >= Date.parse(ev.dataset.start!) && now < Date.parse(ev.dataset.end!);
       if (ev.hidden === evOn) ev.hidden = !evOn;
@@ -792,6 +808,14 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
   .nt-grid span { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-top: 4px; }
   .nt-when { margin: 10px 0 0; font-size: 14px; }
   .nt-when a { color: #fff; font-weight: 600; text-decoration: underline; }
+  .sow-note { background: var(--pink-faint); border-bottom: 1px solid var(--pink-line); padding: 26px 0; text-align: center; }
+  .sow-note[hidden] { display: none; }
+  .sow-note .wrap { max-width: 760px; }
+  .sow-note p { margin: 0 0 10px; font-size: 16px; line-height: 1.6; }
+  .sow-note .sn-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--pink-deep); }
+  .sow-note .sn-verse { font-family: var(--display); font-style: italic; font-size: clamp(22px, 2.8vw, 28px); color: var(--ink); margin: 14px 0 4px; }
+  .sow-note .sn-ref { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+  .sow-note .sn-note { font-size: 15px; font-style: italic; margin: 0; }
   .event-note { background: #111; color: #fff; padding: 28px 0; }
   .event-note[hidden] { display: none; }
   .event-note .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 32px; }
