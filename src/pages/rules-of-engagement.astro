@@ -64,6 +64,20 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       </div>
     </div>
 
+    <!-- Event announcement: shows from data-start until data-end (Central). Prophetic Forecasting, Dec 19, 2026. -->
+    <div class="event-note" id="event-note" data-start="2026-12-18T12:00:00-06:00" data-end="2026-12-19T12:00:00-06:00" hidden>
+      <div class="wrap">
+        <img src="/images/prophetic-forecasting-2027.jpg" width="900" height="985" alt="Prophetic Forecasting with the Shamar Prophets, December 19 at 10:00 AM on YouTube" loading="lazy" />
+        <div class="en-text">
+          <p class="en-eyebrow">Live on YouTube This Morning</p>
+          <h2>Prophetic Forecasting: What Is the Lord Saying for 2027?</h2>
+          <p>Have you been wondering what the new year holds? Have you been concerned about the times and the season we are in? Join me this morning at 10:00 AM Central on YouTube with the Shamar Prophets as we have prophetic conversations about what the Lord is saying for 2027.</p>
+          <p>You don't want to miss it. I'll see you soon!</p>
+          <a class="btn" href="https://www.youtube.com/@naomiroe-kd" target="_blank" rel="noopener">Join Me on YouTube</a>
+        </div>
+      </div>
+    </div>
+
     <!-- Next prayer timer: from 12 noon Central until the next morning's 5:30 AM prayer (prayer days only) -->
     <div class="next-timer" id="next-timer" role="timer" aria-live="off" hidden>
       <div class="wrap">
@@ -646,6 +660,9 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       renderNextTimer(now);
       renderWord(now);
       renderReplayNote(now);
+      const ev = $('event-note');
+      const evOn = now >= Date.parse(ev.dataset.start!) && now < Date.parse(ev.dataset.end!);
+      if (ev.hidden === evOn) ev.hidden = !evOn;
       const s = state(now);
       renderMonth(s);
       const btn = $('join-btn');
@@ -775,6 +792,15 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
   .nt-grid span { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-top: 4px; }
   .nt-when { margin: 10px 0 0; font-size: 14px; }
   .nt-when a { color: #fff; font-weight: 600; text-decoration: underline; }
+  .event-note { background: #111; color: #fff; padding: 28px 0; }
+  .event-note[hidden] { display: none; }
+  .event-note .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 32px; }
+  .event-note img { width: 100%; max-width: 340px; height: auto; border-radius: 10px; }
+  .event-note .en-text { flex: 1 1 320px; max-width: 520px; }
+  .event-note .en-eyebrow { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #d9b45a; }
+  .event-note h2 { color: #fff; margin: 0 0 12px; font-size: clamp(24px, 3vw, 32px); }
+  .event-note p { margin: 0 0 12px; font-size: 16px; line-height: 1.6; }
+  .event-note .btn { margin-top: 6px; }
   .replay-note { background: var(--brown); color: #fff; padding: 14px 0; }
   .replay-note[hidden] { display: none; }
   .replay-note .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; text-align: center; }
