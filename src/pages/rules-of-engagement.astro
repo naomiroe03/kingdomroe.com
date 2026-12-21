@@ -75,6 +75,17 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       </div>
     </div>
 
+    <!-- Song note from Naomi: shows from data-start until data-end (Central). -->
+    <div class="sow-note" id="song-note" data-start="2026-12-21T00:00:00-06:00" data-end="2026-12-28T00:00:00-06:00" hidden>
+      <div class="wrap">
+        <p class="sn-eyebrow">A Note From Prophet Naomi</p>
+        <p>Here is a song that has been on my heart, and I want to share it with all of you. Listen at your leisure, and let it minister to you.</p>
+        <p class="sn-verse">"When You Fall"</p>
+        <p class="sn-ref">Kirk Franklin</p>
+        <a class="btn" href="https://youtu.be/3M5lmhDkB9s" target="_blank" rel="noopener">Listen on YouTube</a>
+      </div>
+    </div>
+
     <!-- Prophetic Conversation replay: shows from data-start until data-end (Central). -->
     <div class="event-note" id="pc-replay" data-start="2026-12-21T00:00:00-06:00" data-end="2026-12-28T00:00:00-06:00" hidden>
       <div class="wrap">
@@ -685,7 +696,7 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       renderNextTimer(now);
       renderWord(now);
       renderReplayNote(now);
-      for (const id of ['sow-note', 'pc-replay']) {
+      for (const id of ['sow-note', 'pc-replay', 'song-note']) {
         const n = $(id);
         const on = now >= Date.parse(n.dataset.start!) && now < Date.parse(n.dataset.end!);
         if (n.hidden === on) n.hidden = !on;
