@@ -75,6 +75,20 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       </div>
     </div>
 
+    <!-- Prophetic Conversation replay: shows from data-start until data-end (Central). -->
+    <div class="event-note" id="pc-replay" data-start="2026-12-21T00:00:00-06:00" data-end="2026-12-28T00:00:00-06:00" hidden>
+      <div class="wrap">
+        <img src="/images/prophetic-forecasting-2027.jpg" width="900" height="985" alt="Prophetic Conversation with the Shamar Prophets, replay on YouTube" loading="lazy" />
+        <div class="en-text">
+          <p class="en-eyebrow">Replay Now Available</p>
+          <h2>Prophetic Conversation: What Is the Lord Saying for 2027?</h2>
+          <p>If you missed the Prophetic Conversation on December 19, the replay is ready for you. Join me and the Shamar Prophets as we share what the Lord is saying concerning the church, the nation and the people of the United States for 2027.</p>
+          <p>Grab your notebook, take your time and let the word of the Lord minister to you.</p>
+          <a class="btn" href="https://www.youtube.com/live/XdC2W18dzgY" target="_blank" rel="noopener">Watch the Replay</a>
+        </div>
+      </div>
+    </div>
+
     <!-- Event announcement: shows from data-start until data-end (Central). Prophetic Forecasting, Dec 19, 2026. -->
     <div class="event-note" id="event-note" data-start="2026-12-18T12:00:00-06:00" data-end="2026-12-19T12:00:00-06:00" hidden>
       <div class="wrap">
@@ -671,7 +685,7 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       renderNextTimer(now);
       renderWord(now);
       renderReplayNote(now);
-      for (const id of ['sow-note']) {
+      for (const id of ['sow-note', 'pc-replay']) {
         const n = $(id);
         const on = now >= Date.parse(n.dataset.start!) && now < Date.parse(n.dataset.end!);
         if (n.hidden === on) n.hidden = !on;
