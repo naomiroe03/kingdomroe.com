@@ -1,0 +1,297 @@
+---
+// Shared layout for the private, invite-only offer pages (Executive Professional & Spiritual
+// Consulting and Prophetic Shepherding). Each page passes its own copy, terms and Stripe link.
+// Flow: read the offer, open and read the terms to the end, check the box, type name and email,
+// then the payment button saves a copy of the agreement (emailed to Naomi) and opens Stripe.
+import Base from '../layouts/Base.astro';
+import { EMAIL } from '../site';
+
+interface Section { h: string; p?: string[]; list?: string[] }
+interface Props {
+  pageTitle: string;
+  program: string;
+  subhead: string;
+  forWho: string;
+  intro: string[];
+  sections: Section[];
+  price: string;
+  priceNote: string;
+  payUrl: string;
+  planText: string;
+  callUrl: string;
+  termsVersion: string;
+  terms: [string, string][];
+  agreeText: string;
+  promo?: { code: string; ends: string; endsLabel: string };
+}
+const p = Astro.props;
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+---
+<Base focused noindex title={`${p.pageTitle} | Kingdom Roe`} description={p.forWho}>
+  <section class="hero" id="hero">
+    <div class="wrap hero-in">
+      <p class="eyebrow">Private Executive Coaching &amp; Consulting</p>
+      <h1>{p.program}</h1>
+      <p class="subhead">{p.subhead}</p>
+      <hr class="rule" />
+      <p class="forwho">{p.forWho}</p>
+      <div class="ctas">
+        <a class="btn" href="#signup">Sign Up Today <Fragment set:html={arrow} /></a>
+        <a class="btn ghost" href={p.callUrl} target="_blank" rel="noopener">Jump on a Call With Me</a>
+      </div>
+      <p class="invite">By invitation only</p>
+    </div>
+  </section>
+
+  {p.promo && (
+    <section class="promo-band">
+      <div class="wrap promo-in">
+        <p class="eyebrow light">A Fresh Start for 2027</p>
+        <h2>Start the New Year Aligned</h2>
+        <p>Sign up by <strong>{p.promo.endsLabel}</strong>, and enter code <strong class="code">{p.promo.code}</strong> at checkout to receive <strong>10% off your first payment</strong>.</p>
+        <a class="btn light" href="#signup">Sign Up and Save 10%</a>
+      </div>
+    </section>
+  )}
+
+  <section class="band body">
+    <div class="wrap col">
+      <div class="intro">
+        {p.intro.map((t) => <p set:html={t}></p>)}
+      </div>
+      {p.sections.map((s) => (
+        <div class="sec">
+          <h2>{s.h}</h2>
+          {s.p && s.p.map((t) => <p set:html={t}></p>)}
+          {s.list && <ul>{s.list.map((t) => <li set:html={t}></li>)}</ul>}
+        </div>
+      ))}
+      <div class="price">
+        <p class="amt">{p.price}</p>
+        <p class="pn">{p.priceNote}</p>
+        <div class="ctas">
+          <a class="btn" href="#signup">Sign Up Today <Fragment set:html={arrow} /></a>
+          <a class="btn ghost dark" href={p.callUrl} target="_blank" rel="noopener">Jump on a Call With Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band signup" id="signup">
+    <div class="wrap">
+      <div class="card">
+        <p class="eyebrow">{p.program}</p>
+        <h2 class="ct">Sign Up Today</h2>
+        <hr class="rule" />
+        <div class="step">
+          <p>Please take a few quiet moments to read the terms and agreement below. When you reach the end, check the box to confirm that you have read and agree to them, and type your name to sign. Then your payment button will open.</p>
+          {p.promo && <p class="promo-note">Signing up by {p.promo.endsLabel}? Enter code <strong>{p.promo.code}</strong> at checkout for 10% off your first payment.</p>}
+        </div>
+        <form id="agree-form" novalidate>
+          <details class="terms" id="terms">
+            <summary>Read the Terms and Agreement <span class="hint">Tap to open</span></summary>
+            <div class="scroll" id="scroll" tabindex="0">
+              {p.terms.map(([h, body]) => (
+                <section>
+                  <h3>{h}</h3>
+                  <p set:html={body}></p>
+                </section>
+              ))}
+              <p class="end">End of the terms and agreement. Last updated {p.termsVersion}.</p>
+            </div>
+          </details>
+          <label class="agreebox">
+            <input type="checkbox" id="cb" disabled />
+            <span>{p.agreeText}</span>
+          </label>
+          <p class="note" id="cbnote">Open the terms and read to the end to check the box.</p>
+          <div class="fields">
+            <label>Your full legal name (your signature)<input type="text" id="f-name" autocomplete="name" required /></label>
+            <label>Your email<input type="email" id="f-email" autocomplete="email" required /></label>
+          </div>
+          <input type="text" id="f-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="btn off" id="go" aria-disabled="true">Sign and Make My First Payment <Fragment set:html={arrow} /></button>
+          <p class="note" id="note">Check the box and type your name and email to continue.</p>
+        </form>
+        <p class="fine">Your payment is completed securely through Stripe. Questions first? <a href={p.callUrl} target="_blank" rel="noopener">Jump on a call with me</a> or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  {p.promo && (
+    <div class="pop" id="pop" role="dialog" aria-labelledby="pop-h" hidden>
+      <button class="pop-x" id="pop-x" type="button" aria-label="Close">&times;</button>
+      <p class="eyebrow">Sign Up Now</p>
+      <p class="pop-h" id="pop-h">Get 10% Off by {p.promo.endsLabel}</p>
+      <p>Sign up before New Year's Eve ends and enter code <strong>{p.promo.code}</strong> to save 10% on your first payment.</p>
+      <a class="btn" href="#signup" id="pop-go">Sign Up Now</a>
+    </div>
+  )}
+</Base>
+
+<script is:inline define:vars={{ payUrl: p.payUrl, version: p.termsVersion, program: p.program, planText: p.planText, agreeText: p.agreeText, promoEnds: p.promo ? p.promo.ends : '' }}>
+  (function () {
+    var form = document.getElementById('agree-form');
+    var terms = document.getElementById('terms');
+    var scroll = document.getElementById('scroll');
+    var cb = document.getElementById('cb');
+    var cbnote = document.getElementById('cbnote');
+    var nameEl = document.getElementById('f-name');
+    var emailEl = document.getElementById('f-email');
+    var go = document.getElementById('go');
+    var note = document.getElementById('note');
+    var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
+
+    function checkEnd() {
+      if (!terms.open || !cb.disabled) return;
+      if (scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 24) {
+        cb.disabled = false;
+        cbnote.textContent = 'Thank you for reading. You may now check the box.';
+      }
+    }
+    terms.addEventListener('toggle', function () { if (terms.open) setTimeout(checkEnd, 50); });
+    scroll.addEventListener('scroll', checkEnd);
+
+    function ready() {
+      var ok = cb.checked && nameEl.value.trim().length > 1 && emailOk(emailEl.value.trim());
+      go.classList.toggle('off', !ok);
+      go.setAttribute('aria-disabled', ok ? 'false' : 'true');
+      note.textContent = ok ? 'Thank you. You may now make your first payment.' : 'Check the box and type your name and email to continue.';
+      return ok;
+    }
+    cb.addEventListener('change', ready);
+    nameEl.addEventListener('input', ready);
+    emailEl.addEventListener('input', ready);
+    ready();
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!ready() || document.getElementById('f-hp').value) return;
+      go.classList.add('off');
+      note.textContent = 'One moment. Opening your secure payment...';
+      var email = emailEl.value.trim();
+      var data = {
+        program: program,
+        name: nameEl.value.trim(),
+        email: email,
+        plan: planText,
+        terms_version: version,
+        agreed: 'Yes: read to the end, checked the box and typed their name to sign. ' + agreeText,
+      };
+      var dest = payUrl + (payUrl.indexOf('?') < 0 ? '?' : '&') + 'prefilled_email=' + encodeURIComponent(email);
+      var done = false;
+      function leave() { if (!done) { done = true; window.location.href = dest; } }
+      setTimeout(leave, 4000);
+      fetch('/api/agreement', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).then(leave, leave);
+    });
+
+    // Pop-up: shows once she scrolls past the hero, until the offer ends. Closing it keeps it closed.
+    var pop = document.getElementById('pop');
+    if (pop && promoEnds && Date.now() < Date.parse(promoEnds)) {
+      var hero = document.getElementById('hero');
+      var closed = false;
+      var signup = document.getElementById('signup');
+      function onScroll() {
+        if (closed) return;
+        var past = hero.getBoundingClientRect().bottom < 0;
+        var atSignup = signup.getBoundingClientRect().top < window.innerHeight * 0.6;
+        pop.hidden = !(past && !atSignup);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      document.getElementById('pop-x').addEventListener('click', function () { closed = true; pop.hidden = true; });
+      document.getElementById('pop-go').addEventListener('click', function () { closed = true; pop.hidden = true; });
+    } else if (pop) {
+      pop.remove();
+      document.querySelectorAll('.promo-band, .promo-note').forEach(function (el) { el.remove(); });
+    }
+  })();
+</script>
+
+<style>
+  .hero { background: var(--brown); color: var(--tan); padding-block: 88px 80px; text-align: center; }
+  .hero-in { display: grid; justify-items: center; gap: 16px; max-width: 860px; }
+  .hero .eyebrow { color: #f2a9cf; }
+  .hero h1 { color: #fff; font-size: clamp(38px, 6vw, 64px); line-height: 1.05; }
+  .subhead { font-family: var(--display); font-style: italic; font-size: clamp(22px, 3vw, 28px); color: #f2a9cf; }
+  .hero .rule { margin: 4px auto 0; }
+  .forwho { font-size: 18px; line-height: 1.7; max-width: 680px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 10px; }
+  .btn.ghost { background: transparent; border: 1px solid #f2a9cf; color: #fff; }
+  .btn.ghost:hover { background: rgba(255, 255, 255, .08); }
+  .btn.ghost.dark { color: var(--ink); border-color: var(--ink); }
+  .btn.ghost.dark:hover { background: var(--pink-faint); }
+  .invite { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--tan); opacity: .75; }
+  .btn svg { width: 18px; height: 18px; }
+
+  .promo-band { background: var(--pink); color: #fff; padding-block: 48px; text-align: center; }
+  .promo-in { display: grid; gap: 12px; justify-items: center; max-width: 720px; }
+  .eyebrow.light { color: #fff; opacity: .9; }
+  .promo-band h2 { color: #fff; font-size: clamp(30px, 4.4vw, 44px); }
+  .promo-band p { font-size: 18px; line-height: 1.6; }
+  .code { background: #fff; color: var(--pink-deep); padding: 2px 8px; border-radius: 4px; letter-spacing: .06em; }
+  .btn.light { background: #fff; color: var(--pink-deep); }
+  .btn.light:hover { background: var(--pink-faint); }
+
+  .body { background: var(--white); }
+  .col { max-width: 780px; display: grid; gap: 40px; }
+  .intro { display: grid; gap: 16px; font-size: 19px; line-height: 1.75; color: var(--body); }
+  .sec { display: grid; gap: 12px; border-top: 1px solid var(--pink-line); padding-top: 30px; }
+  .sec h2 { font-size: clamp(26px, 3.4vw, 34px); color: var(--ink); }
+  .sec p { font-size: 17px; line-height: 1.75; color: var(--body); }
+  .sec ul { margin: 0; padding-left: 22px; display: grid; gap: 10px; font-size: 17px; line-height: 1.65; color: var(--body); }
+  .sec li::marker { color: var(--pink); }
+  .price { text-align: center; background: var(--pink-faint); border: 1px solid var(--pink-line); border-radius: var(--radius); padding: 40px 24px; display: grid; gap: 8px; justify-items: center; }
+  .amt { font-family: var(--display); font-size: clamp(40px, 6vw, 56px); font-weight: 700; color: var(--ink); line-height: 1; }
+  .pn { font-size: 15px; letter-spacing: .04em; color: var(--muted); }
+
+  .signup { background: var(--canvas); }
+  .card { max-width: 780px; margin: 0 auto; background: var(--white); border-radius: var(--radius); border-top: 6px solid var(--pink); box-shadow: 0 10px 40px rgba(40, 15, 10, .06); padding: 52px 32px; display: grid; gap: 20px; }
+  .card > .eyebrow, .card > .ct, .card > .rule { text-align: center; justify-self: center; }
+  .ct { font-size: clamp(32px, 4.6vw, 46px); }
+  .step { display: grid; gap: 10px; color: #333; }
+  .promo-note { background: var(--pink-faint); border-left: 3px solid var(--pink); padding: 10px 14px; }
+  form { display: grid; gap: 16px; }
+  .terms { border: 1px solid #222; border-radius: 10px; background: #fff; }
+  .terms summary { cursor: pointer; list-style: none; padding: 16px 18px; font-weight: 700; color: #111; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .terms summary::-webkit-details-marker { display: none; }
+  .terms summary::after { content: '+'; font-size: 22px; font-weight: 400; line-height: 1; }
+  .terms[open] summary::after { content: '\2212'; }
+  .terms[open] .hint { display: none; }
+  .hint { font-weight: 400; font-size: 13px; color: #555; margin-left: auto; }
+  .scroll { max-height: 420px; overflow-y: auto; padding: 4px 18px 18px; border-top: 1px solid #ddd; color: #222; }
+  .scroll section { padding-top: 16px; }
+  .scroll h3 { font-family: inherit; font-size: 16px; font-weight: 700; color: #000; margin-bottom: 6px; }
+  .scroll p { font-size: 15px; line-height: 1.65; color: #222; }
+  .scroll a { color: #000; }
+  .end { margin-top: 18px; font-size: 13px !important; color: #555 !important; font-style: italic; }
+  .agreebox { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; color: #111; cursor: pointer; }
+  .agreebox input { width: 20px; height: 20px; margin: 3px 0 0; flex: none; accent-color: #111; cursor: pointer; }
+  .agreebox input:disabled { cursor: not-allowed; }
+  .agreebox input:disabled + span { color: #888; }
+  .fields { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+  .fields label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: #111; }
+  .fields input { font: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid #bbb; border-radius: 8px; background: #fff; }
+  .fields input:focus { outline: 2px solid #111; border-color: #111; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  #go { justify-self: center; font: inherit; font-size: 16px; font-weight: 500; }
+  .note { font-size: 14px; color: #555; }
+  #note { text-align: center; }
+  .fine { text-align: center; font-size: 13px; color: var(--muted); }
+  .fine a { color: var(--pink-deep); }
+
+  .pop { position: fixed; right: 20px; bottom: 20px; z-index: 50; width: min(360px, calc(100vw - 32px)); background: #fff; border-radius: 14px; border-top: 5px solid var(--pink); box-shadow: 0 16px 48px rgba(40, 15, 10, .25); padding: 24px 22px 22px; display: grid; gap: 10px; }
+  .pop[hidden] { display: none; }
+  .pop .pop-h { font-family: var(--display); font-size: 28px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+  .pop p:not(.pop-h):not(.eyebrow) { font-size: 15px; line-height: 1.55; }
+  .pop .btn { justify-self: start; padding: 13px 26px; }
+  .pop-x { position: absolute; top: 8px; right: 10px; background: none; border: 0; font-size: 26px; line-height: 1; color: #555; cursor: pointer; }
+
+  @media (max-width: 600px) {
+    .hero { padding-block: 64px 56px; }
+    .card { padding: 44px 20px; }
+    .fields { grid-template-columns: 1fr; }
+    #go { width: 100%; justify-content: center; }
+    .ctas .btn { width: 100%; justify-content: center; }
+    .pop { right: 16px; left: 16px; bottom: 16px; width: auto; }
+  }
+</style>
