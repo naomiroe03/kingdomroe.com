@@ -1,0 +1,85 @@
+---
+// PRIVATE, invite-only page. Not linked anywhere on the site and hidden from search.
+// Naomi shares this link by email only.
+import PrivateOffer from '../components/PrivateOffer.astro';
+import { EMAIL } from '../site';
+
+const CALL = 'https://calendly.com/kingdomroe/oneononeprophet';
+const PAY = 'https://buy.stripe.com/9B68wP1BxcOkaKh9HLgrS0A'; // $450 a month, charged automatically
+const TERMS_VERSION = 'December 22, 2026';
+
+const terms: [string, string][] = [
+  ['The Program', `Prophetic Shepherding (the “Program”) is offered by Prophet Naomi Shaffer through Naomi Roe LLC, doing business as Kingdom Roe Coaching &amp; Consulting. The Program is six (6) months of private, one-on-one guidance and coaching designed around your spiritual and personal growth. It includes one private, 60-minute session each month on Zoom, scheduled at a date and time of your choosing based on Naomi's availability that month, monthly goal setting, and weekly access to Naomi by Telegram voice message for questions, troubleshooting and guidance toward your monthly goal.`],
+  ['Six-Month Agreement and Payment', `The Program is a six (6) month signed agreement at $450 per month. Your first payment is made when you sign up today, and each following payment is charged automatically every month until all six (6) payments are complete. Because you are committing to the full six (6) months, all six (6) monthly payments are your responsibility, even if you stop attending or stop payment before the agreement ends.`],
+  ['Refunds', `If you ask to leave within five (5) days of a monthly payment, you may receive a partial refund for that month, at the sole discretion of Naomi Roe LLC. Full refunds are not given. After five (5) days, or once a month is underway, no refund is given for that month.`],
+  ['Watch Care and Exclusivity', `Prophetic Shepherding is a relationship of spiritual covering. While you are under Naomi's watch care, everything prophetic that comes to you and through you is brought to her for discernment and understanding. You agree not to take on other prophetic training or development during the six (6) months of the Program, because receiving from several voices at once can bring confusion, and honoring one covering is part of your growth.`],
+  ['Your Posture', `This is not a partnership of equals or a place to trade ideas. Naomi leads with prayer, the Word of God and prophetic insight, and you commit to receive instruction, be coached, follow through and set goals that help you grow in your prophetic gift and identity.`],
+  ['Rooted in Scripture', `Everything taught in the Program comes from the Bible and the spiritual understanding it gives us. Any other material is used only when it agrees with the Word of God.`],
+  ['Rescheduling and Missed Sessions', `If you need to cancel or move a session, please notify Naomi by email at least twenty-four (24) hours in advance, and a new date and time will be scheduled. In an emergency, notify Naomi by email within twenty-four (24) hours, and your session will gladly be rescheduled for a later date. It is your responsibility to reach out by email to reschedule. If a session is not rescheduled, payment for that month is still due.`],
+  ['Not Therapy or Counseling', `Prophetic Shepherding is spiritual guidance and development. It is not therapy, counseling or mental health treatment, and Naomi Shaffer is not a therapist, psychologist or licensed counselor. Naomi Shaffer is a licensed and ordained prophet and pastor. The Program is not legal, financial, tax or medical advice.`],
+  ['Confidentiality', `What you share in your sessions is kept confidential. You agree not to record, share or publish any session or its content without written permission.`],
+  ['Our Content Belongs to Us', `All teachings, materials and tools provided are the intellectual property of Naomi Roe LLC. They are for your personal use and may not be copied, shared, sold or taught without written permission.`],
+  ['How to Reach Us', `Email <a href="mailto:${EMAIL}">${EMAIL}</a> for scheduling, rescheduling and any questions about your agreement.`],
+  ['Governing Law', `This agreement is governed by the laws of the State of Mississippi. Any dispute will be brought in the state or federal courts located in or serving Lowndes County, Mississippi. Before filing any claim, you agree to first contact us in writing and allow thirty (30) days to resolve it in good faith.`],
+  ['Entire Agreement', `These terms, the terms shown at checkout and the <a href="/terms/" target="_blank" rel="noopener">Terms of Use</a> are the entire agreement between you and Naomi Roe LLC. If any part is found to be invalid, the rest remains in full effect.`],
+  ['Your Electronic Signature', `You confirm that you are at least 18 years old. Checking the box below and typing your name counts as your electronic signature, which Mississippi law recognizes under the Uniform Electronic Transactions Act.`],
+];
+---
+<PrivateOffer
+  pageTitle="Prophetic Shepherding"
+  program="Prophetic Shepherding"
+  subhead="Spiritual Development & Prophetic Guidance"
+  forWho="For the woman seeking to understand her prophetic identity, mature spiritually, develop her message and navigate her calling with wisdom, clarity and accountability."
+  intro={[
+    '<strong>Guidance and coaching under a lead teaching prophet, for those with the gift of prophecy and those with emerging prophetic ministries.</strong>',
+    'You know there is a prophetic call on your life. You may also know what it feels like to carry a gift without clear guidance on how to steward it. Prophetic Shepherding is a private, six-month journey where I walk with you personally, in prayer and in the Word, as you grow in your prophetic identity, your calling and your purpose.',
+  ]}
+  sections={[
+    { h: 'Who It’s For', p: ['Prophetic Shepherding is for the emerging prophet:'], list: [
+      '<strong>The new believer</strong> who senses a prophetic gift on her life and wants to grow in it with wisdom and order',
+      '<strong>The Christian woman</strong> who wants to grow in her prophetic ministry and lifestyle',
+      '<strong>The ministry leader</strong> who serves in a prayer ministry or under her pastor and wants guidance as she grows',
+    ] },
+    { h: 'Designed Specifically for You', p: ['No two journeys look the same. Your six months of shepherding and coaching are designed around your needs, for your spiritual and personal growth. Each month, your guidance, your goals and your coaching are shaped around where you are and where God is taking you.'] },
+    { h: 'Your Two Areas of Growth', list: [
+      '<strong>Growing in the Word of God:</strong> building a firm biblical foundation for everything you carry.',
+      '<strong>Understanding the Prophetic and the Prophetic Lifestyle:</strong> learning how the prophetic operates and how to live it out with wisdom, character and order.',
+    ] },
+    { h: 'What’s Included', list: [
+      'One private, 60-minute, one-on-one session each month on Zoom',
+      'Your schedule, your choice: you choose the date and time of your session each month, based on my availability',
+      'Monthly goal setting focused on your spiritual growth',
+      'Weekly access to me by Telegram voice message for questions, troubleshooting and guidance as you work toward your monthly goal',
+      'Prayer and watch care over your spiritual growth throughout our six months together',
+    ] },
+    { h: 'Rooted in Scripture', p: ['Everything I teach comes from the Bible and the spiritual understanding it gives us. Any other material is used only when it agrees with the Word of God.'] },
+    { h: 'The Heart of Shepherding', p: [
+      'Prophetic Shepherding is a relationship of spiritual covering. It is not a partnership of equals or a place to trade ideas. I lead with prayer, the Word and prophetic insight. You commit to receiving instruction, following through and growing.',
+      'While you are under my watch care, everything prophetic that comes to you and through you is brought to me for discernment and understanding. For the same reason, you agree not to take on other prophetic training or development during our six months. Receiving from several voices at once can bring confusion, and honoring one covering is part of your growth.',
+      'If you are ready to take the posture of a student, to be coached, to follow instructions and to set goals that stretch you, this is for you. If you are not in that season yet, Prophetic Shepherding may not be right for you at this time, and that is okay.',
+    ] },
+    { h: 'Rescheduling and Missed Sessions', list: [
+      '<strong>Rescheduling:</strong> if you need to cancel or move your session, let me know by email at least 24 hours in advance, and we will choose a new date and time.',
+      '<strong>Emergencies:</strong> life happens. If an emergency keeps you from your session, let me know by email within 24 hours, and I will gladly reschedule you for a later date.',
+      '<strong>Your responsibility:</strong> it is your responsibility to reach out by email to reschedule. If a session is not rescheduled, your payment for that month is still due.',
+    ] },
+    { h: 'Investment and Agreement', list: [
+      '$450 a month, as part of a six-month signed agreement',
+      'Payments are automatic each month, so you can focus on your growth.',
+      'Because you commit to the full six months, all six monthly payments are your responsibility, even if you stop attending or stop payment before the agreement ends.',
+    ] },
+    { h: 'Refunds', list: [
+      'If you ask to leave within five days of a monthly payment, you may receive a partial refund for that month, at my discretion. Full refunds are not given.',
+      'After five days, or once a month is underway, no refund is given for that month.',
+    ] },
+    { h: 'Please Note', p: ['Prophetic Shepherding is spiritual guidance and development. It is not therapy or counseling.'] },
+  ]}
+  price="$450 a month"
+  priceNote="Six-month signed agreement · Automatic monthly payments"
+  payUrl={PAY}
+  planText="$450 a month for six months, charged automatically"
+  callUrl={CALL}
+  termsVersion={TERMS_VERSION}
+  terms={terms}
+  agreeText="I have read and agree to the Prophetic Shepherding Terms and Agreement, including the six-month payment commitment."
+/>
