@@ -5,7 +5,7 @@ import PrivateOffer from '../components/PrivateOffer.astro';
 import { EMAIL } from '../site';
 
 const CALL = 'https://calendly.com/kingdomroe/oneononeprophet';
-const PAY = 'https://buy.stripe.com/bJedR91BxdSocSpcTXgrS0z'; // $857 first payment, accepts ROE3
+const PAY = 'https://buy.stripe.com/bJedR91BxdSocSpcTXgrS0z'; // $857 first payment
 const TERMS_VERSION = 'December 22, 2026';
 
 const terms: [string, string][] = [
@@ -13,7 +13,6 @@ const terms: [string, string][] = [
   ['Check-Ins', `Each month, you may schedule up to two (2) complimentary 30-minute check-ins on Zoom, as needed. Check-ins reset every month and do not carry over. Any additional 30-minute check-in in the same month is $97, payable before the check-in.`],
   ['Consulting, Not Coaching', `This is consulting. You will receive Naomi's professional opinion, counsel and strategy, along with tools as needed, and you are responsible for applying them to the situation you are working to resolve. Naomi will set monthly goals with you and hold you accountable to them. You remain responsible for your own decisions, actions and results.`],
   ['Your Investment and How Payment Works', `The investment is $857 per month. Your first payment is made when you sign up today through Stripe. After that, you will receive a monthly invoice from Naomi Shaffer, Kingdom Roe Coaching &amp; Consulting. Each invoice is due between the 1st and the 15th of the month, with a five (5) day grace period. Payments received after the grace period will include a late fee of ten percent (10%) of the invoice amount. Any payment outside of this range must be discussed with your consultant and agreed to in writing as a special circumstance arrangement.`],
-  ['Sign-Up Offer', `When you sign up by December 31, 2026, you may enter code ROE3 at checkout to receive ten percent (10%) off your first payment. The offer applies to your first payment only.`],
   ['Month to Month and Canceling', `The Services are month to month, and you are not obligated to remain a client for any set length of time. To end your Services, even for a break, you must give thirty (30) days' written notice by email to <a href="mailto:${EMAIL}">${EMAIL}</a>, so your final month can be confirmed and your spot can be offered to another client. Any invoice for a month that has begun remains due.`],
   ['Refunds', `A refund may be requested within five (5) days of a payment. After five (5) days, refunds are at the sole discretion of Naomi Roe LLC.`],
   ['Rescheduling and Missed Sessions', `If you need to cancel or move a session, please notify Naomi by email at least twenty-four (24) hours in advance, and a new date and time will be scheduled. In an emergency, notify Naomi by email within twenty-four (24) hours, and your session will gladly be rescheduled for a later date. It is your responsibility to reach out by email to reschedule. If a session is not rescheduled, payment for that month is still due.`],
@@ -58,10 +57,9 @@ const terms: [string, string][] = [
   price="$857 a month"
   priceNote="Month to month · 30-day notice to cancel · Monthly invoices after your first payment"
   payUrl={PAY}
-  planText="$857 first monthly payment (code ROE3 for 10% off through December 31, 2026), then monthly invoices due the 1st to the 15th"
+  planText="$857 first monthly payment, then monthly invoices due the 1st to the 15th"
   callUrl={CALL}
   termsVersion={TERMS_VERSION}
   terms={terms}
   agreeText="I have read and agree to the Executive Professional & Spiritual Consulting Terms and Agreement, including the disclaimers."
-  promo={{ code: 'ROE3', ends: '2027-01-01T00:00:00-06:00', endsLabel: 'December 31' }}
 />
