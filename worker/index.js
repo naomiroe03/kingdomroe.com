@@ -10,6 +10,7 @@
 
 import { handleRoe } from './roe.js';
 import { handleAccelerated } from './al.js';
+import { handleAssessment } from './assessment.js';
 
 const PORTAL = '/8-day-shift-portal-fok2mhs2/';
 const MAX_FILE = 10 * 1024 * 1024;
@@ -182,6 +183,9 @@ export default {
     }
     if (url.pathname === '/api/agreement' && request.method === 'POST') {
       return handleAgreement(request, env);
+    }
+    if (url.pathname === '/api/assessment' && request.method === 'POST') {
+      return handleAssessment(request, env);
     }
     if (url.pathname === '/api/discovery' && request.method === 'POST') {
       return handleAgreement(request, env, 'discovery');
