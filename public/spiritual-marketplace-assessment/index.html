@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Spiritual Marketplace Identity Assessment by Kingdom Roe Coaching &amp; Consulting.">
+<title>Spiritual Marketplace Identity Assessment | Kingdom Roe</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* Layout: one centered column on a black stage, pink glow behind the photo, pages unlock in order. Single deliberate dark look from the cover art. */
+:root{
+  --ink:#0b0708;          /* black stage, warmed toward brand brown */
+  --panel:#160c0b;        /* raised surfaces */
+  --panel-2:#1f1110;
+  --brown:#280f0a;
+  --pink:#d64492;
+  --pink-deep:#b0326f;
+  --pink-soft:rgba(214,68,146,.16);
+  --glow:rgba(214,68,146,.55);
+  --cream:#f3decd;
+  --cream-dim:#cdb8aa;
+  --gold:#c9a45c;
+  --line:rgba(243,222,205,.14);
+  --display:"Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --body:"Montserrat", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--cream);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 48px}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+button{font-family:var(--body)}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+
+/* Steps bar */
+.steps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding-block:20px 8px}
+.step{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim);opacity:.45;padding:6px 10px;border-radius:999px;border:1px solid transparent}
+.step svg{width:12px;height:12px;fill:currentColor}
+.step.done{opacity:.85}
+.step.current{opacity:1;color:var(--pink);border-color:var(--pink)}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px auto 0;max-width:720px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink-deep),var(--pink));transition:width .35s ease}
+
+/* Cover */
+.cover{text-align:center;padding-block:28px 8px;display:grid;gap:18px;justify-items:center}
+.photo{position:relative;width:100%;max-width:440px}
+.photo::before{content:"";position:absolute;inset:6% 4% 0;background:radial-gradient(closest-side,var(--glow),transparent 75%);filter:blur(18px);z-index:0}
+.photo img{position:relative;z-index:1;display:block;width:100%;border-radius:6px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim)}
+.title{font-size:clamp(38px,8vw,64px);font-weight:700;color:var(--pink);text-shadow:0 0 28px rgba(214,68,146,.35)}
+.ribbon{display:flex;align-items:center;gap:14px;width:100%;max-width:520px}
+.ribbon::before,.ribbon::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--gold))}
+.ribbon::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.ribbon span{background:var(--cream);color:var(--pink-deep);font-weight:700;letter-spacing:.2em;font-size:clamp(13px,2.6vw,17px);padding:8px 22px;border-radius:3px;text-transform:uppercase}
+.tagline{font-family:var(--display);font-style:italic;font-size:clamp(20px,4vw,26px);line-height:1.3;color:var(--cream);max-width:560px}
+.inside{list-style:none;padding:0;margin:0;display:grid;gap:8px;text-align:left;max-width:460px}
+.inside li{padding-left:22px;position:relative;color:var(--cream-dim);font-size:15px}
+.inside li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--pink)}
+
+/* Panels and forms */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;display:grid;gap:16px}
+.form{width:100%;max-width:480px;text-align:left}
+label.f{display:grid;gap:6px;font-size:13px;font-weight:600;letter-spacing:.04em}
+input[type=text],input[type=email]{width:100%;background:var(--ink);color:var(--cream);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:inherit}
+input:focus{border-color:var(--pink);outline:none}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-size:13px;font-weight:600;letter-spacing:.04em;margin-bottom:6px}
+.err{color:#ff8fb8;font-size:13px;min-height:1em}
+
+.btn{appearance:none;border:0;border-radius:999px;padding:14px 26px;font-weight:600;font-size:15px;letter-spacing:.02em;cursor:pointer;background:var(--pink);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--pink-deep)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled],.btn.off{opacity:.4;cursor:not-allowed;pointer-events:none}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--cream-dim);background:transparent}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.row.center{justify-content:center}
+.row.between{justify-content:space-between}
+
+/* Choices */
+.choice{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--ink);color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:inherit;font-size:15px;line-height:1.45;cursor:pointer;transition:border-color .2s,background .2s}
+.choice:hover{border-color:var(--cream-dim)}
+.choice[aria-pressed=true]{border-color:var(--pink);background:var(--pink-soft)}
+.choice .k{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--cream-dim)}
+.choice[aria-pressed=true] .k{background:var(--pink);border-color:var(--pink);color:#fff}
+
+/* Reading pages */
+.page{padding-block:24px 0;display:grid;gap:20px}
+.page h2{font-size:clamp(30px,6vw,44px);color:var(--pink)}
+.lede{font-family:var(--display);font-style:italic;font-size:clamp(19px,3.6vw,23px);line-height:1.4}
+.copy{display:grid;gap:14px;color:var(--cream);max-width:65ch}
+.copy p{color:var(--cream)}
+.verse{font-family:var(--display);font-style:italic;font-size:19px;color:var(--cream-dim);border-left:2px solid var(--gold);padding-left:14px}
+.qnum{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
+.qtext{font-family:var(--display);font-size:clamp(24px,4.6vw,32px);font-weight:600;line-height:1.2}
+.small{font-size:13px;color:var(--cream-dim)}
+
+/* Results */
+.result-head{text-align:center;display:grid;gap:10px;justify-items:center;padding-block:12px}
+.result-head .eyebrow{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim)}
+.result-head h2{font-size:clamp(40px,8vw,60px)}
+.desc{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.scores{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--cream-dim);font-variant-numeric:tabular-nums}
+.chip.win{border-color:var(--pink);color:var(--pink)}
+.area{display:grid;gap:10px;padding-block:18px;border-top:1px solid var(--line)}
+.area h3{font-size:26px;color:var(--cream)}
+.area h3 .n{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--pink);display:block;margin-bottom:4px}
+.area ul,.area ol{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--cream)}
+.area .label{font-weight:600;color:var(--pink)}
+.area em{color:var(--cream-dim)}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:13px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:var(--panel-2)}
+td:first-child{font-weight:600;color:var(--pink)}
+.letter{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:22px;font-family:var(--display);font-size:21px;line-height:1.5}
+.letter .sal{font-style:italic;color:var(--pink);display:block;margin-bottom:6px}
+.addr{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--ink);border:1px dashed var(--line);border-radius:10px;padding:12px 14px}
+.addr code{font-family:var(--body);font-weight:600;color:var(--cream);user-select:all}
+textarea{width:100%;min-height:150px;background:var(--ink);color:var(--cream-dim);border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.5 var(--body)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--pink);margin-top:2px;flex:none}
+.note{font-size:13px;color:var(--cream-dim)}
+.end{text-align:center;justify-items:center}
+.adminbar{margin-top:14px;background:var(--panel-2);border:1px solid var(--gold);border-radius:12px;padding:14px 16px;display:grid;gap:10px}
+.adminbar .t{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.adminbar .row{gap:8px}
+.mini{appearance:none;border:1px solid var(--line);background:var(--ink);color:var(--cream);border-radius:999px;padding:7px 12px;font:600 12px/1.2 var(--body);cursor:pointer}
+.mini:hover{border-color:var(--pink)}
+.mini.on{border-color:var(--pink);color:var(--pink)}
+.adminbar select{background:var(--ink);color:var(--cream);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font:600 12px var(--body)}
+footer{text-align:center;font-size:12px;color:var(--cream-dim);padding-top:36px;letter-spacing:.08em}
+
+.dims{text-align:center;font-family:var(--display);font-style:italic;font-size:clamp(20px,4vw,26px);color:var(--pink);padding-top:8px}
+.arch{display:grid;gap:6px;padding:16px;border:1px solid var(--pink);border-radius:12px;background:var(--pink-soft)}
+.arch-t{font-family:var(--display);font-size:28px;font-weight:700;color:var(--cream)}
+.arch-w{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.card{display:grid;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card-t{font-family:var(--display);font-size:22px;font-weight:600;color:var(--cream)}
+.eyebrow2{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--gold)}
+.sub{font-weight:600;color:var(--gold);letter-spacing:.06em;margin-top:6px}
+table.t3,table.t2{min-width:520px}
+table.t2{min-width:0}
+.clarity h3{font-family:var(--display);font-size:30px;color:var(--pink)}
+.clarity textarea{min-height:64px;color:var(--cream)}
+.clarity label.f{font-weight:600}
+.prog{font-size:13px;color:var(--cream-dim)}
+.prog b{color:var(--pink);font-variant-numeric:tabular-nums}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:560px}
+.trio figure{margin:0;display:grid;gap:6px;justify-items:center;text-align:center}
+.trio img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.trio .mk{font-family:var(--display);font-weight:700;font-size:clamp(14px,3.4vw,19px);line-height:1.1;color:var(--cream)}
+.trio .dn{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--pink);padding:3px 7px;border-radius:3px}
+.portrait{position:relative;width:100%;max-width:320px}
+.portrait::before{content:"";position:absolute;inset:8% 6% 0;background:radial-gradient(closest-side,var(--glow),transparent 75%);filter:blur(18px);z-index:0}
+.portrait img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+.dname{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--pink);padding:5px 12px;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.ready{background:var(--pink);color:#fff;border-radius:16px;padding:28px 22px;text-align:center;display:grid;gap:8px;margin-bottom:28px}
+.ready p{color:#fff}
+.ready-k{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.ready-t{font-family:var(--display,serif);font-size:clamp(28px,6vw,40px);font-weight:700;line-height:1.1}
+.ready-s{font-style:italic;font-size:18px}
+.ready .btn{background:#fff;color:var(--pink);border-color:#fff}
+.ready .btn.ghost{background:transparent;color:#fff;border:1px solid #fff}
+.ready .btn:disabled{opacity:.6}
+.mailmsg{font-size:14px;min-height:1em}
+.signin-h{font-family:var(--display);font-size:26px;font-weight:700;color:var(--cream);margin:0}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="steps" id="steps" aria-label="Assessment progress"></nav>
+  <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+  <div id="admin"></div>
+  <main id="app"></main>
+  <footer>KINGDOM ROE · COACHING &amp; CONSULTING</footer>
+</div>
+
+<script type="module">
+import {NAMES, SHORT, Q, SHARED, R, DIMENSIONS, X, CLARITY, scoreAnswers} from "./data.mjs";
+/* Links */
+const APPLY_URL = "https://calendly.com/d/dwcn-cp2-697";      // Apply to Work With Me (strategy session ending)
+const CALL_URL = "";
+const BOOK_URL = "https://kingdomroe.com/discovery-call/";  // Book a Call with Naomi
+const GUIDE_URL = "";  // Download My Guide (Naomi sends the link)
+const NAOMI_EMAIL = "naomi@kingdomroe.com";
+const PHOTO = {C:"strategic-leader.jpg", M:"creative-entrepreneur.jpg", CG:"relational-visionary.jpg"};
+
+
+/* ---------- state ---------- */
+const S = {view:"cover", name:"", email:"", program:"", q:0, answers:Array(Q.length).fill(null), sent:false, result:null, scores:null, finishedAt:null, admin:false, owner:false, clarity:Array(12).fill("")};
+const STEPS = [["welcome","Welcome"],["quiz","Assessment"],["results","Your Results"]];
+const ORDER = ["cover","welcome","quiz","results","next"];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const LOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 1 0-4 0v2z"/></svg>';
+const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 11.6 2.8 8.2l1.4-1.4 2 2 5.6-5.6 1.4 1.4z"/></svg>';
+
+function score(){ return scoreAnswers(S.answers); }
+
+function setSteps(){
+  const idx = ORDER.indexOf(S.view);
+  $("#steps").innerHTML = STEPS.map(([k,label],i)=>{
+    const si = i+1, cls = si<idx ? "done" : si===idx ? "current" : "";
+    const icon = si<idx ? CHECK : si>idx ? LOCK : "";
+    return `<span class="step ${cls}">${icon}${label}</span>`;
+  }).join("");
+  let pct = 0;
+  if(S.view==="welcome") pct = 6;
+  if(S.view==="quiz") pct = 8 + Math.round(64 * (S.answers.filter(a=>a!==null).length / Q.length));
+  if(S.view==="send") pct = 76;
+  if(S.view==="results") pct = 100;
+  if(S.view==="next") pct = 100;
+  $("#barfill").style.width = pct + "%";
+  $("#steps").hidden = S.view==="cover";
+  document.querySelector(".bar").hidden = S.view==="cover";
+}
+
+function go(v){ S.view = v; render(); window.scrollTo({top:0}); }
+
+function renderAdmin(){}
+
+/* ---------- views ---------- */
+function vCover(){
+  return `<section class="cover">
+    <p class="kicker">Kingdom Roe Coaching &amp; Consulting</p>
+    <h1 class="title">Spiritual Marketplace Identity Assessment</h1>
+    <div class="trio">${["C","M","CG"].map(k=>`<figure><img src="${PHOTO[k]}" alt="${esc(X[k].head[0])}"><figcaption class="mk">${esc(X[k].head[0])}</figcaption><span class="dn">${esc(NAMES[k])}</span></figure>`).join("")}</div>
+    <div class="ribbon"><span>Full Assessment</span></div>
+    <p class="tagline">For women leading in the marketplace: service providers, coaches and consultants.</p>
+    <p class="small" style="max-width:520px">Know your gifts, your market and the people you are called to serve.</p>
+    <ul class="inside">
+      <li>Your marketplace archetype, your Marketplace Daughter Archetype, your spiritual gifts and your natural abilities</li>
+      <li>Your crisis self, your higher self, your strengths and your zone of genius</li>
+      <li>Your marketplace areas of focus and your top 5 aligned coaching niches</li>
+      <li>Your ideal client, your visibility strategy and your marketplace success principle</li>
+    </ul>
+    <form class="panel form" id="coverForm" novalidate>
+      <p class="signin-h">Welcome. Sign in to begin.</p>
+      <p class="small">Enter your name and email. When you finish, your full results will open right away, and a copy will be emailed to you.</p>
+      <label class="f" for="nm">Your name<input type="text" id="nm" autocomplete="name" value="${esc(S.name)}"></label>
+      <label class="f" for="em">Your email<input type="email" id="em" autocomplete="email" value="${esc(S.email)}"></label>
+      <p class="err" id="coverErr" role="alert"></p>
+      <div class="row center"><button class="btn" type="submit" id="begin">Begin My Assessment</button></div>
+    </form>
+  </section>`;
+}
+
+function vWelcome(){
+  return `<section class="page">
+    <h2>Blessings, woman of God, and welcome.</h2>
+    <div class="copy">
+      <p class="lede">You have served faithfully in ministry, in your community and in the lives of the women around you. Now God is calling you into the marketplace.</p>
+      <p>Before you build, you need to know who you are, how you are gifted in the Spirit and how you are wired to lead, create and sell.</p>
+      <p>This full assessment goes much deeper than the mini quiz. You'll answer 28 questions. Some are real marketplace situations, and some are about your spiritual life: how God speaks to you, how you pray and how you minister. Together, they reveal your marketplace archetype, your Marketplace Daughter Archetype and the business that fits it.</p>
+      <p>There are three marketplace archetypes: The Strategic Leader (The Called Daughter), The Creative Entrepreneur (The Mystic Daughter) and The Visionary Coach (The Church Girl). Choose the answer that sounds most like you today, not the one that sounds most impressive or most spiritual. If more than one fits, choose the one that fits most.</p>
+      <p>When you finish, your full results will open right away, and I'll email a copy to you, so you can keep them and come back to them anytime.</p>
+      <p class="verse">"The king's daughter is all glorious within." Psalm 45:13</p>
+    </div>
+    <div class="row"><button class="btn" id="start">Start My Assessment</button></div>
+  </section>`;
+}
+
+function vQuiz(){
+  const i = S.q, [text, opts] = Q[i], sel = S.answers[i];
+  return `<section class="page">
+    <p class="qnum">Question ${i+1} of ${Q.length}</p>
+    <h2 class="qtext" style="color:var(--cream)">${esc(text)}</h2>
+    <p class="small">Choose the answer that sounds most like you today.</p>
+    <div style="display:grid;gap:10px">
+      ${opts.map((o,k)=>`<button class="choice" data-a="${k}" aria-pressed="${sel===k}"><span class="k">${"ABC"[k]}</span><span>${esc(o)}</span></button>`).join("")}
+    </div>
+    <div class="row between">
+      <button class="btn ghost" id="back">${i===0?"Back to Welcome":"Back"}</button>
+      <button class="btn" id="next" ${sel===null&&!S.admin?"disabled":""}>${i===Q.length-1?"See My Results":"Next"}</button>
+    </div>
+  </section>`;
+}
+
+
+
+function list(items){ return `<ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`; }
+function area(n, title, inner){ return `<section class="area"><h3><span class="n">${String(n).padStart(2,"0")}</span>${title}</h3>${inner}</section>`; }
+
+function vResults(){
+  const d = R[S.result], x = X[S.result], t = S.scores;
+  const chips = ["CG","M","C"].map(k=>`<span class="chip ${k===S.result?"win":""}">${SHORT[k]} ${t[k]}</span>`).join("");
+  const T = n => DIMENSIONS[n-1][0];
+  let h = "";
+  h += area(1,T(1), `<div class="arch"><p class="arch-t">${esc(x.head[0])}</p><p><span class="dname">${NAMES[S.result]}</span></p><p class="arch-w">${esc(x.head[1])}</p><p>${esc(x.head[2])}</p></div>`+d.identity.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join(""));
+  h += area(2,T(2), `<ol>${d.cats.map(c=>`<li><span class="label">${esc(c[0])}:</span> ${esc(c[1])}</li>`).join("")}</ol>
+     <p><em>Your skills and abilities:</em> ${esc(d.skills)}.</p>`);
+  h += area(3,T(3), `<p><em>How you show up when you're out of alignment:</em></p>${list(d.crisis)}`);
+  h += area(4,T(4), `<p><em>The woman you are becoming:</em></p>${list(d.higher)}`);
+  h += area(5,T(5), list(d.strengths));
+  h += area(6,T(6), list(d.growth));
+  h += area(7,T(7), `<p>${esc(d.genius)}</p>`);
+  h += area(8,T(8), (x.focusIntro?`<p>${esc(x.focusIntro)}</p>`:"")+x.focus.map(f=>`<div class="card"><p class="eyebrow2">${esc(f[0])}</p><p class="card-t">${esc(f[1])}</p>${f[2].map(p=>`<p>${esc(p)}</p>`).join("")}</div>`).join(""));
+  h += area(9,T(9), x.niches.map(([mk,rows])=>`<p class="sub">${esc(mk)}</p><div class="tablebox"><table class="t3"><thead><tr><th>Coaching niche</th><th>Problem you may help solve</th><th>Suggested offer price to test</th></tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("")
+     + `<p><span class="label">Commercial opportunities to investigate first:</span> ${esc(x.investigate)}</p>`);
+  h += area(10,T(10), `<p>${esc(x.clientIntro)}</p>`+x.clients.map(c=>`<div class="card"><p class="card-t">If you choose ${esc(c[0])}</p>
+     <p><span class="label">Her personality:</span> ${esc(c[1])}</p>
+     <p><span class="label">Her three primary problems:</span></p>${list(c[2])}
+     <p><span class="label">Her desired outcome:</span> ${esc(c[3])}</p>
+     <p><span class="label">What she may invest in:</span> ${esc(c[4])}</p></div>`).join(""));
+  h += area(11,T(11), `<p><span class="label">Your communicator type:</span> ${esc(x.communicator)}.</p>`+x.platforms.map(p=>`<div class="card"><p class="card-t">${esc(p[0])}</p><p>${esc(p[1])}</p><p><span class="label">Recommended content:</span> ${esc(p[2])}</p></div>`).join(""));
+  h += area(12,T(12), `<p>${esc(x.successIntro)}</p><div class="tablebox"><table class="t2"><thead><tr><th>Move away from</th><th>Develop instead</th></tr></thead><tbody>${x.moves.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></div>
+     <p><span class="label">Your marketplace success principle:</span> ${esc(x.principle)}</p>
+     <p><span class="label">Your higher-self assignment:</span> ${esc(x.assignment)}</p>`);
+  const clarity = `<section class="clarity panel" aria-labelledby="cmTitle">
+      <p class="eyebrow2">SPIRITUAL MARKETPLACE IDENTITY ASSESSMENT</p>
+      <h3 id="cmTitle">My Marketplace Clarity Map</h3>
+      <div class="row between"><p class="small">12 areas of reflection to help you begin developing your coaching business.</p><p class="prog">Reflection progress <b id="cmCount">0/12</b></p></div>
+      ${CLARITY.map((q,i)=>`<label class="f">${String(i+1).padStart(2,"0")} · ${esc(q)}<textarea data-cm="${i}" rows="2">${esc(S.clarity[i]||"")}</textarea></label>`).join("")}
+      <div class="row"><button class="btn ghost" id="cmCopy" type="button">Copy my completed clarity map</button><span class="note" id="cmMsg" role="status"></span></div>
+      <p class="note">Copy your reflections to your personal notes or bring them to your coaching consultation.</p>
+    </section>`;
+  const steps = [["Your Niche","Review your recommended marketplace areas and coaching niches. Identify which opportunities align with your professional expertise, spiritual gifts, personal experiences and the problems you are equipped to solve."],
+    ["Your Ideal Client","Determine who may benefit most from your knowledge and experience. Identify her specific problems, her deepest desires and the transformation she is seeking."],
+    ["Your Offer","Begin developing a structured coaching offer that addresses a specific problem for your ideal client. Consider what you will teach, how you will serve her and what practical outcome your coaching will help her work toward."]];
+  return `<section class="page">
+    <div class="ready" role="status">
+      <p class="ready-k">Your Results Are Ready</p>
+      <p class="ready-t">${esc(S.name?S.name+", you are":"You are")} ${esc(x.head[0])}</p>
+      <p class="ready-s">${NAMES[S.result]}</p>
+      <p>Scroll down to read all 12 areas of your results.</p>
+      <div class="row center"><button class="btn" id="mailRes" type="button">Email My Results to Me</button></div>
+      <p class="mailmsg" id="mailMsg" role="status">${esc(S.mailMsg||"")}</p>
+    </div>
+    <div class="copy">
+      <p class="lede">Blessings, woman of God.</p>
+      <p>You’ve completed the assessment, and I’m honored to share your results. But first, I want you to know that you are in the right place.</p>
+      <p>The women I work with typically come from the same fields as you: healthcare, education, mental health, ministry leadership, or a home-based business of their own. Different callings, different careers, and yet the same invitation. God is calling each of them into the online space, to serve through a service or to step into the role of a coach.</p>
+      <p>As you begin this journey, remember that your identity matters. How you function, and the way you perceive things spiritually, will shape how you show up. So here are your results.</p>
+    </div>
+    <div class="result-head">
+      <p class="eyebrow">Your Marketplace Archetype Is</p>
+      <div class="portrait"><img src="${PHOTO[S.result]}" alt="${esc(x.head[0])}"></div>
+      <h2>${esc(x.head[0])}</h2>
+      <span class="dname">${NAMES[S.result]}</span>
+      <p class="desc">${esc(x.head[1])}</p>
+      <div class="scores">${chips}</div>
+    </div>
+    <p class="dims">The 12 Dimensions of Spiritual Identity &amp; Marketplace Alignment™</p>
+    ${h}
+    <section class="area"><h3>Your Next Steps</h3>
+      <p class="lede">Now that you know more about who you are, it's time to discover what you can offer.</p>
+      <p>Your next step is to get clear in three areas:</p>
+      <ol><li><span class="label">Your Niche</span></li><li><span class="label">Your Ideal Client</span></li><li><span class="label">Your Offer</span></li></ol>
+      <p>Now that you've taken your assessment, download your guide and follow along with it step by step.</p>
+      <div class="row center">${GUIDE_URL?`<a class="btn" href="${GUIDE_URL}" target="_blank" rel="noopener">Download My Guide</a>`:`<span class="btn off" aria-disabled="true">Download My Guide</span>`}</div>
+    </section>
+    <div class="row center" style="padding-top:8px">
+      <button class="btn ghost" id="dl" hidden>Download My Results</button>
+    </div>
+    <div class="letter" style="text-align:center;display:grid;gap:14px;justify-items:center">
+      <span class="sal" style="font-size:30px;font-style:normal;font-weight:700">Need help turning your assessment into an aligned coaching business?</span>
+      <p style="font-family:var(--body);font-size:15px">If you are not currently enrolled in one of Naomi Shaffer's coaching programs or mentorships, you are invited to connect with her for further guidance.</p>
+      <p style="font-family:var(--body);font-size:15px">Together, you can explore your assessment results, narrow down your marketplace opportunities and begin developing an offer that aligns with your identity, expertise and financial goals.</p>
+      <a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener">Book a Call with Naomi</a>
+      <p style="font-style:italic">From Spiritual Identity to Marketplace Impact and Income.</p>
+      <p style="font-family:var(--body);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)">Kingdom Roe Coaching &amp; Consulting</p>
+    </div>
+    <p class="note" id="dlMsg" role="status" style="text-align:center"></p>
+  </section>`;
+}
+
+function clarityText(){
+  return ["MY MARKETPLACE CLARITY MAP", ...CLARITY.map((q,i)=>`${String(i+1).padStart(2,"0")} · ${q}: ${(S.clarity[i]||"").trim()}`)].join("\n");
+}
+function setupClarity(){
+  const upd=()=>{ $("#cmCount").textContent = S.clarity.filter(v=>v&&v.trim()).length+"/12"; };
+  document.querySelectorAll("[data-cm]").forEach(el=>el.oninput=()=>{ S.clarity[+el.dataset.cm]=el.value; upd(); });
+  upd();
+  $("#cmCopy").onclick=()=>{
+    const m=$("#cmMsg");
+    try{ navigator.clipboard.writeText(clarityText()).then(()=>m.textContent="Your clarity map was copied.",()=>m.textContent="Copying isn't available here. Select your answers and copy them."); }
+    catch(e){ m.textContent="Copying isn't available here. Select your answers and copy them."; }
+  };
+}
+
+function vNext(){
+  if(S.program==="session"){
+    return `<section class="page end">
+      <h2>You Know Who You Are. Now Let's Build It.</h2>
+      <div class="copy" style="text-align:left">
+        <p>Your results are with me, and I'll study them before our strategy session. Bring your results with you.</p>
+        <p>Your strategy session will give you your niche, your purpose statement and the questions your ideal client is already asking. When you're ready to build the full offer, launch it and sell it, that work happens inside Visible & Launched™ 6-Month Cohort.</p>
+        <p>Apply now. You'll answer a few short questions and choose a time for a 20-minute call with me, so we can talk about your next step.</p>
+      </div>
+      <div class="row center">${APPLY_URL?`<a class="btn" href="${APPLY_URL}" target="_blank" rel="noopener">Apply to Work With Me</a>`:`<span class="btn off" aria-disabled="true">Apply to Work With Me</span>`}</div>
+      ${APPLY_URL?"":`<p class="note">The application link is coming soon.</p>`}
+      <div class="row center"><button class="btn ghost" id="backRes">Back to My Results</button></div>
+    </section>`;
+  }
+  return `<section class="page end">
+    <h2>Keep Building, Woman of God.</h2>
+    <div class="copy" style="text-align:left">
+      <p>Your results are with me, and I'll use them to guide you through our ${S.program==="accelerated"?"90 days":"six months"} together.</p>
+      <p>Bring this page with you, and come ready to build on everything God has already placed inside of you.</p>
+    </div>
+    <div class="row center"><button class="btn ghost" id="backRes">Back to My Results</button></div>
+  </section>`;
+}
+
+/* ---------- render + wiring ---------- */
+function render(){
+  setSteps();
+  renderAdmin();
+  const app = $("#app");
+  app.innerHTML = ({cover:vCover, welcome:vWelcome, quiz:vQuiz, results:vResults, next:vNext})[S.view]();
+
+  if(S.view==="cover"){
+    $("#coverForm").onsubmit = e=>{
+      e.preventDefault();
+      S.name=$("#nm").value.trim(); S.email=$("#em").value.trim();
+      const err=$("#coverErr");
+      if(!S.name) return err.textContent="Please enter your name.";
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.email)) return err.textContent="Please enter a valid email address.";
+      go("welcome");
+    };
+  }
+  if(S.view==="welcome") $("#start").onclick=()=>{ S.q=0; go("quiz"); };
+  if(S.view==="quiz"){
+    app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{
+      S.answers[S.q]=+b.dataset.a;
+      app.querySelectorAll("[data-a]").forEach(x=>x.setAttribute("aria-pressed", x===b));
+      $("#next").disabled=false; setSteps();
+    });
+    $("#back").onclick=()=>{ if(S.q===0) go("welcome"); else { S.q--; render(); } };
+    $("#next").onclick=()=>{
+      if(S.answers[S.q]===null && !S.admin) return;
+      if(S.q<Q.length-1){ S.q++; render(); }
+      else {
+        const {t,win}=score(); S.scores=t; S.result=win;
+        S.finishedAt=new Date().toLocaleString(undefined,{dateStyle:"long",timeStyle:"short"});
+        go("results");
+      }
+    };
+  }
+  if(S.view==="results"){
+    $("#mailRes").onclick=()=>sendResults(true);
+    if(!S.autoSent){ S.autoSent=true; sendResults(false); }
+    setupDownload();
+  }
+  if(S.view==="next") $("#backRes").onclick=()=>go("results");
+}
+
+let downloads = null;
+async function setupDownload(){
+  try{ if(!downloads && window.claude && claude.use) downloads = await claude.use("downloads"); }catch(e){ downloads=null; }
+  const b = document.getElementById("dl"); if(!b) return;
+  if(!downloads){ b.hidden=true; return; }
+  b.hidden=false;
+  b.onclick = async ()=>{
+    const d=R[S.result], msg=document.getElementById("dlMsg");
+    const x=X[S.result], L=(n)=>`${String(n).padStart(2,"0")} · ${DIMENSIONS[n-1][0].toUpperCase()}`;
+    const parts=[`SPIRITUAL MARKETPLACE IDENTITY ASSESSMENT`,`${S.name} · ${S.finishedAt}`,``,`THE 12 DIMENSIONS OF SPIRITUAL IDENTITY & MARKETPLACE ALIGNMENT™`,``,
+      L(1),`${x.head[0]} (${NAMES[S.result]})`,x.head[1],x.head[2],``,d.identity,``,
+      L(2),...d.cats.map(c=>`- ${c[0]}: ${c[1]}`),`Your skills and abilities: ${d.skills}.`,``,
+      L(3),...d.crisis.map(v=>"- "+v),``,L(4),...d.higher.map(v=>"- "+v),``,
+      L(5),...d.strengths.map(v=>"- "+v),``,L(6),...d.growth.map(v=>"- "+v),``,L(7),d.genius,``,
+      L(8),...(x.focusIntro?[x.focusIntro]:[]),...x.focus.flatMap(f=>[`${f[0]}: ${f[1]}`,...f[2]]),``,
+      L(9),...x.niches.flatMap(([mk,rows])=>[mk,...rows.map(r=>`- ${r[0]}. Problem: ${r[1]}. Suggested offer price to test: ${r[2]}`)]),`Commercial opportunities to investigate first: ${x.investigate}`,``,
+      L(10),x.clientIntro,...x.clients.flatMap(c=>[`If you choose ${c[0]}`,`Her personality: ${c[1]}`,`Her three primary problems:`,...c[2].map(v=>"- "+v),`Her desired outcome: ${c[3]}`,`What she may invest in: ${c[4]}`,``]),
+      L(11),`Your communicator type: ${x.communicator}.`,...x.platforms.flatMap(p=>[p[0],p[1],`Recommended content: ${p[2]}`]),``,
+      L(12),x.successIntro,...x.moves.map(m=>`- Move away from: ${m[0]}. Develop instead: ${m[1]}.`),`Your marketplace success principle: ${x.principle}`,`Your higher-self assignment: ${x.assignment}`,``,
+      `YOUR NEXT STEPS`,`Get clear in three areas: 01 Your Niche, 02 Your Ideal Client, 03 Your Offer.`,`Download your guide and follow along with it step by step.`,``,`Book a Call with Naomi: ${BOOK_URL}`,`From Spiritual Identity to Marketplace Impact and Income.`,`Kingdom Roe Coaching & Consulting`];
+    try{ await downloads.save({filename:`Spiritual Marketplace Identity Assessment Results - ${S.name||"My Results"}.txt`, data:parts.join("\n")}); msg.textContent="Your results were saved."; }
+    catch(e){ msg.textContent = e && e.code==="declined" ? "" : "Saving isn't available here. You can copy your results from the Send step."; }
+  };
+}
+
+/* Emails the results page to the client (and a copy to Naomi the first time). */
+async function sendResults(resend){
+  const msg=$("#mailMsg"), btn=$("#mailRes");
+  if(btn) btn.disabled=true;
+  if(msg) msg.textContent = resend ? "Sending your results..." : "Emailing a copy of your results to " + S.email + "...";
+  let ok=false;
+  try{
+    const r = await fetch("/api/assessment", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({name:S.name, email:S.email, answers:S.answers, resend:!!resend})});
+    const j = await r.json().catch(()=>({}));
+    ok = r.ok && j.emailed;
+  }catch(e){ ok=false; }
+  S.mailMsg = ok ? "Your results were emailed to " + S.email + ". If you don't see them in a few minutes, check your spam or promotions folder."
+                 : "We couldn't email your results just now. Please tap the button to try again.";
+  const m=$("#mailMsg"), b=$("#mailRes");
+  if(m) m.textContent=S.mailMsg;
+  if(b) b.disabled=false;
+}
+
+render();
+</script>
+
+</body>
+</html>
