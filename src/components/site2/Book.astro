@@ -1,0 +1,10 @@
+---
+// The one door: the free 20-minute discovery call button, with its microcopy.
+import { BOOK_URL, BOOK_LABEL } from '../../site';
+interface Props { label?: string; micro?: boolean; light?: boolean }
+const { label = BOOK_LABEL, micro = true, light = false } = Astro.props;
+---
+<div class:list={['book', { light }]}>
+  <a class="btn book-btn" href={BOOK_URL} target="_blank" rel="noopener">{label}</a>
+  {micro && <p class="micro">20 minutes · Free · No pressure</p>}
+</div>

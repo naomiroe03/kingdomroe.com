@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { NAV, APPLY_URL, EMAIL } from '../site';
+import { NAV, BOOK_URL, BOOK_LABEL, EMAIL } from '../site';
 import ChallengePopup from '../components/ChallengePopup.astro';
 
 interface Props {
@@ -40,7 +40,7 @@ const year = new Date().getFullYear();
         <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
         <nav class="nav" id="site-nav" aria-label="Main">
           {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
-          <a class="btn" href={APPLY_URL}>Apply now</a>
+          <a class="btn" href={BOOK_URL} target="_blank" rel="noopener">{BOOK_LABEL}</a>
         </nav>
         </Fragment>
         )}
