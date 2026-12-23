@@ -73,15 +73,16 @@ export const ACCELERATED = {
 };
 
 export const NAV = [
-  { label: 'Home', href: '/' },
-  { label: 'Consulting', href: '/executive-consulting/' },
-  { label: 'Coaching', href: '/executive-coaching/' },
-  { label: 'Prophetic Shepherding', href: '/prophetic-shepherding/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Method', href: '/#method' },
+  { label: '90-Day Cohort', href: '/accelerated-launch/' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Monthly Prayer', href: '/rules-of-engagement/' },
 ];
 
-// The one door: every booking button on the new site opens the free 20-minute discovery call.
-export const BOOK_URL = 'https://calendly.com/kingdomroe/oneononeprophet';
-export const BOOK_LABEL = 'Book Your Free 20-Minute Discovery Call';
+// The one door: every button on the new site opens the Apply to Work With Me page (40-minute application call).
+export const BOOK_URL = '/apply-to-work-with-me/';
+export const BOOK_LABEL = 'Apply to Work With Me';
 
 // The 8-Day Purposeful Content Shift™. Its page is kingdomroe.com/8-day-shift (not in the menu).
 // `on`: true shows the seasonal pop-up on the website, which opens the 8-Day page.
