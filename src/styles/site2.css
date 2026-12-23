@@ -82,3 +82,54 @@
   .book-btn { padding: 18px 20px; font-size: 15px; justify-content: center; }
   .prose p, .checks2 li, .dots li { font-size: 17px; }
 }
+
+/* Light banner hero (homepage): white background, cut-out photo on the right */
+.hero2.hero-light { background: #fff; color: var(--body); padding-block: 56px 0; border-bottom: 1px solid var(--line); }
+.hero-light h1 { color: var(--ink); font-size: clamp(38px, 5.2vw, 64px); }
+.hero-light .hero2-sub { color: var(--body); font-size: 21px; }
+.hero-light .hero2-text { padding-bottom: 56px; text-align: center; justify-items: center; }
+.hero-light .rule { margin-inline: auto; }
+.hero-light .book { justify-items: center; }
+.hero-light .book-btn { border-radius: 999px; padding: 20px 48px; font-size: 18px; }
+.hero2.hero-light.has-photo .hero2-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); align-items: end; }
+.hero-light .hero2-photo img { box-shadow: none; border-radius: 0; }
+@media (max-width: 900px) {
+  .hero2.hero-light.has-photo .hero2-grid { grid-template-columns: 1fr; gap: 0; }
+  .hero-light .hero2-photo { order: 2; max-width: 320px; margin-inline: auto; }
+  .hero-light .hero2-text { padding-bottom: 24px; }
+}
+
+/* Testimonials */
+.results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.result { background: var(--pink-faint); border: 1px solid var(--pink-line); border-radius: var(--radius); padding: 28px 24px; display: flex; flex-direction: column; gap: 12px; }
+.result-tag { align-self: flex-start; background: var(--pink); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; margin: 0; }
+.result h3 { font-size: 24px; }
+.result blockquote { margin: 0; font-style: italic; font-size: 15px; line-height: 1.65; color: var(--body); flex: 1; }
+.result-sum { margin: 0; font-size: 15px; line-height: 1.65; flex: 1; }
+.result-who { margin: 0; font-weight: 700; color: var(--pink-deep); }
+.results-note { text-align: center; font-size: 13px; color: var(--muted); margin-top: 28px; }
+.proof-band { padding-bottom: 72px; }
+.piles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); max-width: 1180px; margin: 64px auto 0; }
+.pile { position: relative; height: clamp(300px, 30vw, 380px); width: 100%; max-width: 380px; justify-self: center; }
+.shot { position: absolute; margin: 0; background: #fff; padding: 6px 6px 8px; border-radius: 4px; box-shadow: 0 12px 30px rgba(40, 15, 10, .22); transition: transform .3s ease; }
+.shot:hover { transform: rotate(0) scale(1.06) !important; z-index: 9; }
+.shot::before { content: ''; position: absolute; top: -9px; left: 50%; width: 56px; height: 18px; transform: translateX(-50%) rotate(-4deg); background: rgba(242, 186, 216, .85); z-index: 2; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.p1 .shot:nth-child(1) { left: 0; top: 2%; width: 70%; transform: rotate(-4deg); z-index: 1; }
+.p1 .shot:nth-child(2) { right: 0; top: 20%; width: 70%; transform: rotate(3deg); z-index: 3; }
+.p1 .shot:nth-child(3) { left: 4%; top: 58%; width: 68%; transform: rotate(-2deg); z-index: 2; }
+.p2 .shot:nth-child(1) { left: 0; top: 4%; width: 66%; transform: rotate(-3deg); z-index: 1; }
+.p2 .shot:nth-child(2) { right: 0; top: 22%; width: 68%; transform: rotate(4deg); z-index: 3; }
+.p2 .shot:nth-child(3) { left: 4%; top: 64%; width: 68%; transform: rotate(-3deg); z-index: 2; }
+.p3 .shot:nth-child(1) { left: 0; top: 4%; width: 58%; transform: rotate(-4deg); z-index: 1; }
+.p3 .shot:nth-child(2) { right: 0; top: 0; width: 40%; transform: rotate(5deg); z-index: 3; }
+.p3 .shot:nth-child(3) { left: 2%; top: 60%; width: 56%; transform: rotate(2deg); z-index: 2; }
+.pile-word { position: absolute; bottom: -10px; right: 2%; font-family: 'Caveat', cursive; font-size: clamp(30px, 3vw, 40px); color: var(--pink-deep); transform: rotate(-6deg); z-index: 10; }
+@media (max-width: 1000px) { .results { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) {
+  .piles { grid-template-columns: 1fr; gap: 64px; }
+  .pile { height: 92vw; max-height: 420px; }
+  .pile-word { bottom: -28px; }
+}
+@media (max-width: 600px) { .results { grid-template-columns: 1fr; } }
+.hero2-photo img[width="941"] { max-height: 640px; width: auto; margin-inline: auto; object-fit: cover; }

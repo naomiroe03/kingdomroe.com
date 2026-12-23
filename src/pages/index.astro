@@ -16,6 +16,19 @@ const soundsLike = [
   'You value privacy. What you discuss must stay in the room.',
 ];
 
+const results = [
+  { tag: 'Identity', initials: 'C.', title: 'She Finally Saw Who She Was', quote: 'Prophet Naomi ministered the analogy of the box, and when I saw that box break in my own mind, I knew it was over. I get to walk in my identity as a whole daughter of the King. I couldn’t see who I was!' },
+  { tag: 'Purpose', initials: 'J.', title: 'Purpose by Day 2, a Business by Day 5', quote: 'I did not think I had purpose or that I could become an entrepreneur. I found my purpose by day 2 and launched a business by day 5. Now I know my true God-given purpose.' },
+  { tag: 'More Clients', initials: 'K.G.', summary: true, title: 'From 21 Followers to 10 New Clients', quote: 'She went from 21 TikTok followers to more than 2,200. One post brought over 100 DMs in a single day, and her content brought her 10 new clients and 3 program consultations. It was her best month since relaunching.' },
+  { tag: 'First Client', initials: 'L.', title: 'From “Nothing to Offer” to a Paid Booking', quote: 'I wasn’t an entrepreneur and didn’t think I had anything to offer. I finally made my post. Not even 12 hours later, I received my first inquiry. Then 24 hours later, that inquiry turned into a paid booking!' },
+];
+
+const piles = [
+  { word: 'Sales', shots: ['t-sale', 't-books', 't-97'] },
+  { word: 'Clarity', shots: ['t-plan', 't-hands', 't-first'] },
+  { word: 'Breakthrough', shots: ['t-3hours', 't-73', 't-gold'] },
+];
+
 const faq = [
   ['What does a Christian life coach do?', 'A Christian life coach helps you clarify what God is saying about your season, set goals that align with it, and take ordered steps, bringing your faith into the center of your decisions instead of leaving it at the door. Naomi offers that work in two forms: consulting, where your agenda leads and you receive her counsel on the matters in front of you; and coaching, where her methodology, The Called Method™, leads you through identity, purpose, building, and launching over six months.'],
   ['How much does executive coaching cost?', 'Executive coaching and private consulting at this level commonly run from several hundred to several thousand dollars a month. At Kingdom Roe, Executive Professional & Spiritual Consulting is $1,100 per month, month to month, with no long-term contract. The six-month, one-on-one Executive Coaching package through The Called Method™ is $5,997.'],
@@ -29,10 +42,13 @@ const faq = [
   description="Private online executive coaching and consulting for Christian women. A Christian life coach and spiritual life coach for professional women in their next season: monthly executive consulting, or six months of one-on-one coaching through The Called Method™."
 >
   <Hero
-    h1="You’ve Carried Everyone. Who Carries You?"
-    sub="<em>Executive coaching and consulting, online and one-on-one, for the professional Christian woman in her next season.</em>"
-    photo="/images/naomi-black.jpg"
+    light
+    h1="To the Woman Who’s Built Everyone Else’s Dreams, Now It’s Your Turn."
+    sub="Executive coaching and consulting for the professional Christian woman ready to design her next act with purpose, strategy and personalized guidance."
+    photo="/images/naomi-banner-white.jpg"
     alt="Naomi Shaffer, Christian life coach and consultant, founder of Kingdom Roe."
+    w={600}
+    h={724}
   />
 
   <section class="band white">
@@ -49,6 +65,20 @@ const faq = [
   <section class="band">
     <div class="wrap">
       <div class="prose">
+        <p class="eyebrow">For the woman who carries spiritual gifts</p>
+        <h2>This Is Not Ordinary Christian Coaching</h2>
+        <hr class="rule" />
+        <p>This work is for the woman who carries spiritual gifts. If you are prophetically gifted, you already know that ordinary coaching was never built for you. You need someone who understands both the gift and the marketplace.</p>
+        <p>That is why I use <strong>The Called Method™</strong>. It helps you merge your spiritual gifts with your natural talents, so you can see the identity God placed in you from birth. Together, we uncover the patterns that have followed you all your life. As you discover your spiritual identity, purpose begins to be birthed. Purpose lives in the details: how you do what you do, the way you do it and why.</p>
+        <p>If you are in the second act of your life, and you have been searching for someone to help you walk through this season, you are in the right place. We can take the coaching route or the consulting route. The choice is yours, and I want to make sure you are ready. Either way, I will walk you through The Called Method™, because you are a called woman.</p>
+        <Book micro={false} />
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="prose">
         <h2>Does This Sound Like You?</h2>
         <hr class="rule" />
         <ul class="checks2">{soundsLike.map((t) => <li set:html={t} />)}</ul>
@@ -56,7 +86,7 @@ const faq = [
     </div>
   </section>
 
-  <section class="band white">
+  <section class="band">
     <div class="wrap">
       <div class="prose">
         <h2>What Sets This Apart</h2>
@@ -66,7 +96,7 @@ const faq = [
     </div>
   </section>
 
-  <section class="band" id="offers">
+  <section class="band white" id="offers">
     <div class="wrap">
       <div class="section-head center">
         <h2>Two Ways to Work With Me</h2>
@@ -124,7 +154,7 @@ const faq = [
     </div>
   </section>
 
-  <section class="band white">
+  <section class="band">
     <div class="wrap meet">
       <img src="/images/naomi-black-about.jpg" alt="Naomi Shaffer, Christian life coach and consultant, founder of Kingdom Roe." width="941" height="1672" loading="lazy" />
       <div class="prose">
@@ -136,6 +166,41 @@ const faq = [
   </section>
 
   <MyStory />
+
+  <section class="band white" id="results">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Real women. Real results.</p>
+        <h2>Identity, Purpose, Clients and Sales</h2>
+        <hr class="rule" />
+      </div>
+      <div class="results">
+        {results.map((r) => (
+          <article class="result">
+            <p class="result-tag">{r.tag}</p>
+            <h3>{r.title}</h3>
+            {r.summary ? <p class="result-sum">{r.quote}</p> : <blockquote>“{r.quote}”</blockquote>}
+            <p class="result-who">{r.initials}</p>
+          </article>
+        ))}
+      </div>
+      <p class="results-note">Results vary based on each woman’s effort and season.</p>
+
+      <div class="section-head center" style="margin-top:96px;margin-bottom:0">
+        <p class="eyebrow">In their own words</p>
+        <h2>Women Are Getting Results. Are You Ready?</h2>
+        <hr class="rule" />
+      </div>
+      <div class="piles">
+        {piles.map((r, i) => (
+          <div class={`pile p${i + 1}`}>
+            {r.shots.map((src) => <figure class="shot"><img src={`/images/story/${src}.jpg`} alt="A client message sharing her results" loading="lazy" /></figure>)}
+            <span class="pile-word">{r.word}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <section class="band">
     <div class="wrap">

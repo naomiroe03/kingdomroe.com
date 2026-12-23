@@ -1,18 +1,18 @@
 ---
-// Page hero: dark band, large serif headline, optional photo of Naomi.
+// Page hero: dark band (or light: white banner with a cut-out photo), large serif headline, optional photo of Naomi.
 import Book from './Book.astro';
-interface Props { eyebrow?: string; h1: string; sub: string; photo?: string; alt?: string }
-const { eyebrow, h1, sub, photo, alt = '' } = Astro.props;
+interface Props { eyebrow?: string; h1: string; sub: string; photo?: string; alt?: string; light?: boolean; w?: number; h?: number }
+const { eyebrow, h1, sub, photo, alt = '', light = false, w = 900, h = 1080 } = Astro.props;
 ---
-<section class:list={['hero2', { 'has-photo': !!photo }]}>
+<section class:list={['hero2', { 'has-photo': !!photo, 'hero-light': light }]}>
   <div class="wrap hero2-grid">
     <div class="hero2-text">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
       <h1>{h1}</h1>
       <hr class="rule" />
       <p class="hero2-sub" set:html={sub} />
-      <Book light />
+      <Book light={!light} micro={!light} />
     </div>
-    {photo && <div class="hero2-photo"><img src={photo} alt={alt} width="900" height="1080" /></div>}
+    {photo && <div class="hero2-photo"><img src={photo} alt={alt} width={w} height={h} /></div>}
   </div>
 </section>
