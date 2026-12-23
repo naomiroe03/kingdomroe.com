@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/site2/Hero.astro';
 import Book from '../components/site2/Book.astro';
+import MyStory from '../components/MyStory.astro';
 import '../styles/site2.css';
 
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -13,6 +14,12 @@ const soundsLike = [
   'You’re facing decisions that carry weight, in your career, your business, your marriage, your family, and you want to make them with strategy <em>and</em> with the leading of the Holy Spirit.',
   'You don’t want to separate your faith from your professional life, and you won’t trust your personal life to someone who doesn’t understand either one.',
   'You value privacy. What you discuss must stay in the room.',
+];
+
+const piles = [
+  { word: 'Sales', shots: ['t-sale', 't-books', 't-97'] },
+  { word: 'Clarity', shots: ['t-plan', 't-hands', 't-first'] },
+  { word: 'Breakthrough', shots: ['t-3hours', 't-73', 't-gold'] },
 ];
 
 const faq = [
@@ -28,10 +35,13 @@ const faq = [
   description="Private online executive coaching and consulting for Christian women. A Christian life coach and spiritual life coach for professional women in their next season: monthly executive consulting, or six months of one-on-one coaching through The Called Method™."
 >
   <Hero
-    h1="You’ve Carried Everyone. Who Carries You?"
-    sub="<em>Executive coaching and consulting, online and one-on-one, for the professional Christian woman in her next season.</em>"
-    photo="/images/naomi-black.jpg"
+    light
+    h1="To the Woman Who’s Built Everyone Else’s Dreams, Now It’s Your Turn."
+    sub="Executive coaching and consulting for the professional Christian woman ready to design her next act with purpose, strategy and personalized guidance."
+    photo="/images/naomi-banner-white.jpg"
     alt="Naomi Shaffer, Christian life coach and consultant, founder of Kingdom Roe."
+    w={600}
+    h={724}
   />
 
   <section class="band white">
@@ -48,6 +58,20 @@ const faq = [
   <section class="band">
     <div class="wrap">
       <div class="prose">
+        <p class="eyebrow">For the woman who carries spiritual gifts</p>
+        <h2>This Is Not Ordinary Christian Coaching</h2>
+        <hr class="rule" />
+        <p>This work is for the woman who carries spiritual gifts. If you are prophetically gifted, you already know that ordinary coaching was never built for you. You need someone who understands both the gift and the marketplace.</p>
+        <p>That is why I use <strong>The Called Method™</strong>. It helps you merge your spiritual gifts with your natural talents, so you can see the identity God placed in you from birth. Together, we uncover the patterns that have followed you all your life. As you discover your spiritual identity, purpose begins to be birthed. Purpose lives in the details: how you do what you do, the way you do it and why.</p>
+        <p>If you are in the second act of your life, and you have been searching for someone to help you walk through this season, you are in the right place. We can take the coaching route or the consulting route. The choice is yours, and I want to make sure you are ready. Either way, I will walk you through The Called Method™, because you are a called woman.</p>
+        <Book micro={false} />
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="prose">
         <h2>Does This Sound Like You?</h2>
         <hr class="rule" />
         <ul class="checks2">{soundsLike.map((t) => <li set:html={t} />)}</ul>
@@ -55,7 +79,7 @@ const faq = [
     </div>
   </section>
 
-  <section class="band white">
+  <section class="band">
     <div class="wrap">
       <div class="prose">
         <h2>What Sets This Apart</h2>
@@ -65,7 +89,7 @@ const faq = [
     </div>
   </section>
 
-  <section class="band" id="offers">
+  <section class="band white" id="offers">
     <div class="wrap">
       <div class="section-head center">
         <h2>Two Ways to Work With Me</h2>
@@ -123,13 +147,33 @@ const faq = [
     </div>
   </section>
 
-  <section class="band white">
+  <section class="band">
     <div class="wrap meet">
       <img src="/images/naomi-black-about.jpg" alt="Naomi Shaffer, Christian life coach and consultant, founder of Kingdom Roe." width="941" height="1672" loading="lazy" />
       <div class="prose">
         <h2>Meet Naomi: Your Christian Life Coach and Consultant</h2>
         <hr class="rule" />
         <p>Naomi Shaffer is the founder of Kingdom Roe Coaching & Consulting, a licensed and ordained prophet and pastor, and a Christian strategist. For years she has helped spiritually gifted women walk in their identity and assignment with both strategy and spiritual depth. Now she also sits privately with established professional women: women who carry authority in every room, and need one room where they don’t have to. As a spiritual life coach and executive coach for women, she brings the business decision and the spiritual one into the same sitting, because in your life, they were never separate.</p>
+      </div>
+    </div>
+  </section>
+
+  <MyStory />
+
+  <section class="band white" id="results">
+    <div class="wrap">
+      <div class="section-head center" style="margin-bottom:0">
+        <p class="eyebrow">In their own words</p>
+        <h2>Women Are Getting Results. Are You Ready?</h2>
+        <hr class="rule" />
+      </div>
+      <div class="piles">
+        {piles.map((r, i) => (
+          <div class={`pile p${i + 1}`}>
+            {r.shots.map((src) => <figure class="shot"><img src={`/images/story/${src}.jpg`} alt="A client message sharing her results" loading="lazy" /></figure>)}
+            <span class="pile-word">{r.word}</span>
+          </div>
+        ))}
       </div>
     </div>
   </section>
