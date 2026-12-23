@@ -16,13 +16,6 @@ const soundsLike = [
   'You value privacy. What you discuss must stay in the room.',
 ];
 
-const results = [
-  { tag: 'Identity', initials: 'C.', title: 'She Finally Saw Who She Was', quote: 'Prophet Naomi ministered the analogy of the box, and when I saw that box break in my own mind, I knew it was over. I get to walk in my identity as a whole daughter of the King. I couldn’t see who I was!' },
-  { tag: 'Purpose', initials: 'J.', title: 'Purpose by Day 2, a Business by Day 5', quote: 'I did not think I had purpose or that I could become an entrepreneur. I found my purpose by day 2 and launched a business by day 5. Now I know my true God-given purpose.' },
-  { tag: 'More Clients', initials: 'K.G.', summary: true, title: 'From 21 Followers to 10 New Clients', quote: 'She went from 21 TikTok followers to more than 2,200. One post brought over 100 DMs in a single day, and her content brought her 10 new clients and 3 program consultations. It was her best month since relaunching.' },
-  { tag: 'First Client', initials: 'L.', title: 'From “Nothing to Offer” to a Paid Booking', quote: 'I wasn’t an entrepreneur and didn’t think I had anything to offer. I finally made my post. Not even 12 hours later, I received my first inquiry. Then 24 hours later, that inquiry turned into a paid booking!' },
-];
-
 const piles = [
   { word: 'Sales', shots: ['t-sale', 't-books', 't-97'] },
   { word: 'Clarity', shots: ['t-plan', 't-hands', 't-first'] },
@@ -169,24 +162,7 @@ const faq = [
 
   <section class="band white" id="results">
     <div class="wrap">
-      <div class="section-head center">
-        <p class="eyebrow">Real women. Real results.</p>
-        <h2>Identity, Purpose, Clients and Sales</h2>
-        <hr class="rule" />
-      </div>
-      <div class="results">
-        {results.map((r) => (
-          <article class="result">
-            <p class="result-tag">{r.tag}</p>
-            <h3>{r.title}</h3>
-            {r.summary ? <p class="result-sum">{r.quote}</p> : <blockquote>“{r.quote}”</blockquote>}
-            <p class="result-who">{r.initials}</p>
-          </article>
-        ))}
-      </div>
-      <p class="results-note">Results vary based on each woman’s effort and season.</p>
-
-      <div class="section-head center" style="margin-top:96px;margin-bottom:0">
+      <div class="section-head center" style="margin-bottom:0">
         <p class="eyebrow">In their own words</p>
         <h2>Women Are Getting Results. Are You Ready?</h2>
         <hr class="rule" />

@@ -90,7 +90,7 @@
 .hero-light .hero2-text { padding-bottom: 56px; text-align: center; justify-items: center; }
 .hero-light .rule { margin-inline: auto; }
 .hero-light .book { justify-items: center; }
-.hero-light .book-btn { border-radius: 999px; padding: 20px 48px; font-size: 18px; }
+.hero-light .book-btn { padding: 20px 48px; font-size: 18px; }
 .hero2.hero-light.has-photo .hero2-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); align-items: end; }
 .hero-light .hero2-photo img { box-shadow: none; border-radius: 0; }
 @media (max-width: 900px) {
@@ -133,3 +133,6 @@
 }
 @media (max-width: 600px) { .results { grid-template-columns: 1fr; } }
 .hero2-photo img[width="941"] { max-height: 640px; width: auto; margin-inline: auto; object-fit: cover; }
+
+/* Square Apply to Work With Me buttons, menu button included */
+.book-btn { border-radius: 0; }

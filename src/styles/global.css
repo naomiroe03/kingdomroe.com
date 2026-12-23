@@ -111,3 +111,4 @@ p { margin: 0; }
 .announce p { margin: 0; font-size: 14px; line-height: 1.5; }
 .announce p b { font-weight: 600; }
 .announce .btn { padding: 8px 18px; font-size: 13px; min-height: 0; }
+.site-header .nav .btn { border-radius: 0; }
