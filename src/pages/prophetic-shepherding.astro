@@ -1,0 +1,171 @@
+---
+// Prophetic Shepherding (90 days), from the Website Build Package (Part 5). The private six-month page is a separate page.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/site2/Hero.astro';
+import Book from '../components/site2/Book.astro';
+import '../styles/site2.css';
+
+const sounds = [
+  'You dream, vividly, often, and you wake up knowing it meant something, but you don’t know what.',
+  'You sense things. You know things before they happen. And you have no one you can ask about it without being looked at sideways.',
+  'You are not sure where the line is between your own thoughts and the voice of God, and you want to hear Him more clearly.',
+  'You want to serve your church, to support it with real knowledge and understanding of the prophetic, not guesswork.',
+  'You are becoming. You can feel the gift stirring, and you know a gift left uncultivated does not grow on its own.',
+  'You want a prayer life with structure, a real schedule you can keep, not just good intentions.',
+  'You’ve typed it into Google in the middle of the night: <em>“Am I prophetic?” “Signs you have a prophetic gift.” “How do I know if I’m a prophet?”</em>',
+  'At your church you feel like a fish out of water. The hunger for prophetic knowledge is there, but nobody is teaching it, and nobody can tell you what your dreams mean.',
+  'Some days you almost think you’re losing it. Hear this: <strong>you are not crazy. You are emerging</strong>, and what you need is language for what you’re carrying.',
+];
+
+const teachings = [
+  ['What the prophetic is', 'the giftings: what they are, and how they operate'],
+  ['The office of the prophet', 'what the office is, and how it differs from the gift'],
+  ['The lifestyle of the prophet', 'how a prophet actually lives: consecration, character, and discipline'],
+  ['Hearing the voice of God more clearly', 'learning His voice, and telling it apart from your own'],
+  ['Dreams and how to interpret them', 'what God is saying in the night, and how to understand it'],
+  ['Cultivating your gift', 'who you are as a prophetic vessel, and how to grow in what you carry'],
+  ['Practicing prophecy', 'you will not only learn about the prophetic; you will practice it, with feedback'],
+];
+
+const how = [
+  ['One private training session with Naomi each month', 'three across the shepherding, where the teaching lands and your questions get answered face to face'],
+  ['Training videos from Naomi’s library', 'because she cannot be beside you every day, you will watch assigned training videos, <strong>write about them</strong>, and bring your understanding to be mentored through it'],
+  ['A weekly goal, every week', 'each month carries a goal; each week you complete a step toward it'],
+  ['Friday check-ins with Naomi in Telegram', 'every Friday you check in with her directly: ask your questions, answer for your weekly goal, and be sharpened'],
+  ['A prayer life and a prayer schedule, built together', 'throughout the shepherding, you and Naomi create a prayer life and a schedule you can actually keep, one that outlives the 90 days'],
+];
+
+const receive = [
+  '<em>The Way of the Prophet Workbook</em>, your companion for the full 90 days',
+  'Three private one-on-one training sessions with Prophet Naomi',
+  'Weekly Friday check-ins with Naomi in Telegram',
+  'Assigned training videos from Naomi’s library, with written reflections she reviews',
+  'A personal prayer life and prayer schedule, created with her',
+  '<strong>A certificate of completion</strong> at the end of the 90 days, a record that you completed Prophetic Shepherding. <em>(This is a certificate of completion, not a certification or a license.)</em>',
+  '<strong>One full year in the Kingdom Daughters Community</strong>, beginning when your shepherding begins, so you can connect with other prophets and stay part of everything happening in the community long after your 90 days end',
+];
+
+const faq = [
+  ['Is this a certification? Will I be a certified prophet?', 'No. You receive a certificate of completion, marking that you finished the 90 days of Prophetic Shepherding. The prophetic is a calling and a gift from God. This shepherding trains and cultivates it; it does not license it.'],
+  ['Is it a group?', 'No. Prophetic Shepherding is one-on-one: one client, working privately with Naomi. Your year in the Kingdom Daughters Community is where you connect with other women and other prophets.'],
+  ['How much time does it take each week?', 'Plan for the training video and your written reflection, your Friday check-in, your weekly goal, and your prayer schedule. It is built for a woman with a real life and a real church: steady, not overwhelming.'],
+  ['I’m new to this. Is it too advanced for me?', 'Prophetic Shepherding was made for the emerging prophet, the one who is becoming. If you sense the gift and want to understand it, you are exactly who it is for.'],
+  ['How do I develop my prophetic gift?', 'The same way anything living grows: training, practice, and a mentor. You will be taught what the prophetic is, the office of the prophet, and the lifestyle of the prophet. You will practice prophesying with feedback, and you will be walked through it personally for 90 days. A gift is not developed by guessing at it alone.'],
+  ['Can you teach me to interpret my dreams?', 'Yes. Dreams and how to interpret them are one of the core teachings of Prophetic Shepherding, and your own dreams become part of the work you and Naomi walk through together.'],
+  ['What happens after the 90 days?', 'You keep your workbook, your prayer schedule, your certificate, and your year in the Daughters Community continues, so your connection to Naomi’s house and to other prophets doesn’t end when the shepherding does.'],
+];
+---
+<Base
+  title="Prophetic Shepherding: 90-Day One-on-One Prophetic Mentorship | Kingdom Roe"
+  description="Prophetic Shepherding: a 90-day, one-on-one prophetic mentorship. Dreams and their interpretation, hearing God's voice, the office and lifestyle of the prophet, with a licensed prophet as your mentor."
+>
+  <Hero
+    eyebrow="Prophetic Shepherding · 90 Days"
+    h1="You Sense the Gift. Now Learn to Carry It."
+    sub="A 90-day, one-on-one prophetic mentorship for the emerging prophet: the woman who knows God has given her a prophetic gift and wants to understand it, grow in it, and carry it well in her church and her life. Built on <em>The Way of the Prophet Workbook</em>, walked through together with Prophet Naomi Shaffer."
+    photo="/images/naomi.jpg"
+    alt="Prophet Naomi Shaffer, founder of Kingdom Roe."
+  />
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Does This Sound Like You?</h2>
+        <hr class="rule" />
+        <ul class="checks2">{sounds.map((t) => <li set:html={t} />)}</ul>
+        <p>You don’t need more random teaching from the internet. You need a mentor, a licensed prophet who has carried this gift for years, to walk you through it, in order, with covering and accountability.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="prose">
+        <h2>What Prophetic Shepherding Is</h2>
+        <hr class="rule" />
+        <p>This is <strong>one-on-one</strong> prophetic mentorship. Not a group. Not a course you watch alone. One client, one mentor, ninety days.</p>
+        <p>It is built on <strong>The Way of the Prophet Workbook</strong>, which you and Naomi go through together, anchoring down your clarity of who you are as a prophetic vessel, and how to grow in the gift God gave you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="prose">
+        <h2>The Teachings</h2>
+        <hr class="rule" />
+        <p>These are the teachings at the heart of Prophetic Shepherding:</p>
+        <ul class="checks2">{teachings.map(([t, d]) => <li><strong>{t}:</strong> {d}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="prose">
+        <h2>How the 90 Days Work</h2>
+        <hr class="rule" />
+        <ul class="checks2">{how.map(([t, d]) => <li><strong>{t}:</strong> <span set:html={d} /></li>)}</ul>
+      </div>
+      <div class="mid-book"><Book /></div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="prose">
+        <h2>What You Receive</h2>
+        <hr class="rule" />
+        <ul class="dots">{receive.map((t) => <li set:html={t} />)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="prose">
+        <h2>This Is For You If</h2>
+        <hr class="rule" />
+        <ul class="checks2">
+          <li>You believe God has given you a prophetic gift, and you want to grow in it with understanding</li>
+          <li>You want to support your church with knowledge of the prophetic, carried with maturity</li>
+          <li>You will do the work: the videos, the writing, the weekly goals, the prayer schedule</li>
+          <li>You want a mentor’s covering and honest feedback, not just information</li>
+        </ul>
+        <p>This is not for you if you are looking for a title, a platform, or a certificate to hang up without the formation that comes before it. The gift is real, and so is the process.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Investment</h2>
+        <hr class="rule" />
+        <p class="pull" style="text-align:left"><strong>$1,997 for 90 days of Prophetic Shepherding</strong>, one-on-one with Prophet Naomi Shaffer.</p>
+        <p><em>Ninety days from now, you can still be guessing at your dreams, or you can know what God is saying, and know who you are in it.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head center">
+        <h2>Questions Women Ask</h2>
+        <hr class="rule" />
+      </div>
+      <div class="faq2">
+        {faq.map(([q, a]) => <div><h3>{q}</h3><p>{a}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="closing2">
+    <div class="wrap inner">
+      <h2>Not Sure If This Is Your Door?</h2>
+      <p class="lead"><strong>Book your free 20-minute discovery call</strong> and let’s discuss whether Prophetic Shepherding is the right fit for where you are.</p>
+      <Book light micro={false} />
+      <p class="tagline">Prophetic Shepherding with Naomi Shaffer, licensed prophet and consultant, Kingdom Roe.</p>
+    </div>
+  </section>
+</Base>

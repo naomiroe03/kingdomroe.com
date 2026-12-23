@@ -1,495 +1,157 @@
 ---
-import MyStory from '../components/MyStory.astro';
+// Homepage, from the Kingdom Roe Website Build Package (Part 2).
 import Base from '../layouts/Base.astro';
-import { APPLY_URL, COHORT } from '../site';
+import Hero from '../components/site2/Hero.astro';
+import Book from '../components/site2/Book.astro';
+import '../styles/site2.css';
 
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-const focus = [
-  'Spiritual and marketplace advisory',
-  'Organic content strategy that attracts clients',
-  'Online sales strategy',
-  'Branding and visibility',
-  'Website audits and creation',
+const soundsLike = [
+  'You lead at work or run your own established business, and people come to <em>you</em> for answers, but you have no one at your level to take your own questions to.',
+  'Your children are grown, and this new season has opened up time, income, and a stirring you can’t ignore.',
+  'You’re facing decisions that carry weight, in your career, your business, your marriage, your family, and you want to make them with strategy <em>and</em> with the leading of the Holy Spirit.',
+  'You don’t want to separate your faith from your professional life, and you won’t trust your personal life to someone who doesn’t understand either one.',
+  'You value privacy. What you discuss must stay in the room.',
 ];
 
-const offerings = [
-  ['One-on-One Consulting and Spiritual Advisory', 'For Christian coaches who want private, personal guidance.'],
-  ['Group Coaching Programs', 'For new and emerging online Christian coaches.'],
-  ['Training Materials and Digital Products', 'Resources you can use at your own pace.'],
-  ['Live Online Workshops', 'Focused teaching you can join from anywhere.'],
-  ['In-Person Events and Speaking Engagements', 'For churches, conferences and gatherings.'],
-];
-
-const whereYouAre = [
-  'Are you struggling to navigate the online space for your coaching business?',
-  'Do you want to bring your spiritual gifts into your coaching without feeling like you’re doing something wrong?',
-  'Are you making money with your coaching business, but not as much as you know you could online?',
-  'Are you unsure which offer to lead with and how to talk about it with confidence?',
-];
-
-const phases = [
-  ['I', 'We Don’t Do Business Like Everyone Else', 'As Christian coaches, we are different. We must understand our spiritual identity to show up in our businesses with power and authority.'],
-  ['II', 'Purpose Is Birthed From Identity', 'When you know your spiritual identity, purpose is birthed. It’s what you were created to be and called to do. When you move from purpose, it’s a drive like no other, and it’s the only way you should do anything.'],
-  ['III', 'Purpose Builds With Confidence', 'Because you’re moving from purpose, you build with confidence and intentionality.'],
-  ['IV', 'Then You Launch Into the Deep', 'You launch out into the deep with full authority and power, because you’re backed by heaven’s alignment and God’s assignment on your life.'],
-];
-
-const testimonies = [
-  {
-    initials: 'TH', label: 'T.H. · Pastor',
-    title: 'Identity, Purpose, and an Offer Built From Both',
-    body: [
-      'Pastor T.H. joined my one-on-one private coaching with a wealth of business knowledge and years of pastoral experience, but no program or offer bringing them together.',
-      'In only 90 days, she combined her business expertise and ministry experience into an offer for churches and pastors who want home-based businesses like hers. Yet the biggest takeaway for her was that life finally made sense. She uncovered her spiritual identity and birthed the purpose that had been inside her all along.',
-    ],
-    quote: 'I’m different now.',
-  },
-  {
-    initials: 'PH', label: 'P.H. · Pastor',
-    title: 'From a Blank Page to a Full Program in a Few Weeks',
-    body: [
-      'When Pastor P.H. found me on TikTok, she had no photo, no posts, and nothing to offer, just a blank page following along. After joining my one-on-one private coaching, she began creating TikTok content that attracted her right audience, and she filled her first coaching program in as little as a few weeks.',
-      'What brought her the most joy was not the results alone. It was a revelation at the center of her calling.',
-    ],
-    quote: 'I realized God loved me. That’s when things started really happening.',
-  },
-  {
-    initials: 'KP', label: 'K.P. · Group Coaching Client',
-    title: 'Clarity, a Full Offer, and the Confidence to Invite',
-    body: [],
-    quote: 'I got clarity on who I’m called to serve and how to speak to her. By the end, I had a full offer mapped out, and the confidence to go live, post consistently, and actually invite people into what I offer.',
-  },
-];
-
-
-const results = [
-  {
-    tag: 'Identity', initials: 'C.',
-    title: 'She Finally Saw Who She Was',
-    quote: 'Prophetess Naomi ministered the analogy of the box, and when I saw that box break in my own mind, I knew it was over. I get to walk in my identity as a whole daughter of the King. I couldn’t see who I was!',
-  },
-  {
-    tag: 'Purpose', initials: 'J.',
-    title: 'Purpose by Day 2, a Business by Day 5',
-    quote: 'I did not think I had purpose or that I could become an entrepreneur. I found my purpose by day 2 and launched a business by day 5. Now I know my true God-given purpose.',
-  },
-  {
-    tag: 'More Clients', initials: 'K.G.', summary: true,
-    title: 'From 21 Followers to 10 New Clients',
-    quote: 'She went from 21 TikTok followers to more than 2,200. One post brought over 100 DMs in a single day, and her content brought her 10 new clients and 3 program consultations. It was her best month since relaunching.',
-  },
-  {
-    tag: 'First Client', initials: 'L.',
-    title: 'From “Nothing to Offer” to a Paid Booking',
-    quote: 'I wasn’t an entrepreneur and didn’t think I had anything to offer. I finally made my post. Not even 12 hours later, I received my first inquiry. Then 24 hours later, that inquiry turned into a paid booking!',
-  },
-];
-
-const faqs = [
-  ['Do I need to already have a coaching business?', 'No, you don’t. It’s suggested that you be prepared to coach, but if you’re just starting and want to use your spiritual knowledge and professional experience to build an online coaching program, yes, I can still help you.'],
-  ['Who do you work with?', 'I help online Christian coaches create aligned offers and strategically market them through organic content designed to attract their ideal clients and create more sales opportunities on social media, even if they’re just getting started online.'],
-  ['Can you help me if I’ve been coaching for years?', 'Yes, I can. We will take what you have already built and grow it to the next level online.'],
-  ['How do I apply?', 'It’s simple. Select “Apply to Work With Me” anywhere on this page, answer a few short questions and choose a time for a free call with me.'],
-];
-const piles = [
-  { word: 'Sales', shots: ['t-sale', 't-books', 't-97'] },
-  { word: 'Clarity', shots: ['t-plan', 't-hands', 't-first'] },
-  { word: 'Breakthrough', shots: ['t-3hours', 't-73', 't-gold'] },
+const faq = [
+  ['What does a Christian life coach do?', 'A Christian life coach helps you clarify what God is saying about your season, set goals that align with it, and take ordered steps, bringing your faith into the center of your decisions instead of leaving it at the door. Naomi offers that work in two forms: consulting, where your agenda leads and you receive her counsel on the matters in front of you; and coaching, where her methodology, The Called Method™, leads you through identity, purpose, building, and launching over six months.'],
+  ['How much does executive coaching cost?', 'Executive coaching and private consulting at this level commonly run from several hundred to several thousand dollars a month. At Kingdom Roe, Executive Professional & Spiritual Consulting is $1,100 per month, month to month, with no long-term contract. The six-month, one-on-one Executive Coaching package through The Called Method™ is $5,997.'],
+  ['What is the difference between a life coach and a therapist?', 'A therapist treats mental health, diagnosing and working through illness, trauma, and the past. A life coach or consultant does not diagnose or treat; the work is forward-looking: clarity, strategy, goals, and accountability for the season ahead. This coaching and consulting is not therapy or counseling, and it is not legal, financial, tax, or medical advice.'],
+  ['Is this coaching or consulting, and how do I know which one I need?', 'In consulting, your agenda leads: you bring the decisions and questions of your life and season, set a monthly goal, and receive Naomi’s counsel and a monthly execution plan built around your needs. In coaching, the methodology leads: you walk a set path, Identity, Purpose, Build, Launch, and build your offer and your launch over six months. If you’re not sure which one is yours, that’s exactly what the free call below is for.'],
+  ['How do I find the right life coach for a woman at my level?', 'Look for three things: a coach whose faith matches yours, a track record with women at your level of responsibility, and privacy you can trust. Then have a conversation before you commit.'],
 ];
 ---
 <Base
-  title="Naomi Shaffer, Christian Content Sales Strategist | Kingdom Roe"
-  description="Kingdom Roe Coaching & Consulting helps online Christian coaches create aligned offers and strategically market them through organic content designed to attract their ideal clients and create more sales opportunities on social media."
+  title="Christian Life Coach & Executive Coach for Women | Online Spiritual Consulting | Naomi Shaffer, Kingdom Roe"
+  description="Private online executive coaching and consulting for Christian women. A Christian life coach and spiritual life coach for professional women in their next season: monthly executive consulting, or six months of one-on-one coaching through The Called Method™."
 >
-  </div>
+  <Hero
+    h1="You’ve Carried Everyone. Who Carries You?"
+    sub="<em>Executive coaching and consulting, online and one-on-one, for the professional Christian woman in her next season.</em>"
+    photo="/images/naomi-black.jpg"
+    alt="Naomi Shaffer, Christian life coach and consultant, founder of Kingdom Roe."
+  />
 
-  <!-- Opening statement -->
-  <section class="opening banner">
-    <div class="wrap center banner-copy">
-      <h1>Helping Christian Women Build Profitable Coaching Businesses Through Aligned Offers and Content That Sells</h1>
-      <p class="banner-sub">Even if you’re just getting started online as a coach.</p>
-      <hr class="rule" />
-      <img class="banner-mockup" src="/images/home-devices-mockup-v3.jpg" alt="Kingdom Roe on a desktop, tablet and phone: Establishing Online Christian Coaches, One Daughter at a Time, the Called. Now What? eBook and Naomi Shaffer on TikTok" width="1600" height="850" />
-      <div class="cta-pair opening-cta"><a class="btn" href="#apply">Let Me Help You Build It <Fragment set:html={arrow} /></a></div>
-    </div>
-  </section>
-
-  <!-- Hero -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="portrait">
-        <img src="/images/naomi-black.jpg" alt="Prophet Naomi Shaffer, Christian Content Sales Strategist, in a black shirt" width="900" height="1080" />
-      </div>
-      <div class="hero-copy">
-        <p class="eyebrow">Welcome to Kingdom Roe Coaching &amp; Consulting</p>
-        <h2>You Carry Authority in Every Room. It’s Time Your Content Attracted Clients Too.</h2>
-        <hr class="rule" />
-        <p class="lede">I’m Naomi Shaffer, Christian Content Sales Strategist and spiritual advisor. I help online Christian coaches create aligned offers and strategically market them through organic content designed to attract their ideal clients and create more sales opportunities on social media, even if they’re just getting started online.</p>
-        <p class="promise"><span class="promise-label">My 90-Day Promise</span>In 90 days, you will launch an aligned offer that attracts the right audience on social media, so you can start making sales.</p>
-        <div class="cta-pair"><a class="btn" href="#apply">I’m Ready to Attract Clients <Fragment set:html={arrow} /></a></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Core belief -->
-  <section class="band white belief">
-    <div class="wrap center">
-      <p class="belief-line">Your years of service were preparation. What you have learned, developed and carried can become the solution someone else is praying for, with the right strategy and positioning.</p>
-      <hr class="rule" />
-      <p class="eyebrow">How we help you grow</p>
-      <ul class="chips focus-chips">{focus.map((f) => <li>{f}</li>)}</ul>
-    </div>
-  </section>
-
-  <!-- Meet Naomi -->
-  <section class="band white">
-    <div class="wrap two-col">
-      <div>
-        <p class="eyebrow">Meet Naomi</p>
-        <h2 class="h-md">A Licensed Prophet and Pastor With a Proven Method for Impact and Income</h2>
-        <hr class="rule" />
-      </div>
-      <div class="stack">
-        <p class="italic big">Woman of God, this is not a motivational coaching session.</p>
-        <p>This is strategic insight from a licensed prophet, standing in office and ready to release heavenly strategy over your business through the method God gave me to grow my own. What He has done for me, I want for you.</p>
-        <p class="story-cue">Read my story below <span aria-hidden="true">↓</span></p>
-      </div>
-    </div>
-  </section>
-
-  <MyStory />
-
-  <!-- Where you are -->
   <section class="band white">
     <div class="wrap">
-      <div class="section-head center">
-        <p class="eyebrow">Where you are</p>
+      <div class="prose">
+        <p>You’re at midlife, and a lot is changing in your life right now. The house is quieter. The daily mothering is done. The career you built is asking new questions of you, and for the first time in twenty years, you have room to ask your own: <em>Who am I now? What’s my next assignment? What do I do with everything I’ve built and everything I know?</em></p>
+        <p>Your marriage may be shifting into a new shape. Your parents are aging. Your time is finally your own, and you have both the income and the hours to invest in yourself, if you can find the right person to invest with.</p>
+        <p>That’s why you’re searching the way you’re searching. You’re not looking for just anybody. You’re looking for a consultant, a coach, who can actually meet you where you are: a Christian life coach who understands you spiritually, as a believer, as a Christian. And if you carry spiritual gifts, you’re looking for someone who understands that part of your nature too, because you don’t want to leave your faith, or your gifting, at the door of your professional life.</p>
+        <p>And if you’re on a business path, if God is moving you toward coaching, toward building the right coaching business and taking it to the next level, you need more than business advice. You need someone whose specialty is that exact crossing: the spiritual and the strategic, in one room. Whether you lead in corporate, run your own established business, or carry both, this is executive coaching and consulting built for a woman who is seasoned, spiritual, and ready for her next season to be intentional.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="prose">
         <h2>Does This Sound Like You?</h2>
         <hr class="rule" />
-      </div>
-      <div class="grid-3 where-grid">
-        {whereYouAre.map((t) => (
-          <div class="where-item"><h3>{t}</h3></div>
-        ))}
+        <ul class="checks2">{soundsLike.map((t) => <li set:html={t} />)}</ul>
       </div>
     </div>
   </section>
 
-  <!-- The Called Method -->
-  <section class="band" id="method">
+  <section class="band white">
+    <div class="wrap">
+      <div class="prose">
+        <h2>What Sets This Apart</h2>
+        <hr class="rule" />
+        <p>Naomi Shaffer is a <strong>licensed prophet and consultant</strong>, and that pairing is her specialty. She works with women who carry prophetic gifting and are going into the marketplace, and she understands that part of your nature because it is the world she has served for years. This work is professional: structured, confidential, accountable. And it is spiritual, because for a woman like you, the two were never separate. The spiritual side here is the prophetic: counsel that makes room for what God is saying, weighed with wisdom and strategy, in the same sitting as the decisions in front of you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="offers">
     <div class="wrap">
       <div class="section-head center">
-        <p class="eyebrow">What I believe</p>
-        <h2>The Called Method™</h2>
+        <h2>Two Ways to Work With Me</h2>
         <hr class="rule" />
-        <p class="lede narrow">I call this The Called Method™. I believe every Christian coach should walk in a purposeful coaching business aligned with heaven. Their spiritual identity births their purpose, and their purpose helps them build with structure, strategy and confidence. This is the methodology I use in all of my offers.</p>
       </div>
-      <div class="phases">
-        {phases.map(([n, t, d]) => (
-          <div class="phase"><span class="num">{n}</span><h3>{t}</h3><p>{d}</p></div>
-        ))}
-      </div>
-      <p class="phases-tag">Identity. Purpose. Build. Launch.</p>
-    </div>
-  </section>
+      <p class="pull">I do executive coaching <strong>and</strong> consulting, and they are not the same thing. <strong>Consulting follows your agenda. Coaching follows my method.</strong> Read both, and you’ll know which one is yours.</p>
 
-  <!-- What we offer -->
-  <section class="band white" id="offerings">
-    <div class="wrap">
-      <div class="section-head center">
-        <p class="eyebrow">Kingdom Roe Coaching &amp; Consulting</p>
-        <h2>What We Offer</h2>
-        <hr class="rule" />
-      </div>
-      <div class="offerings">
-        {offerings.map(([t, d]) => (
-          <div class="where-item"><h3>{t}</h3><p>{d}</p></div>
-        ))}
-      </div>
-    </div>
-  </section>
+      <div class="offers2" style="margin-top:56px">
+        <article class="offer2">
+          <p class="num">Offer 1</p>
+          <h3>Executive Professional & Spiritual Consulting</h3>
+          <p class="price">$1,100/month</p>
+          <p class="terms">Month to month, pay as you go. No long-term contract, no obligation to continue beyond the month you are in.</p>
+          <p>This is private, personable consulting, tailored to <em>your</em> needs. There is no fixed curriculum, because your life is the agenda. Each month, <strong>you set a monthly goal</strong>, and together we build your <strong>monthly execution plan</strong> around it: a plan that caters to your personal needs, whether the matter in front of you is professional, personal, or spiritual.</p>
+          <p>You receive Naomi’s professional opinion, counsel, and strategy, along with prophetic and spiritual insight, prayerfully weighed, applied to the real situations you are navigating:</p>
+          <ul class="dots">
+            <li><strong>Personal:</strong> your season, your family, your marriage, your next assignment</li>
+            <li><strong>Professional:</strong> your career, your business, your leadership decisions</li>
+            <li><strong>Spiritual:</strong> what God is saying, and how to move in alignment with it</li>
+          </ul>
+          <p>You remain the decision-maker. Naomi holds you accountable to the goal you set and the plan you built together.</p>
+          <h4>How it works, online, wherever you are</h4>
+          <ul class="dots">
+            <li>One private consulting session each month, 1 hour 20 minutes, on Zoom</li>
+            <li>Up to two complimentary 30-minute check-ins each month, as needed</li>
+            <li>A monthly goal and a monthly execution plan, built around your needs</li>
+            <li>Fully confidential</li>
+          </ul>
+          <p><strong>Investment: $1,100 per month</strong>, month to month. When you are ready to end, thirty days’ written notice releases your spot to the next woman waiting.</p>
+          <a class="text-link" href="/executive-consulting/">Explore Consulting <Fragment set:html={arrow} /></a>
+        </article>
 
-  <!-- Results -->
-  <section class="band white" id="results">
-    <div class="wrap">
-      <div class="section-head center">
-        <p class="eyebrow">Real women. Real results.</p>
-        <h2>Identity, Purpose, Clients and Sales</h2>
-        <hr class="rule" />
-      </div>
-      <div class="results">
-        {results.map((r) => (
-          <article class="result">
-            <p class="result-tag">{r.tag}</p>
-            <h3>{r.title}</h3>
-            {r.summary ? <p class="result-sum">{r.quote}</p> : <blockquote>“{r.quote}”</blockquote>}
-            <p class="result-who">{r.initials}</p>
-          </article>
-        ))}
-      </div>
-      <p class="results-note">Results vary based on each woman’s effort and season.</p>
-    </div>
-  </section>
+        <article class="offer2">
+          <p class="num">Offer 2</p>
+          <h3>Executive Coaching Through The Called Method™</h3>
+          <p class="price">$5,997</p>
+          <p class="terms">Six months. One-on-one. A coaching package built on Naomi’s methodology.</p>
+          <p>This is coaching: a set path, walked in order, through <strong>The Called Method™</strong>: Identity. Purpose. Build. Launch. Over six months together, we build the whole thing:</p>
+          <p><strong>Identity:</strong> You take the Spiritual Marketplace Identity Assessment live with Naomi and discover your Spiritual Marketplace Archetype, and how your archetype shapes the way you show up, serve, and sell.</p>
+          <p><strong>Purpose:</strong> You walk through the Purpose Birthing Process™ and receive your written clarity sheet: who your ideal client is, your areas of focus, the type of niche you are called to, and the money zone your niche sits in, with a full overview of where you are headed.</p>
+          <p><strong>Build:</strong> We narrow your niche down to three ideal niches and the two wealth zones you rank in. We sharpen your message so it speaks to the clients you are called to serve. You receive your three content pillars, the 25 questions your ideal client is asking, and your strategy for how to position yourself in the online space. We build out your business profile, your business name if you don’t have one, and your coaching offer name, and we build out your coaching offer itself, along with your content strategy.</p>
+          <p><strong>Launch:</strong> You receive your launch plan, built on Naomi’s own launch strategy, so you enter the online marketplace with structure, confidence, and heaven’s alignment on your assignment.</p>
+          <p><strong>Investment: $5,997 for the six-month coaching package</strong>, one-on-one with Naomi.</p>
+          <a class="text-link" href="/executive-coaching/">Explore Coaching <Fragment set:html={arrow} /></a>
+        </article>
 
-  <!-- The cost -->
-  <section class="band cost-band">
-    <div class="wrap">
-      <div class="section-head center">
-        <p class="eyebrow">Let’s be honest</p>
-        <h2>What Will It Cost You?</h2>
-        <hr class="rule" />
-      </div>
-      <div class="cost">
-        <p>I know what it costs to stay in the same place, because it cost me. Financially, I couldn’t afford the things I wanted for my children, and I couldn’t leave and go when I wanted to.</p>
-        <p>Maybe it’s costing you financially too. And even if it’s not costing you financially, it’s costing your purpose. How long will you sit on this?</p>
-        <p class="ask">Will it cost you financially, to where you can’t move forward with the plans you have?</p>
-        <p class="ask">Will it cost you spiritually, where you feel stuck in the shame of never doing what God called you to do, and next year you’re still asking, “What am I called to?”</p>
-        <p class="ask">Will it cost you time in this season? Instead of working on something that can actually impact people, you lose time growing in your expertise because you decided to stay hidden.</p>
-        <p>How much are you willing to invest to do the thing God called you to do, and to bring the purpose inside of you into alignment with your assignment?</p>
-        <p class="final">What will it cost you if you never take this step?</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Proof piles -->
-  <section class="band white proof-band" id="testimonies">
-    <div class="wrap">
-      <div class="section-head center">
-        <p class="eyebrow">In their own words</p>
-        <h2>Women Are Getting Results. Are You Ready?</h2>
-        <hr class="rule" />
-      </div>
-      <div class="piles">
-        {piles.map((r, i) => (
-          <div class={`pile p${i + 1}`}>
-            {r.shots.map((src) => <figure class="shot"><img src={`/images/story/${src}.jpg`} alt="A client message sharing her results" loading="lazy" /></figure>)}
-            <span class="pile-word">{r.word}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="band" id="faq">
-    <div class="wrap narrow-wrap">
-      <div class="section-head center">
-        <p class="eyebrow">Before you apply</p>
-        <h2>Frequently Asked Questions</h2>
-        <hr class="rule" />
-      </div>
-      <div class="faq">
-        {faqs.map(([q, a]) => (
-          <div class="qa"><p class="q"><span>Q:</span> {q}</p><p class="a"><span>A:</span> {a}</p></div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Closing -->
-  <section class="band white" id="work-with-me">
-    <div class="wrap">
-      <div class="section-head center">
-        <p class="eyebrow">Ways to work with me</p>
-        <h2>Choose Your Next Step</h2>
-        <hr class="rule" />
-      </div>
-      <div class="offer-pair">
-        <div class="offer-card">
-          <p class="offer-tag">Group cohort · 90 days</p>
-          <h3>90-Day Accelerated Launch Cohort</h3>
-          <p>For new and emerging online Christian coaches ready to build an aligned offer and launch it with organic content. We begin Tuesday, January 12, 2027. Only 12 spots.</p>
-          <a class="btn" href="/accelerated-launch/">See the Cohort <Fragment set:html={arrow} /></a>
-        </div>
-        <div class="offer-card">
-          <p class="offer-tag">One-on-one · Six months</p>
-          <h3>Called to Coach Private Advisory™</h3>
-          <p>For online Christian coaches ready to attract more clients, increase sales and build sustainable income. Six months of one-on-one private coaching and strategic advisory.</p>
-          <a class="btn" href="/discovery-call/">Apply for Private Advisory <Fragment set:html={arrow} /></a>
+        <div class="offer3">
+          <p class="eyebrow">Also with Naomi</p>
+          <h3>Prophetic Shepherding</h3>
+          <p>A 90-day, one-on-one prophetic mentorship.</p>
+          <a class="text-link" href="/prophetic-shepherding/">Explore Prophetic Shepherding <Fragment set:html={arrow} /></a>
         </div>
       </div>
+      <div class="mid-book"><Book /></div>
     </div>
   </section>
 
-  <section class="band closing-band" id="apply">
-    <div class="wrap">
-      <div class="closing">
-        <span class="mono" aria-hidden="true">NR</span>
-        <p class="eyebrow">Apply to work with me</p>
-        <h2>Are You Ready to Take Your Coaching Vision to the Next Level?</h2>
-        <p class="lede">Align yourself with your purpose and identity, and create offers that attract the right audience. Then apply to work with me.</p>
-        <div class="cta-pair"><a class="btn" href="/discovery-call/">Apply to Work With Me <Fragment set:html={arrow} /></a></div>
+  <section class="band white">
+    <div class="wrap meet">
+      <img src="/images/naomi-black-about.jpg" alt="Naomi Shaffer, Christian life coach and consultant, founder of Kingdom Roe." width="941" height="1672" loading="lazy" />
+      <div class="prose">
+        <h2>Meet Naomi: Your Christian Life Coach and Consultant</h2>
+        <hr class="rule" />
+        <p>Naomi Shaffer is the founder of Kingdom Roe Coaching & Consulting, a licensed and ordained prophet and pastor, and a Christian strategist. For years she has helped spiritually gifted women walk in their identity and assignment with both strategy and spiritual depth. Now she also sits privately with established professional women: women who carry authority in every room, and need one room where they don’t have to. As a spiritual life coach and executive coach for women, she brings the business decision and the spiritual one into the same sitting, because in your life, they were never separate.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head center">
+        <h2>Questions Women Ask Before They Begin</h2>
+        <hr class="rule" />
+      </div>
+      <div class="faq2">
+        {faq.map(([q, a]) => <div><h3>{q}</h3><p>{a}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="closing2">
+    <div class="wrap inner">
+      <h2>Not Sure Which Offer Is Yours?</h2>
+      <p class="lead">Jump on a free call with me, and let’s discuss the best offer for you.</p>
+      <p>Twenty minutes, one-on-one. Tell me where you are and what this season is asking of you, and I will place you exactly where you need to start: the monthly consulting, the six-month coaching, or simply a word of direction for the road you’re on.</p>
+      <Book label="Book Your Free 20-Minute Call" light />
     </div>
   </section>
 </Base>
-
-<style>
-  .opening { padding-block: 96px 64px; }
-  .banner { background: #f6f1f4; padding-block: 40px 0; }
-  .banner-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 40px; align-items: center; }
-  .banner-copy { padding-bottom: 56px; }
-  .banner-mockup { display: block; width: 100%; max-width: 1100px; height: auto; margin: 28px auto 0; }
-  .banner .rule { margin-inline: auto; }
-  .banner-sub { font-style: italic; font-size: clamp(20px, 2.2vw, 26px); font-weight: 500; color: var(--pink-deep); margin: 18px 0 0; }
-  .banner-photo { width: 100%; height: auto; display: block; align-self: end; }
-  .opening h1 { font-size: clamp(38px, 6vw, 64px); max-width: 860px; margin-inline: auto; }
-  .opening-cta { justify-content: center; margin-top: 32px; flex-direction: column; }
-  .opening-sub { max-width: 760px; margin: 28px auto 0; font-style: italic; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.5; font-weight: 500; color: var(--ink); }
-
-  .hero { padding-block: 80px 110px; }
-  .results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-  .result { background: var(--pink-faint); border: 1px solid var(--pink-line); border-radius: var(--radius); padding: 28px 24px; display: flex; flex-direction: column; gap: 12px; }
-  .result-tag { align-self: flex-start; background: var(--pink); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; margin: 0; }
-  .result h3 { font-size: 24px; }
-  .result blockquote { margin: 0; font-style: italic; font-size: 15px; line-height: 1.65; color: var(--body); border: 0; padding: 0; flex: 1; }
-  .result blockquote::before, .result blockquote::after { content: none; display: none; }
-  .result-sum { margin: 0; font-size: 15px; line-height: 1.65; flex: 1; }
-  .result-who { margin: 0; font-weight: 700; color: var(--pink-deep); }
-  .results-note { text-align: center; font-size: 13px; color: var(--muted); margin-top: 28px; }
-  .story-cue { font-family: var(--display); font-style: italic; font-size: 24px; color: var(--pink-deep); margin: 0; }
-  .grid-3.where-grid { grid-template-columns: 1fr 1fr; max-width: 900px; margin-inline: auto; }
-  .hero .portrait { max-width: 320px; }
-  .hero .portrait { justify-self: start; }
-  .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; }
-  .hero-copy { display: grid; gap: 20px; }
-  .hero-copy h2 { font-size: clamp(34px, 4.2vw, 46px); }
-  .portrait { position: relative; max-width: 440px; justify-self: end; width: 100%; }
-  .portrait::before { content: ""; position: absolute; inset: 48px -28px -28px 48px; background: var(--tan); border-radius: var(--radius); }
-  .portrait img { position: relative; width: 100%; height: auto; border-radius: var(--radius); }
-
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-  .align-start { align-items: start; }
-  .h-md { font-size: clamp(30px, 3.6vw, 40px); margin-top: 12px; }
-  .stack { display: grid; gap: 18px; min-width: 0; }
-  .big { font-size: 18px; }
-  .belief { padding-block: 80px; }
-  #apply { scroll-margin-top: 80px; }
-  .belief-line { font-family: var(--display); font-style: italic; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.35; color: var(--ink); max-width: 1000px; margin: 0 auto; }
-  .belief .rule { margin: 32px auto 30px; }
-  .offerings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 48px; max-width: 1000px; margin-inline: auto; }
-  .offerings .where-item h3 { font-family: var(--display); font-size: 23px; font-weight: 600; line-height: 1.3; }
-  .offer-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1000px; margin-inline: auto; }
-  .offer-card { background: var(--cream, #faf5f2); border-top: 6px solid var(--pink); border-radius: 16px; padding: 40px 32px; display: grid; gap: 14px; align-content: start; justify-items: start; }
-  .offer-card h3 { font-family: var(--display); font-size: 30px; font-weight: 600; line-height: 1.2; }
-  .offer-tag { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 600; color: var(--pink-deep); }
-  .offer-card .btn { margin-top: 8px; }
-  @media (max-width: 900px) { .offerings { grid-template-columns: 1fr 1fr; } .offer-pair { grid-template-columns: 1fr; } }
-  @media (max-width: 600px) { .offerings { grid-template-columns: 1fr; } .offer-card { padding: 32px 22px; } }
-  .chips.focus-chips { justify-content: center; max-width: 1000px; margin: 20px auto 0; }
-  .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .chips li { background: var(--pink-soft); color: var(--pink-deep); font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; border-radius: 4px; }
-
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 32px; }
-  .where-item { border-top: 1px solid var(--line); padding-top: 22px; display: grid; gap: 8px; }
-  .where-item:nth-child(n+4) { border-top-color: var(--pink-line); }
-  .where-item h3 { font-family: var(--sans); font-size: 16px; font-weight: 700; }
-  .where-grid .where-item h3 { font-family: var(--display); font-size: 25px; font-weight: 600; font-style: italic; line-height: 1.35; }
-  .where-item p { font-size: 15px; }
-
-  .narrow { max-width: 600px; margin-inline: auto; }
-  .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; }
-  .phase { position: relative; }
-  .phase:not(:last-child)::after { content: "→"; position: absolute; right: -38px; top: 10px; font-size: 26px; color: var(--pink); }
-  .phase { border-top: 2px solid var(--pink-line); padding-top: 22px; display: grid; gap: 8px; align-content: start; }
-  .phase .num { font-family: var(--display); font-size: 28px; color: var(--pink); line-height: 1; }
-  .phase h3 { font-family: var(--sans); font-size: 17px; font-weight: 700; }
-  .phase p { font-size: 14px; }
-  .phases-tag { text-align: center; font-family: var(--display); font-size: clamp(24px, 3vw, 30px); font-weight: 600; color: var(--ink); margin-top: 72px; }
-
-  .cohort-card { background: var(--white); border-radius: var(--radius); border-top: 6px solid var(--pink); box-shadow: 0 10px 40px rgba(40, 15, 10, .07); padding: 36px 32px; display: grid; gap: 22px; }
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; margin: 0; padding-block: 20px; border-block: 1px solid var(--line); }
-  .facts dt { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--pink-deep); }
-  .facts dd { margin: 4px 0 0; font-weight: 600; color: var(--ink); }
-  .facts small { font-weight: 400; color: var(--muted); font-size: inherit; }
-  .fine { font-size: 12px; color: var(--muted); }
-
-  .testimonies { max-width: 880px; margin: 0 auto; }
-  .testimony { display: grid; grid-template-columns: 72px 1fr; gap: 32px; padding-block: 44px; border-top: 1px solid var(--line); }
-  .testimony:first-child { border-top-color: var(--pink-line); }
-  .avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--pink-faint); border: 1px solid var(--pink-line); display: grid; place-items: center; font-family: var(--display); font-size: 22px; color: var(--pink-deep); }
-  .testimony h3 { font-family: var(--sans); font-size: 22px; font-weight: 700; }
-  blockquote { margin: 0; padding-left: 34px; position: relative; font-style: italic; font-size: 17px; color: var(--ink); }
-  blockquote::before { content: "”"; position: absolute; left: 0; top: -8px; font-family: var(--display); font-size: 44px; color: var(--pink); font-style: normal; }
-
-  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
-  .checks li { padding-left: 34px; position: relative; }
-  .checks li::before { content: "✓"; position: absolute; left: 4px; color: var(--pink); font-weight: 700; }
-  .checks b { color: var(--ink); }
-
-  .narrow-wrap { max-width: 840px; }
-  .qa { border-top: 1px solid var(--pink-line); padding-block: 24px; }
-  .qa:last-child { border-bottom: 1px solid var(--pink-line); }
-  .qa p { margin: 0; }
-  .qa .q { font-weight: 700; font-size: 18px; color: var(--ink); }
-  .qa .a { margin-top: 10px; }
-  .qa span { color: var(--pink-deep); font-weight: 700; margin-right: 4px; }
-  .faq details { border-top: 1px solid var(--pink-line); padding-block: 22px; }
-  .faq details:last-child { border-bottom: 1px solid var(--line); }
-  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; font-size: 17px; color: var(--ink); }
-  .faq summary::-webkit-details-marker { display: none; }
-  .plus { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--ink); position: relative; }
-  .plus::before, .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); }
-  .plus::after { transform: translate(-50%, -50%) rotate(90deg); }
-  details[open] .plus { border-color: var(--pink); }
-  details[open] .plus::before { background: var(--pink); }
-  details[open] .plus::after { display: none; }
-  .faq details p { margin-top: 16px; max-width: 700px; }
-
-  .closing-band { padding-top: 24px; }
-  .proof-band { padding-bottom: 72px; }
-  .cost { max-width: 760px; margin: 0 auto; display: grid; gap: 20px; font-size: 19px; line-height: 1.75; }
-  .cost p { margin: 0; }
-  .cost .ask { font-family: var(--display); font-style: italic; font-size: clamp(22px, 2.6vw, 27px); line-height: 1.45; color: var(--ink); border-left: 3px solid var(--pink); padding-left: 22px; }
-  .cost .final { margin-top: 14px; text-align: center; font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3.6vw, 38px); line-height: 1.25; color: var(--pink-deep); }
-  .piles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); max-width: 1180px; margin: 0 auto; }
-  .pile { position: relative; height: clamp(300px, 30vw, 380px); width: 100%; max-width: 380px; justify-self: center; }
-  .shot { position: absolute; margin: 0; background: #fff; padding: 6px 6px 8px; border-radius: 4px; box-shadow: 0 12px 30px rgba(40, 15, 10, .22); transition: transform .3s ease; }
-  .shot:hover { transform: rotate(0) scale(1.06) !important; z-index: 9; }
-  .shot::before { content: ''; position: absolute; top: -9px; left: 50%; width: 56px; height: 18px; transform: translateX(-50%) rotate(-4deg); background: rgba(242, 186, 216, .85); z-index: 2; }
-  .shot img { display: block; width: 100%; height: auto; border-radius: 2px; }
-  .p1 .shot:nth-child(1) { left: 0; top: 2%; width: 70%; transform: rotate(-4deg); z-index: 1; }
-  .p1 .shot:nth-child(2) { right: 0; top: 20%; width: 70%; transform: rotate(3deg); z-index: 3; }
-  .p1 .shot:nth-child(3) { left: 4%; top: 58%; width: 68%; transform: rotate(-2deg); z-index: 2; }
-  .p2 .shot:nth-child(1) { left: 0; top: 4%; width: 66%; transform: rotate(-3deg); z-index: 1; }
-  .p2 .shot:nth-child(2) { right: 0; top: 22%; width: 68%; transform: rotate(4deg); z-index: 3; }
-  .p2 .shot:nth-child(3) { left: 4%; top: 64%; width: 68%; transform: rotate(-3deg); z-index: 2; }
-  .p3 .shot:nth-child(1) { left: 0; top: 4%; width: 58%; transform: rotate(-4deg); z-index: 1; }
-  .p3 .shot:nth-child(2) { right: 0; top: 0; width: 40%; transform: rotate(5deg); z-index: 3; }
-  .p3 .shot:nth-child(3) { left: 2%; top: 60%; width: 56%; transform: rotate(2deg); z-index: 2; }
-  .pile-word { position: absolute; bottom: -10px; right: 2%; font-family: 'Caveat', cursive; font-size: clamp(30px, 3vw, 40px); color: var(--pink-deep); transform: rotate(-6deg); z-index: 10; }
-  @media (max-width: 900px) {
-    .piles { grid-template-columns: 1fr; gap: 64px; }
-    .pile { height: 92vw; max-height: 420px; }
-    .pile-word { bottom: -28px; }
-  }
-  .closing { position: relative; overflow: hidden; background: var(--white); border-radius: var(--radius); border-top: 6px solid var(--pink); box-shadow: 0 10px 40px rgba(40, 15, 10, .06); padding: 72px 32px; text-align: center; display: grid; gap: 20px; justify-items: center; }
-  .closing h2 { font-size: clamp(30px, 4vw, 42px); position: relative; }
-  .closing .lede { max-width: 620px; position: relative; }
-  .closing .eyebrow, .closing div { position: relative; }
-  .mono { position: absolute; right: 0; bottom: -40px; font-family: var(--display); font-size: 260px; font-weight: 600; color: var(--pink-faint); line-height: 1; pointer-events: none; }
-
-  @media (max-width: 900px) {
-    .hero-grid, .two-col { grid-template-columns: 1fr; gap: 40px; }
-    .portrait { justify-self: start; width: calc(100% - 28px); max-width: 360px; }
-    .hero .portrait { max-width: 260px; }
-    .hero { padding-top: 56px; }
-    .grid-3 { grid-template-columns: 1fr 1fr; }
-    .results { grid-template-columns: 1fr 1fr; }
-    .phases { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; gap: 56px; }
-    .phase:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -46px; transform: translateX(-50%); }
-      }
-  @media (max-width: 600px) {
-    .opening { padding-block: 64px 40px; }
-    .banner { padding-block: 48px 0; }
-    .banner-grid { grid-template-columns: 1fr; gap: 8px; }
-    .banner-copy { padding-bottom: 0; }
-    .banner-photo { max-width: 300px; margin-inline: auto; }
-    .grid-3, .phases, .grid-3.where-grid, .results { grid-template-columns: 1fr; }
-    .testimony { grid-template-columns: 1fr; gap: 16px; }
-    .mono { font-size: 160px; }
-  }
-  .promise { margin: 4px 0 0; padding: 16px 20px; border-left: 3px solid var(--pink); background: rgba(201, 61, 140, .06); border-radius: 0 12px 12px 0; font-family: var(--display); font-style: italic; font-size: clamp(19px, 2.2vw, 22px); line-height: 1.45; color: var(--ink, inherit); }
-  .promise-label { display: block; font-family: var(--sans); font-style: normal; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 600; color: var(--pink-deep); margin-bottom: 6px; }
-</style>
