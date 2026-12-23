@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { NAV, BOOK_URL, BOOK_LABEL, EMAIL } from '../site';
 import ChallengePopup from '../components/ChallengePopup.astro';
+import StrategyPopup from '../components/StrategyPopup.astro';
 
 interface Props {
   title: string;
@@ -68,6 +69,7 @@ const year = new Date().getFullYear();
     </footer>
 
     <ChallengePopup />
+    <StrategyPopup hide={focused || noindex} />
 
     <script>
       const toggle = document.getElementById('menu-toggle');

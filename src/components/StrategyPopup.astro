@@ -1,0 +1,67 @@
+---
+// Called & Visible™ strategy session pop-up: opens 5 seconds after a visitor arrives, once per visit.
+// The button opens the Calendly booking calendar in a window on the site. Not shown on focused/private pages or the Apply page.
+interface Props { hide?: boolean }
+const { hide = false } = Astro.props;
+const CAL = 'https://calendly.com/kingdomroe/callednvisible?primary_color=d64492';
+const show = !hide && !Astro.url.pathname.startsWith('/apply-to-work-with-me');
+---
+{show && (
+  <dialog class="sp" id="strategy-popup" aria-labelledby="sp-title">
+    <button class="sp-close" type="button" aria-label="Close" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="eyebrow">One-on-one with Naomi</p>
+    <h2 id="sp-title" tabindex="-1" autofocus>Book Your Called &amp; Visible™ Strategy Session</h2>
+    <hr class="rule" />
+    <p class="sp-sub">Identity, Messaging and Content Strategy</p>
+    <p>For coaches and consultants who are just getting started.</p>
+    <div class="sp-actions">
+      <a class="btn sp-btn" href={CAL} target="_blank" rel="noopener" data-cal={CAL}>Book My Strategy Session</a>
+      <button class="sp-later" type="button" data-close>Maybe later</button>
+    </div>
+  </dialog>
+)}
+
+{show && (
+  <script is:inline>
+    (function () {
+      var dlg = document.getElementById('strategy-popup');
+      var KEY = 'kr-strategy-popup-seen';
+      var seen = false;
+      try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+      if (!dlg || seen || typeof dlg.showModal !== 'function') return;
+      function loadCal() {
+        if (document.getElementById('cal-js')) return;
+        var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://assets.calendly.com/assets/external/widget.css'; document.head.appendChild(l);
+        var s = document.createElement('script'); s.id = 'cal-js'; s.async = true; s.src = 'https://assets.calendly.com/assets/external/widget.js'; document.head.appendChild(s);
+      }
+      dlg.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      var btn = dlg.querySelector('[data-cal]');
+      btn.addEventListener('click', function (e) {
+        if (window.Calendly && Calendly.initPopupWidget) { e.preventDefault(); dlg.close(); Calendly.initPopupWidget({ url: btn.getAttribute('data-cal') }); }
+      });
+      setTimeout(function () {
+        loadCal();
+        dlg.showModal();
+        try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      }, 5000);
+    })();
+  </script>
+)}
+
+<style>
+  .sp { width: min(520px, calc(100% - 32px)); border: 0; border-top: 6px solid var(--pink); border-radius: 6px; padding: 48px 36px 36px; background: var(--white); color: var(--body); box-shadow: 0 30px 80px rgba(40, 15, 10, .25); text-align: center; }
+  .sp::backdrop { background: rgba(40, 15, 10, .5); }
+  .sp h2 { font-size: clamp(28px, 4.4vw, 38px); margin-top: 10px; }
+  .sp .rule { margin: 18px auto 0; }
+  .sp h2:focus { outline: none; }
+  .sp-sub { font-family: var(--display); font-style: italic; font-size: 24px; color: var(--pink-deep); margin: 16px 0 6px; }
+  .sp-actions { display: grid; justify-items: center; gap: 14px; margin-top: 26px; }
+  .sp-btn { border-radius: 0; padding: 18px 36px; font-weight: 600; }
+  .sp-later { background: none; border: 0; padding: 0; font: inherit; font-size: 14px; color: var(--muted); cursor: pointer; text-decoration: underline; }
+  .sp-close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; border-radius: 50%; color: var(--muted); cursor: pointer; }
+  .sp-close:hover { background: var(--pink-faint); color: var(--ink); }
+  .sp-close svg { width: 22px; height: 22px; }
+</style>
