@@ -73,11 +73,10 @@ export const ACCELERATED = {
 };
 
 export const NAV = [
-  { label: 'About', href: '/about/' },
-  { label: 'Method', href: '/#method' },
-  { label: '90-Day Cohort', href: '/accelerated-launch/' },
-  { label: 'FAQ', href: '/#faq' },
-  { label: 'Monthly Prayer', href: '/rules-of-engagement/' },
+  { label: 'Home', href: '/' },
+  { label: 'Consulting', href: '/executive-consulting/' },
+  { label: 'Coaching', href: '/executive-coaching/' },
+  { label: 'Prophetic Shepherding', href: '/prophetic-shepherding/' },
 ];
 
 // The one door: every button on the new site opens the Apply to Work With Me page (40-minute application call).
