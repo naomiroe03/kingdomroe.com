@@ -56,6 +56,14 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
   </section>
 
   <div id="portal" hidden>
+    <!-- Top of the page on prayer days: Day, the prayer's name and the date -->
+    <div class="today-day" id="today-day" hidden>
+      <div class="wrap">
+        <p class="td-day" id="td-day"></p>
+        <p class="td-title" id="td-title"></p>
+      </div>
+    </div>
+
     <!-- Notification: shows on a prayer day once that day's replay is added in src/data/roe.ts -->
     <div class="replay-note" id="replay-note" role="status" hidden>
       <div class="wrap">
@@ -654,6 +662,24 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       band.hidden = false;
     }
 
+    // Top of the page: today's prayer day, its name and the date, all day long on prayer days (Central).
+    let todayFor = '';
+    function renderToday(now: number) {
+      const p = ctParts(now);
+      const box = $('today-day');
+      const n = p.d >= 14 && p.d <= 27 ? p.d - 13 : 0;
+      const key = n ? `${p.y}-${p.m}-${n}` : '';
+      if (key === todayFor) return;
+      todayFor = key;
+      if (!n) { box.hidden = true; return; }
+      const md = monthData(p.y, p.m);
+      const info = md && md.days[n - 1];
+      $('td-day').textContent = `Day ${n} of 14 · ${weekday(p.y, p.m, p.d)}, ${MONTH_NAMES[p.m - 1]} ${p.d}, ${p.y}`;
+      $('td-title').textContent = info ? info.title : '';
+      $('td-title').hidden = !info;
+      box.hidden = false;
+    }
+
     function renderReplayNote(now: number) {
       const p = ctParts(now);
       const md = monthData(p.y, p.m);
@@ -695,6 +721,7 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
       const now = Date.now();
       renderNextTimer(now);
       renderWord(now);
+      renderToday(now);
       renderReplayNote(now);
       for (const id of ['sow-note', 'pc-replay', 'song-note']) {
         const n = $(id);
@@ -809,6 +836,10 @@ const portalData = { months: MONTHS, start: SERIES_START, length: SERIES_LENGTH 
   .hero { padding: 64px 0 28px; }
   .hero h1 { font-size: clamp(40px, 6vw, 62px); margin-top: 10px; }
   .hero-sub { margin-top: 12px; color: var(--muted); }
+  .today-day { background: var(--white, #fff); border-bottom: 1px solid #f0d9e3; padding: 22px 0 24px; text-align: center; }
+  .today-day[hidden] { display: none; }
+  .td-day { display: inline-block; background: var(--pink); color: #fff; font-weight: 700; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; padding: 8px 16px; margin: 0; }
+  .td-title { font-family: var(--display); font-size: clamp(24px, 3.4vw, 32px); line-height: 1.25; color: var(--ink); margin: 14px 0 0; }
 
   /* Toolbar */
   .toolbar { padding-bottom: 8px; }
