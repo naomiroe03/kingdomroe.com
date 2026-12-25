@@ -5,6 +5,8 @@ interface Props { hide?: boolean }
 const { hide = false } = Astro.props;
 const CAL = 'https://calendly.com/kingdomroe/callednvisible?primary_color=d64492';
 const show = !hide && !Astro.url.pathname.startsWith('/apply-to-work-with-me');
+// Until 90-Day Accelerated Launch enrollment closes, the cohort pop-up shows instead. After that, the strategy session pop-up comes back on its own.
+const COHORT_UNTIL = '2027-01-11T00:00:00-06:00';
 ---
 {show && (
   <dialog class="sp" id="strategy-popup" aria-labelledby="sp-title">
@@ -24,9 +26,27 @@ const show = !hide && !Astro.url.pathname.startsWith('/apply-to-work-with-me');
 )}
 
 {show && (
-  <script is:inline>
+  <dialog class="sp" id="cohort-popup" aria-labelledby="cp-title">
+    <button class="sp-close" type="button" aria-label="Close" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="eyebrow">Enrollment is open</p>
+    <h2 id="cp-title" tabindex="-1" autofocus>Join My <span style="white-space:nowrap">90-Day</span> Accelerated Launch Cohort</h2>
+    <hr class="rule" />
+    <p>For coaches and consultants who are ready to take their calling into the marketplace and turn what they carry into an offer that sells.</p>
+    <p class="cp-details">Starts January 12, 2027 · Only 12 spots · Enrollment closes January 10</p>
+    <div class="sp-actions">
+      <a class="btn sp-btn" href="/accelerated-launch/">Join the Cohort</a>
+      <button class="sp-later" type="button" data-close>Not yet</button>
+    </div>
+  </dialog>
+)}
+
+{show && (
+  <script is:inline data-until={COHORT_UNTIL}>
     (function () {
-      var dlg = document.getElementById('strategy-popup');
+      var until = Date.parse(document.currentScript.getAttribute('data-until'));
+      var dlg = document.getElementById(Date.now() < until ? 'cohort-popup' : 'strategy-popup');
       var KEY = 'kr-strategy-popup-seen';
       var seen = false;
       try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
@@ -39,11 +59,11 @@ const show = !hide && !Astro.url.pathname.startsWith('/apply-to-work-with-me');
       dlg.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
       dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
       var btn = dlg.querySelector('[data-cal]');
-      btn.addEventListener('click', function (e) {
+      if (btn) btn.addEventListener('click', function (e) {
         if (window.Calendly && Calendly.initPopupWidget) { e.preventDefault(); dlg.close(); Calendly.initPopupWidget({ url: btn.getAttribute('data-cal') }); }
       });
       setTimeout(function () {
-        loadCal();
+        if (btn) loadCal();
         dlg.showModal();
         try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
       }, 5000);
@@ -57,6 +77,7 @@ const show = !hide && !Astro.url.pathname.startsWith('/apply-to-work-with-me');
   .sp h2 { font-size: clamp(28px, 4.4vw, 38px); margin-top: 10px; }
   .sp .rule { margin: 18px auto 0; }
   .sp h2:focus { outline: none; }
+  .cp-details { font-weight: 700; color: var(--pink-deep); font-size: 15px; letter-spacing: .03em; margin-top: 10px; }
   .sp-sub { font-family: var(--display); font-style: italic; font-size: 24px; color: var(--pink-deep); margin: 16px 0 6px; }
   .sp-actions { display: grid; justify-items: center; gap: 14px; margin-top: 26px; }
   .sp-btn { border-radius: 0; padding: 18px 36px; font-weight: 600; }

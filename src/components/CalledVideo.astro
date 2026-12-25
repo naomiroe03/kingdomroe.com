@@ -29,7 +29,7 @@ const poster = id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '/images/naom
 </section>
 <script is:inline>
   document.querySelectorAll('.cvid-frame').forEach(function (f) {
-    var b = f.querySelector('.cvid-play');
+    var b = f.querySelector('.cvid-play'); if (!b) return;
     b.addEventListener('click', function () {
       var id = f.getAttribute('data-id'); if (!id) return;
       var i = document.createElement('iframe');

@@ -9,6 +9,9 @@ import { ACCELERATED as A, EMAIL } from '../site';
 
 const TERMS_VERSION = 'December 8, 2026';
 
+// The short clip for "Watch What Happens..." (a YouTube embed or Google Drive /preview link). Empty hides the video.
+const closingVideo = '';
+
 // Same terms as Visible & Launched™, changed for the 90 days. Edit the wording here.
 const terms = [
   ['The Program', `The ${A.name} (the “Program”), built on The Called Method™, is offered by Naomi Roe LLC, doing business as Kingdom Roe Coaching &amp; Consulting. The Program runs from ${A.begins} to ${A.ends} and includes live group coaching held on Zoom, access to a private Telegram group for conversations and support with Naomi Shaffer, the Called. Now What? Workbook (PDF) and access to the Kingdom Roe digital portal. Dates and times may change, and we will let you know as soon as possible if a session must be rescheduled.`],
@@ -259,25 +262,114 @@ const notFor = [
 
   <NetworkCollage />
 
-  <!-- Ready to join -->
+  <!-- Closing: language for what she carries -->
+  <section class="band" id="language">
+    <div class="wrap narrow-copy">
+      <div class="section-head center">
+        <p class="eyebrow">Watch</p>
+        <h2>Watch What Happens When a Woman Gets Language for What She Carries</h2>
+        <hr class="rule" />
+      </div>
+      {closingVideo && (
+        <div class="close-video"><iframe src={closingVideo} title="When a woman gets language for what she carries" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>
+      )}
+      <p class="close-lead">She didn’t lack the gift. She lacked the words.</p>
+      <p class="big">In one strategy session, I sat with a woman who had a whole framework inside her: years of experience, a real anointing and a process she walked people through. Yet she could not explain it to save her life. Not because it wasn’t real, but because no one had ever drawn it out of her and given it a name.</p>
+      <p class="big">So that’s what we did. I asked, and she talked. I asked her to take me through it step by step. Then I named what she had been carrying all along: her specialty, her money zone and the corporate rooms it belongs in. When it landed, she said, “You just gave me language.”</p>
+      <p class="big">That was not a one-time moment. It is a strategy, and it is the same strategy waiting for you inside the 90-Day Accelerated Launch.</p>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap narrow-copy">
+      <div class="section-head center">
+        <p class="eyebrow">Inside the 90 days</p>
+        <h2>This Is the Work We Do in the 90 Days</h2>
+        <hr class="rule" />
+      </div>
+      <p class="big">You are not buying information. You already have information. Here is what happens when you sit under strategy built for a woman like you:</p>
+      <ul class="checks work-list">
+        <li><strong>Your identity gets named.</strong> You take my full Spiritual Marketplace Identity Assessment, and together we establish who you are in the marketplace: your archetype, your gifts and your money zone. Health, wealth or relationships, the ground where what you carry truly prospers.</li>
+        <li><strong>Your language gets drawn out.</strong> The same way I drew that framework out of her, question by question and step by step, we pull your offer out of you. You stop hiding behind what you do and start saying it so clearly that the right people recognize it.</li>
+        <li><strong>Your offer gets built.</strong> Not a copy of someone else’s program. Yours, priced from your authority and aimed at the client you are called to serve.</li>
+        <li><strong>Your content starts converting.</strong> Amens are beautiful, but amens don’t pay. You learn to answer, through your content, the questions of people who are ready to buy, so “I love this” becomes “How do I join?”</li>
+        <li><strong>You launch with me beside you.</strong> Monthly teaching and labs on Zoom, hands-on coaching and a private group of women building the same way, so you are never figuring it out alone at midnight.</li>
+      </ul>
+      <p class="big">If you’ve been asking yourself, “Is what I carry really business worthy? Will people really buy into this?” hear me: we’re not wondering whether it’s worthy. We’re building what is business worthy. That is the whole point of the 90 days.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap narrow-copy">
+      <div class="section-head center">
+        <p class="eyebrow">In their words</p>
+        <h2>Women Who Sat Where You’re Sitting</h2>
+        <hr class="rule" />
+      </div>
+      <div class="sat">
+        <figure><blockquote>You just gave me language. That is my specialty. You named what I’ve been carrying.</blockquote><figcaption>K.H.</figcaption></figure>
+        <figure><blockquote>Ten new clients booked from her TikTok content before December even started.</blockquote><figcaption>C.</figcaption></figure>
+        <figure><blockquote>From 21 followers to over 2,200, and more than 30 new clients.</blockquote><figcaption>K.G.</figcaption></figure>
+      </div>
+      <p class="fine center">Results vary. Client results aren’t guaranteed. They depend on your effort, consistency and circumstances.</p>
+    </div>
+  </section>
+
+  <section class="band white" id="seat">
+    <div class="wrap narrow-copy center">
+      <div class="section-head center">
+        <p class="eyebrow">Only 12 spots</p>
+        <h2>Your Seat Is Waiting, but There Are Only 12</h2>
+        <hr class="rule" />
+      </div>
+      <p class="big">The 90-Day Accelerated Launch Cohort begins <strong>Tuesday, January 12, 2027, at 6:00 PM Central</strong> and runs a full 90 days: foundation, client attraction and launch. Identity, purpose, build and launch.</p>
+      <p class="big"><strong>{A.price}</strong>, or choose a payment plan. Enrollment closes <strong>{A.enrollmentCloses}</strong>, and when the 12 spots are filled, they’re filled.</p>
+      {A.open ? (
+        <div class="pay-pair">
+          <a class="btn" href="/accelerated-launch/enroll/#pay">Pay in Full: {A.price} <Fragment set:html={arrow} /></a>
+          <a class="btn brown" href="/accelerated-launch/enroll/#pay">Choose a Payment Plan <Fragment set:html={arrow} /></a>
+        </div>
+      ) : (
+        <p class="big"><strong>Enrollment is closed.</strong></p>
+      )}
+    </div>
+  </section>
+
   <section class="band join-band" id="join">
     <div class="wrap">
       <div class="join">
         <p class="eyebrow">Your next step</p>
-        <h2>Ready to Join the 90-Day Accelerated Launch Cohort?</h2>
+        <h2>Ready to Get Started? Answer Three Questions</h2>
         <hr class="rule" />
-        <a class="btn" href="/accelerated-launch/enroll/#pay">Join the Cohort Now <Fragment set:html={arrow} /></a>
-        <div class="talk">
-          <p class="talk-h">Want to talk first?</p>
-          <p>Let’s jump on a complimentary <span class="nw">40-minute</span> discovery call and make sure this is the right step for you to become a profitable online coach.</p>
-          <a class="btn brown" href="https://calendly.com/kingdomroe/new-meeting-1" target="_blank" rel="noopener"><span><span class="nw">Book My Complimentary</span> <span class="nw">40-Minute Discovery Call</span></span> <Fragment set:html={arrow} /></a>
-        </div>
+        <p class="big">Before you book your free call with me, answer these honestly. They’re how I’ll know exactly what you need to get started.</p>
+        <ol class="three-q">
+          <li><strong>What are you called to build?</strong> What is the coaching offer or program you know God has put in you to launch?</li>
+          <li><strong>Where are you stuck right now?</strong> Is it your identity and your language for what you carry, your offer, or getting people to actually buy? Tell me the real thing.</li>
+          <li><strong>Are you ready to do the work?</strong> Ninety days of showing up, building, posting and launching, with coaching, not excuses. Are you ready to invest in yourself and finish what you start?</li>
+        </ol>
+        <p class="big">Then jump on a <strong>free 20-minute call</strong> with me, and we’ll go over what you need to get started.</p>
+        <a class="btn" href="https://calendly.com/kingdomroe/oneononeprophet" target="_blank" rel="noopener">Book My Free 20-Minute Call <Fragment set:html={arrow} /></a>
+        <p class="big close-final">Don’t wait until 2027 to make this decision. Make it now, and we’ll start together at the start of the new year.</p>
+        <p class="close-sig">With love,<br />Prophet Naomi Shaffer<br /><span>Kingdom Roe Coaching &amp; Consulting</span></p>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
+  .close-video { position: relative; aspect-ratio: 16 / 9; background: #000; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+  .close-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .close-lead { font-family: var(--display); font-size: clamp(26px, 3.4vw, 34px); color: var(--pink-deep, #a0306a); text-align: center; }
+  .work-list li { font-size: 18px; }
+  .sat { display: grid; gap: 26px; }
+  .sat figure { margin: 0; display: grid; gap: 8px; }
+  .sat figcaption { padding-left: 34px; font-weight: 700; letter-spacing: .08em; color: var(--pink-deep, #a0306a); }
+  .center { text-align: center; }
+  .pay-pair { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 8px; }
+  .three-q { text-align: left; display: grid; gap: 16px; font-size: 18px; max-width: 720px; margin: 8px auto; padding-left: 24px; }
+  .close-final { font-style: italic; margin-top: 10px; }
+  .close-sig { font-family: var(--display); font-size: 22px; line-height: 1.4; }
+  .close-sig span { font-family: var(--body); font-size: 14px; letter-spacing: .08em; }
   .opening { padding-block: 96px 64px; }
   .opening h1 { font-size: clamp(38px, 6vw, 64px); max-width: 860px; margin-inline: auto; margin-top: 14px; }
   .opening-cta { justify-content: center; margin-top: 32px; }

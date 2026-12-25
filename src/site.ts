@@ -77,6 +77,7 @@ export const NAV = [
   { label: 'Consulting', href: '/executive-consulting/' },
   { label: 'Coaching', href: '/executive-coaching/' },
   { label: 'Prophetic Shepherding', href: '/prophetic-shepherding/' },
+  { label: '90-Day Accelerated Launch', href: '/accelerated-launch/' },
 ];
 
 // The one door: every button on the new site opens the Apply to Work With Me page (40-minute application call).
