@@ -112,3 +112,12 @@ p { margin: 0; }
 .announce p b { font-weight: 600; }
 .announce .btn { padding: 8px 18px; font-size: 13px; min-height: 0; }
 .site-header .nav .btn { border-radius: 0; }
+
+/* Five menu items: keep each on one line, and switch to the menu button sooner */
+.site-header .nav a { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1360px) { .nav { gap: 20px; } .nav a { font-size: 14px; } .nav .btn { padding: 11px 18px; font-size: 14px; } }
+@media (max-width: 1160px) {
+  .menu-toggle { display: grid; }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 72px; background: var(--canvas); flex-direction: column; align-items: flex-start; gap: 18px; padding: 24px max(24px, env(safe-area-inset-left, 0px)) 28px; border-bottom: 1px solid var(--line); }
+  .nav.open { display: flex; }
+}
