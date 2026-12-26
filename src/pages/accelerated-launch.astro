@@ -171,11 +171,12 @@ const notFor = [
       <div class="ebook">
         <picture class="book-cover">
           <source srcset="/images/called-now-what-ebook.webp" type="image/webp" />
-          <img src="/images/called-now-what-ebook.png" width="935" height="1273" loading="lazy" alt="The Called. Now What? eBook by Naomi Shaffer on a tablet: For Christian Coaches Called to the Online Space." />
+          <img src="/images/called-now-what-ebook.png" width="935" height="1273" loading="lazy" alt="The Called. Now What? eBook by Naomi Shaffer on a tablet." />
         </picture>
         <div class="ebook-side">
           <p class="eyebrow">Inside the eBook</p>
-          <h3>Called. Now What?</h3>
+          <h3>CALLED. NOW WHAT?</h3>
+          <p class="ebook-sub"><em>Teaching Christian Women How to Turn Their Spiritual Gifts, Expertise, and Experience Into an Online Coaching Service That Sells.</em></p>
           <p class="ebook-blurb">This book is for Christians who are launching into the online space. It teaches you the foundational things you need to become a successful online coach and create offers people want to buy.</p>
           <ol class="outline">
             {ebook.map(([n, t, sub, items]) => (
@@ -414,6 +415,7 @@ const notFor = [
   .outline ul { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15.5px; }
   .spots { font-weight: 700; color: var(--pink-deep); font-size: 18px; }
   .ebook-blurb { font-size: 19px; }
+  .ebook-sub { font-size: 18px; margin: 6px 0 14px; line-height: 1.45; }
   .details { max-width: 720px; margin: 72px auto 0; background: #fff; border-radius: var(--radius); padding: 40px; display: grid; gap: 12px; text-align: center; justify-items: center; box-shadow: 0 10px 30px rgba(40, 15, 10, .06); }
   .details .btn { margin-top: 12px; }
   .details .fine { margin-top: 8px; }
