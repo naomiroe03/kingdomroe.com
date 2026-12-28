@@ -1,0 +1,107 @@
+---
+// Kingdom Roe Prophetic Ministry: the online ministry hub. In the menu as "Prophetic Ministry".
+import Base from '../layouts/Base.astro';
+import Book from '../components/site2/Book.astro';
+import { ROE } from '../site';
+import '../styles/site2.css';
+---
+<Base
+  title="Kingdom Roe Prophetic Ministry: An Online Prophetic Ministry Hub for Spiritually Gifted Women"
+  description="Kingdom Roe Prophetic Ministry with Prophet Naomi Shaffer: a place for God's daughters to grow in prophetic identity, godly confidence and their assignment."
+>
+  <section class="hero2 has-photo">
+    <div class="wrap hero2-grid">
+      <div class="hero2-text">
+        <p class="eyebrow">Prophetic Ministry · Online Hub</p>
+        <h1>Kingdom Roe Prophetic Ministry</h1>
+        <hr class="rule" />
+        <p class="hero2-sub">An Online Prophetic Ministry Hub for Spiritually Gifted Women</p>
+        <div class="book light">
+          <a class="btn book-btn" href="/prophetic-shepherding/">Explore Prophetic Shepherding</a>
+          <p class="micro">90 days, one-on-one with Prophet Naomi Shaffer</p>
+        </div>
+      </div>
+      <div class="hero2-photo"><img src="/images/naomi-prophetic-ministry.jpg" alt="Prophet Naomi Shaffer, founder of Kingdom Roe Prophetic Ministry." width="941" height="1672" /></div>
+    </div>
+  </section>
+
+  <!-- Nino's video goes here, in its own section, once it is ready. -->
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="prose">
+        <h2>The King’s Daughter Is Glorious Within</h2>
+        <hr class="rule" />
+        <p class="pull" style="font-size:clamp(24px,3vw,32px);margin-top:8px">“The king’s daughter is all glorious within: her clothing is of wrought gold.”</p>
+        <p style="text-align:center;font-style:italic;color:var(--muted)">Psalm 45:13, KJV</p>
+        <p style="text-align:center;font-size:19px"><strong>A place for God’s daughters to grow in prophetic identity, godly confidence and their assignment.</strong></p>
+        <p>You are not crazy because you see the unseen. You are not losing your mind because you hear what others may not hear. Your spiritual experiences deserve wise, biblical guidance and room to grow.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="prose">
+        <h2>My Story</h2>
+        <hr class="rule" />
+        <p>I was born a seer prophet. Like Samuel, I grew up aware of God’s call on my life. My mother was a prophet, and by the time I was three years old, I knew I was one too.</p>
+        <p>My first prophetic awakening came through a dream about my mother passing. The dream wasn’t dark or frightening. It was the Lord gently showing me that I would be without my mother at a young age. Sixteen years later, it came to pass. From that moment on, I understood that there was a call on my life.</p>
+        <p>I was already functioning as a prophet in my church under my father’s leadership, but I still had to discover what God had placed in my hands to do. I was creative and artistic. I could do many things, and I understood how the church could grow. At the same time, I was still growing as a prophetic vessel.</p>
+        <p>That journey taught me to give spiritual growth time. I learned that God is merciful and patient as we learn to steward what He gives us. I learned to listen carefully, to read and reread, and to slow down when my mind was racing ahead. I learned to wait on the Lord, to wait on my calling and my ministry, trusting that He would perfect everything that concerned me.</p>
+        <p class="pull" style="font-size:clamp(24px,3vw,32px);margin-top:8px">“The LORD will perfect that which concerneth me.”</p>
+        <p style="text-align:center;font-style:italic;color:var(--muted)">Psalm 138:8, KJV</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Why This Ministry Exists</h2>
+        <hr class="rule" />
+        <p>I believe many of God’s daughters have been silenced or made to feel that their spiritual sensitivity is something to hide. When women don’t have biblical teaching, wise counsel and patient guidance, they may start looking outside of God for answers about what they’re seeing, hearing and experiencing.</p>
+        <p>My assignment is to bring daughters back into godly confidence: trusting the Lord, setting their affections on things above, and growing into alignment with their identity and assignment.</p>
+        <p>The daughters of Zelophehad remind us that daughters can bring their concerns before leadership and be heard. They spoke up about their inheritance, and the Lord declared that they were right (Numbers 27:1-7).</p>
+        <p>I want to walk hand in hand with women who are ready to walk with God, not rush into a title or position before they understand its weight. I want to help you learn the lifestyle and the way of a prophet, grow in discernment, and steward your calling with wisdom.</p>
+        <p><strong>If you’re a prophetic vessel called to ministry or the marketplace, there is room for you to grow here.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head center">
+        <h2>Take Your Next Step</h2>
+        <hr class="rule" />
+        <p>If you’re ready to grow, choose the support that fits your season.</p>
+      </div>
+      <div class="offers2">
+        <div class="offer3">
+          <h3>Kingdom Daughters Community</h3>
+          <p>Connection and ongoing growth with other spiritually gifted women, inside our community on Skool.</p>
+          <a class="btn book-btn" href={ROE.kingdomDaughters} target="_blank" rel="noopener">Join the Community</a>
+        </div>
+        <div class="offer3">
+          <h3>Prophetic Shepherding</h3>
+          <p>My 90-day, one-on-one mentorship for guided growth in your prophetic journey.</p>
+          <a class="btn book-btn" href="/prophetic-shepherding/">Explore Prophetic Shepherding</a>
+        </div>
+        <div class="offer3">
+          <h3>Work With Me</h3>
+          <p>Apply to work with me, and we’ll talk through your next step together.</p>
+          <Book micro={false} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing2">
+    <div class="wrap inner">
+      <h2>You Don’t Have to Rush.</h2>
+      <p class="lead">You can grow with God, receive wise guidance, and become grounded in who He has called you to be.</p>
+      <a class="btn book-btn" href="/prophetic-shepherding/">Explore Prophetic Shepherding</a>
+      <p class="tagline">Kingdom Roe Prophetic Ministry with Prophet Naomi Shaffer.</p>
+    </div>
+  </section>
+</Base>
