@@ -5,6 +5,8 @@ import Base from '../layouts/Base.astro';
 import { ROE } from '../site';
 import '../styles/site2.css';
 const SHEP = '/prophetic-shepherding/';
+// The 20-minute call link for the closing button.
+const CALL20 = 'https://calendly.com/kingdomroe/new-meeting-1';
 // Spiritual testimonies from students in Naomi's prophetic trainings (audio over the testimonial card, no faces).
 // Never name the student or the program.
 const testimonies = [
@@ -29,7 +31,6 @@ const testimonies = [
         <p class="hero2-sub">An Online Prophetic Ministry Hub for Spiritually Gifted Women</p>
         <div class="two-btns">
           <a class="btn book-btn" href={ROE.kingdomDaughters} target="_blank" rel="noopener">Join the Community</a>
-          <a class="btn book-btn btn-ghost" href={SHEP}>Explore Prophetic Shepherding</a>
         </div>
       </div>
       <div class="hero2-photo"><img src="/images/naomi-prophetic-ministry.jpg" alt="Prophet Naomi Shaffer, founder of Kingdom Roe Prophetic Ministry." width="941" height="1672" /></div>
@@ -46,6 +47,7 @@ const testimonies = [
         <p class="pull" style="font-size:clamp(24px,3vw,32px);margin-top:8px">“The king’s daughter is all glorious within: her clothing is of wrought gold.”</p>
         <p style="text-align:center;font-style:italic;color:var(--muted)">Psalm 45:13, KJV</p>
         <p style="font-size:19px;line-height:1.75">Welcome, daughter. Kingdom Roe Prophetic Ministry is a sacred place where spiritually gifted women grow in their prophetic identity, walk in Godly confidence and step boldly into the assignment God has placed on their lives. If you have ever seen what others could not see, or heard what others could not hear, and quietly wondered whether something was wrong with you, let me assure you that nothing is wrong with you. What you carry is a gift from God, and it deserves far more than confusion or silence. It deserves wise, biblical guidance, a community that understands you, and the room to grow into everything He created you to be.</p>
+        <div class="two-btns" style="justify-content:center;margin-top:28px"><a class="btn book-btn" href={SHEP}>Explore Prophetic Shepherding</a></div>
       </div>
     </div>
   </section>
@@ -97,14 +99,36 @@ const testimonies = [
         <hr class="rule" />
         <p>I believe many of God’s daughters have been silenced, or made to feel that their spiritual sensitivity is something to hide. Without sound biblical teaching, wise counsel and patient guidance, many begin searching outside of God for answers about what they are seeing, hearing and experiencing.</p>
         <p>That is why this ministry exists. My assignment is to lead God’s daughters back into Godly confidence: to trust the Lord, to set their affections on things above, and to grow into full alignment with their identity and their assignment.</p>
-        <p>Scripture gives us a beautiful picture of this in the daughters of Zelophehad. These five sisters brought their concern about their inheritance before Moses and the leaders, and they were heard. The Lord Himself declared that their request was right (Numbers 27:1-7). Their story reminds us that God’s daughters have a voice, and that their voice matters to Him.</p>
-        <p>My desire is to walk hand in hand with women who are ready to walk with God, women who are not rushing toward a title or a position before they understand its weight. Together, we will learn the lifestyle and the way of the prophet, grow in discernment, and steward your calling with wisdom.</p>
-        <p><strong>Whether you are a prophetic vessel called to ministry or to the marketplace, there is room for you to grow here.</strong></p>
       </div>
     </div>
   </section>
 
   <section class="band">
+    <div class="wrap">
+      <div class="section-head center">
+        <h2>Two Ways to Grow With Me</h2>
+        <hr class="rule" />
+      </div>
+      <div class="paths">
+        <div class="path">
+          <p class="path-tag">Community</p>
+          <h3>Kingdom Daughters Community</h3>
+          <p>The Kingdom Daughters Community is our online home on Skool, where spiritually gifted women gather to grow together. Inside, you will find teaching, encouragement and prayer, along with sisters who understand what you carry because they carry it too.</p>
+          <p>It is the place to stay connected, keep learning and grow in your gift at your own pace, all for $17 a month.</p>
+          <a class="btn book-btn" href={ROE.kingdomDaughters} target="_blank" rel="noopener">Join the Community</a>
+        </div>
+        <div class="path">
+          <p class="path-tag">One-on-One</p>
+          <h3>Prophetic Shepherding</h3>
+          <p>Prophetic Shepherding is my 90-day, one-on-one prophetic mentorship for the woman who knows God has given her a prophetic gift and is ready to understand it, grow in it and carry it well.</p>
+          <p>Together, we walk through <em>The Way of the Prophet Workbook</em>, with personal guidance, accountability and covering every step of the way. Your shepherding also includes a full year in the Kingdom Daughters Community.</p>
+          <a class="btn book-btn" href={SHEP}>Explore Prophetic Shepherding</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
     <div class="wrap">
       <div class="section-head center">
         <h2>Testimonies From My Students</h2>
@@ -128,35 +152,12 @@ const testimonies = [
     </div>
   </section>
 
-  <section class="band white">
-    <div class="wrap">
-      <div class="section-head center">
-        <h2>Take Your Next Step</h2>
-        <hr class="rule" />
-        <p>Wherever you are in your journey, there is a place for you to begin. Choose the support that fits your season.</p>
-      </div>
-      <div class="offers2">
-        <div class="offer3">
-          <h3>Kingdom Daughters Community</h3>
-          <p>Find connection, encouragement and ongoing growth among spiritually gifted women, inside our community on Skool.</p>
-          <a class="btn book-btn" href={ROE.kingdomDaughters} target="_blank" rel="noopener">Join the Community</a>
-        </div>
-        <div class="offer3">
-          <h3>Prophetic Shepherding</h3>
-          <p>Receive 90 days of one-on-one mentorship and guided growth in your prophetic journey with Prophet Naomi Shaffer.</p>
-          <a class="btn book-btn" href={SHEP}>Explore Prophetic Shepherding</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="closing2">
     <div class="wrap inner">
-      <h2>You Don’t Have to Rush.</h2>
-      <p class="lead">You can grow with God, receive wise guidance, and become firmly grounded in who He has called you to be.</p>
+      <h2>Not Sure Where to Begin?</h2>
+      <p class="lead">Book a 20-minute call with me. We will talk about where you are in your prophetic journey, and I will help you discern the next step that fits your season.</p>
       <div class="two-btns" style="justify-content:center">
-        <a class="btn book-btn" href={ROE.kingdomDaughters} target="_blank" rel="noopener">Join the Community</a>
-        <a class="btn book-btn btn-ghost" href={SHEP}>Explore Prophetic Shepherding</a>
+        <a class="btn book-btn" href={CALL20} target="_blank" rel="noopener">Book a 20-Minute Call</a>
       </div>
       <p class="tagline">Kingdom Roe Prophetic Ministry with Prophet Naomi Shaffer.</p>
     </div>
@@ -194,6 +195,13 @@ const testimonies = [
     .ms-cluster { height: 70vw; max-height: 420px; }
     .ms-copy p { font-size: 17px; }
   }
+  .paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; max-width: 1080px; margin-inline: auto; }
+  .path { background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--pink); border-radius: 6px; padding: 40px clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 14px; }
+  .path h3 { font-size: clamp(28px, 3vw, 34px); margin: 0; }
+  .path p { margin: 0; font-size: 17px; line-height: 1.7; }
+  .path .path-tag { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--pink-deep); }
+  .path .btn { align-self: flex-start; margin-top: auto; }
+  @media (max-width: 820px) { .paths { grid-template-columns: 1fr; } }
   .tvids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 1080px; margin-inline: auto; }
   .tvid { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--pink); border-radius: 6px; padding: 22px; }
   .tvid video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 6px; background: #f3eef0; display: block; }
