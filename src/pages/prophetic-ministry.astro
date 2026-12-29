@@ -86,6 +86,7 @@ const testimonies = [
         <h2>Testimonies From My Students</h2>
         <hr class="rule" />
         <p>What God has done for students in my prophetic trainings, in their own words.</p>
+        <p class="press-play">Press play to hear their testimonies.</p>
       </div>
       <div class="tvids">
         {testimonies.map((t) => (
@@ -142,6 +143,7 @@ const testimonies = [
   .two-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
   .btn-ghost { background: transparent; border: 1.5px solid currentColor; color: #fff; }
   .btn-ghost:hover { background: rgba(255,255,255,.1); }
+  .press-play { font-weight: 600; color: var(--pink-deep); letter-spacing: .02em; margin-top: 6px; }
   .tvids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 1080px; margin-inline: auto; }
   .tvid { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--pink); border-radius: 6px; padding: 22px; }
   .tvid video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 6px; background: #f3eef0; display: block; }
