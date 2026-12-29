@@ -50,17 +50,42 @@ const testimonies = [
     </div>
   </section>
 
-  <section class="band">
+  <section class="mstory" aria-labelledby="ms-title">
     <div class="wrap">
-      <div class="prose">
-        <h2>My Story</h2>
-        <hr class="rule" />
-        <p>I was born a seer prophet. Much like Samuel, I grew up with an awareness of God’s call on my life. My mother was a prophet, and by the age of three, I knew that I was one too.</p>
-        <p>My first prophetic awakening came through a dream about my mother’s passing. The dream was not dark or frightening. It was the Lord, in His kindness, preparing me for a season when I would be without my mother at a young age. Sixteen years later, that dream came to pass. From that moment forward, I knew without question that there was a call on my life.</p>
-        <p>By then, I was already functioning as a prophet in my church under my father’s leadership. Yet I still had to discover what God had specifically placed in my hands. I was creative and artistic, gifted in many areas, and I could see clearly how the church could grow. At the same time, I was still being formed as a prophetic vessel.</p>
-        <p>That journey taught me that spiritual growth takes time. I learned that God is merciful and patient with us as we learn to steward what He has given. I learned to listen carefully, to read with patience and then read again, and to quiet my mind whenever it raced ahead. Most of all, I learned to wait on the Lord: to wait on my calling, to wait on my ministry, and to trust that He would perfect everything that concerned me.</p>
-        <p class="pull" style="font-size:clamp(24px,3vw,32px);margin-top:8px">“The LORD will perfect that which concerneth me.”</p>
-        <p style="text-align:center;font-style:italic;color:var(--muted)">Psalm 138:8, KJV</p>
+      <div class="ms-head">
+        <p class="ms-kicker">About Me</p>
+        <h2 id="ms-title">My Story</h2>
+      </div>
+
+      <div class="ms-row">
+        <div class="ms-cluster">
+          <figure class="ms-snap"><img src="/images/story/s0105.jpg" alt="Naomi with her daughters at Christmas" loading="lazy" /></figure>
+          <figure class="ms-snap"><img src="/images/story/s0102.jpg" alt="Naomi hugging her daughters at home" loading="lazy" /></figure>
+          <figure class="ms-snap"><img src="/images/story/s0101.jpg" alt="Naomi and her daughters at A Seat at the King’s Table" loading="lazy" /></figure>
+          <span class="ms-word">Legacy</span>
+        </div>
+        <div class="ms-copy">
+          <p>I was born a seer prophet. Much like Samuel, I grew up with an awareness of God’s call on my life. My mother was a prophet, and by the age of three, I knew that I was one too.</p>
+          <p>My first prophetic awakening came through a dream about my mother’s passing. The dream was not dark or frightening. It was the Lord, in His kindness, preparing me for a season when I would be without my mother at a young age. Sixteen years later, that dream came to pass. From that moment forward, I knew without question that there was a call on my life.</p>
+        </div>
+      </div>
+
+      <div class="ms-row flip">
+        <div class="ms-cluster">
+          <figure class="ms-snap"><img src="/images/story/s0097.jpg" alt="A full room of women at A Seat at the King’s Table" loading="lazy" /></figure>
+          <figure class="ms-snap"><img src="/images/story/s0096.jpg" alt="Women celebrating under the balloon arch at A Seat at the King’s Table" loading="lazy" /></figure>
+          <figure class="ms-snap"><img src="/images/story/s0095.jpg" alt="Young women at A Seat at the King’s Table" loading="lazy" /></figure>
+          <span class="ms-word">Calling</span>
+        </div>
+        <div class="ms-copy">
+          <p>By then, I was already functioning as a prophet in my church under my father’s leadership. Yet I still had to discover what God had specifically placed in my hands. I was creative and artistic, gifted in many areas, and I could see clearly how the church could grow. At the same time, I was still being formed as a prophetic vessel.</p>
+          <p>That journey taught me that spiritual growth takes time. I learned that God is merciful and patient with us as we learn to steward what He has given. I learned to listen carefully, to read with patience and then read again, and to quiet my mind whenever it raced ahead. Most of all, I learned to wait on the Lord: to wait on my calling, to wait on my ministry, and to trust that He would perfect everything that concerned me.</p>
+        </div>
+      </div>
+
+      <div class="ms-verse">
+        <p class="ms-quote">“The LORD will perfect that which concerneth me.”</p>
+        <p class="ms-ref">Psalm 138:8, KJV</p>
       </div>
     </div>
   </section>
@@ -143,6 +168,32 @@ const testimonies = [
   .btn-ghost { background: transparent; border: 1.5px solid currentColor; color: #fff; }
   .btn-ghost:hover { background: rgba(255,255,255,.1); }
   .press-play { font-weight: 600; color: var(--pink-deep); letter-spacing: .02em; margin-top: 6px; }
+  .mstory { background: var(--brown); color: #f6ece8; padding: clamp(64px, 9vw, 120px) 0; overflow: hidden; }
+  .ms-head { text-align: center; margin-bottom: clamp(24px, 4vw, 48px); }
+  .ms-kicker { font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #f2bad8; margin: 0 0 8px; }
+  .mstory h2 { font-family: var(--display); color: var(--pink); font-size: clamp(44px, 6vw, 72px); margin: 0; }
+  .ms-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 90px); align-items: center; margin-top: clamp(48px, 7vw, 96px); }
+  .ms-row.flip .ms-cluster { order: 2; }
+  .ms-copy p { font-size: 18px; line-height: 1.75; color: #f1e6e2; margin: 0 0 18px; max-width: 560px; }
+  .ms-cluster { position: relative; height: clamp(320px, 38vw, 460px); max-width: 560px; width: 100%; justify-self: center; }
+  .ms-snap { position: absolute; margin: 0; width: 46%; aspect-ratio: 3 / 4; background: #fff; padding: 8px 8px 10px; border-radius: 4px; box-shadow: 0 14px 34px rgba(0,0,0,.55); transition: transform .3s ease; }
+  .ms-snap img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
+  .ms-snap:hover { transform: rotate(0) scale(1.06) !important; z-index: 9; }
+  .ms-snap::before { content: ''; position: absolute; top: -10px; left: 50%; width: 70px; height: 22px; transform: translateX(-50%) rotate(-4deg); background: rgba(242, 186, 216, .8); z-index: 2; }
+  .ms-snap:nth-child(1) { left: 0; top: 6%; transform: rotate(-6deg); z-index: 1; }
+  .ms-snap:nth-child(2) { left: 27%; top: 0; transform: rotate(3deg); z-index: 3; }
+  .ms-snap:nth-child(3) { right: 0; top: 14%; transform: rotate(8deg); z-index: 2; }
+  .ms-word { position: absolute; bottom: 0; right: 6%; font-family: 'Caveat', cursive; font-size: clamp(34px, 4vw, 48px); color: var(--pink); transform: rotate(-6deg); z-index: 10; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+  .flip .ms-word { right: auto; left: 6%; }
+  .ms-verse { text-align: center; margin-top: clamp(48px, 7vw, 90px); }
+  .ms-quote { font-family: var(--display); font-size: clamp(26px, 3.4vw, 36px); color: #fff; margin: 0 0 8px; }
+  .ms-ref { font-style: italic; color: #f2bad8; margin: 0; }
+  @media (max-width: 820px) {
+    .ms-row { grid-template-columns: 1fr; }
+    .ms-row.flip .ms-cluster { order: 0; }
+    .ms-cluster { height: 70vw; max-height: 420px; }
+    .ms-copy p { font-size: 17px; }
+  }
   .tvids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 1080px; margin-inline: auto; }
   .tvid { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--pink); border-radius: 6px; padding: 22px; }
   .tvid video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 6px; background: #f3eef0; display: block; }
