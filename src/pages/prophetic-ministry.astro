@@ -5,6 +5,16 @@ import Base from '../layouts/Base.astro';
 import { ROE } from '../site';
 import '../styles/site2.css';
 const SHEP = '/prophetic-shepherding/';
+// Spiritual testimonies from students in Naomi's prophetic trainings (audio over the testimonial card, no faces).
+// Never name the student or the program.
+const testimonies = [
+  { v: 'sp01', title: 'She learned to trust what she hears from God', quote: 'It has taught me to trust what I hear... The way that you teach is so practical, but it’s so deep.', note: 'She came wanting clarity and left trusting the voice of God.' },
+  { v: 'sp02', title: 'She received healing in the second week of class', quote: 'I haven’t had the issue at all. I’ve been fully healed.', note: 'After months of back pain, she received her healing in the second week of class.' },
+  { v: 'sp03', title: 'Grief was blocking her from hearing God', quote: 'I have literally been dreaming every night... I wake up in the morning like, Lord, thank you.', note: 'She thought grief had taken her gift. God restored it.' },
+  { v: 'sp04', title: 'His confidence in spiritual things grew', quote: 'It showed me that God’s light is greater than any darkness.', note: 'He gained confidence in spiritual things and learned to trust the process.' },
+  { v: 'sp08', title: 'She got exactly what she needed', quote: 'Here I am, Lord... It’s not about me, it’s You. So I got exactly what I needed.', note: 'She traded “I can’t” for full surrender.' },
+  { v: 'sp09', title: 'The fire for who she is came back', quote: 'The fire for who I am, how I function, has come back.', note: 'After years of being shifted by others, she found her confidence again.' },
+];
 ---
 <Base
   title="Kingdom Roe Prophetic Ministry: An Online Prophetic Ministry Hub for Spiritually Gifted Women"
@@ -73,6 +83,29 @@ const SHEP = '/prophetic-shepherding/';
   <section class="band">
     <div class="wrap">
       <div class="section-head center">
+        <h2>Testimonies From My Students</h2>
+        <hr class="rule" />
+        <p>What God has done for students in my prophetic trainings, in their own words.</p>
+      </div>
+      <div class="tvids">
+        {testimonies.map((t) => (
+          <article class="tvid">
+            <video src={`/videos/testimonials/${t.v}.mp4`} poster={`/videos/testimonials/${t.v}.jpg`} controls playsinline preload="none" width="1080" height="1920" aria-label={t.title}></video>
+            <div class="tvid-text">
+              <h3>{t.title}</h3>
+              <blockquote>“{t.quote}”</blockquote>
+              <p>{t.note}</p>
+              <p class="tvid-who">A student</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="section-head center">
         <h2>Take Your Next Step</h2>
         <hr class="rule" />
         <p>Wherever you are in your journey, there is a place for you to begin. Choose the support that fits your season.</p>
@@ -109,4 +142,13 @@ const SHEP = '/prophetic-shepherding/';
   .two-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
   .btn-ghost { background: transparent; border: 1.5px solid currentColor; color: #fff; }
   .btn-ghost:hover { background: rgba(255,255,255,.1); }
+  .tvids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 1080px; margin-inline: auto; }
+  .tvid { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--pink); border-radius: 6px; padding: 22px; }
+  .tvid video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 6px; background: #f3eef0; display: block; }
+  .tvid h3 { font-size: 24px; margin: 0 0 10px; }
+  .tvid blockquote { margin: 0 0 10px; font-family: var(--display); font-style: italic; font-size: 20px; line-height: 1.4; color: var(--ink); }
+  .tvid p { margin: 0 0 8px; font-size: 15px; line-height: 1.6; }
+  .tvid .tvid-who { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--pink-deep); margin: 0; }
+  @media (max-width: 900px) { .tvids { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .tvid { grid-template-columns: 130px 1fr; gap: 16px; padding: 16px; } .tvid h3 { font-size: 20px; } .tvid blockquote { font-size: 17px; } }
 </style>
