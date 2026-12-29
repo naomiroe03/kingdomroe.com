@@ -4,7 +4,8 @@
 interface Props { hide?: boolean }
 const { hide = false } = Astro.props;
 const CAL = 'https://calendly.com/kingdomroe/callednvisible?primary_color=d64492';
-const show = !hide && !Astro.url.pathname.startsWith('/apply-to-work-with-me');
+// No pop-up on the Apply page or the Prophetic Ministry page.
+const show = !hide && !Astro.url.pathname.startsWith('/apply-to-work-with-me') && !Astro.url.pathname.startsWith('/prophetic-ministry');
 // Until 90-Day Accelerated Launch enrollment closes, the cohort pop-up shows instead. After that, the strategy session pop-up comes back on its own.
 const COHORT_UNTIL = '2027-01-11T00:00:00-06:00';
 ---
