@@ -76,6 +76,7 @@ export const NAV = [
   { label: 'Home', href: '/' },
   { label: 'Consulting', href: '/executive-consulting/' },
   { label: 'Coaching', href: '/executive-coaching/' },
+  { label: 'Prophetic Ministry', href: '/prophetic-ministry/' },
   { label: 'Prophetic Shepherding', href: '/prophetic-shepherding/' },
   { label: '90-Day Accelerated Launch', href: '/accelerated-launch/' },
 ];

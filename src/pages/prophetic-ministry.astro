@@ -1,0 +1,156 @@
+---
+// Kingdom Roe Prophetic Ministry: the online ministry hub. In the menu as "Prophetic Ministry".
+// Only two buttons on this page: Join the Community (Skool) and Explore Prophetic Shepherding.
+import Base from '../layouts/Base.astro';
+import { ROE } from '../site';
+import '../styles/site2.css';
+const SHEP = '/prophetic-shepherding/';
+// Spiritual testimonies from students in Naomi's prophetic trainings (audio over the testimonial card, no faces).
+// Never name the student or the program.
+const testimonies = [
+  { v: 'sp01', title: 'She learned to trust what she hears from God', quote: 'It has taught me to trust what I hear... The way that you teach is so practical, but it’s so deep.', note: 'She came wanting clarity and left trusting the voice of God.' },
+  { v: 'sp02', title: 'She received healing in the second week of class', quote: 'I haven’t had the issue at all. I’ve been fully healed.', note: 'After months of back pain, she received her healing in the second week of class.' },
+  { v: 'sp03', title: 'Grief was blocking her from hearing God', quote: 'I have literally been dreaming every night... I wake up in the morning like, Lord, thank you.', note: 'She thought grief had taken her gift. God restored it.' },
+  { v: 'sp04', title: 'His confidence in spiritual things grew', quote: 'It showed me that God’s light is greater than any darkness.', note: 'He gained confidence in spiritual things and learned to trust the process.' },
+  { v: 'sp08', title: 'She got exactly what she needed', quote: 'Here I am, Lord... It’s not about me, it’s You. So I got exactly what I needed.', note: 'She traded “I can’t” for full surrender.' },
+  { v: 'sp09', title: 'The fire for who she is came back', quote: 'The fire for who I am, how I function, has come back.', note: 'After years of being shifted by others, she found her confidence again.' },
+];
+---
+<Base
+  title="Kingdom Roe Prophetic Ministry: An Online Prophetic Ministry Hub for Spiritually Gifted Women"
+  description="Kingdom Roe Prophetic Ministry with Prophet Naomi Shaffer: a sacred place for God's daughters to grow in prophetic identity, Godly confidence and their God-given assignment."
+>
+  <section class="hero2 has-photo">
+    <div class="wrap hero2-grid">
+      <div class="hero2-text">
+        <p class="eyebrow">Prophetic Ministry · Online Hub</p>
+        <h1>Kingdom Roe Prophetic Ministry</h1>
+        <hr class="rule" />
+        <p class="hero2-sub">An Online Prophetic Ministry Hub for Spiritually Gifted Women</p>
+        <div class="two-btns">
+          <a class="btn book-btn" href={ROE.kingdomDaughters} target="_blank" rel="noopener">Join the Community</a>
+          <a class="btn book-btn btn-ghost" href={SHEP}>Explore Prophetic Shepherding</a>
+        </div>
+      </div>
+      <div class="hero2-photo"><img src="/images/naomi-prophetic-ministry.jpg" alt="Prophet Naomi Shaffer, founder of Kingdom Roe Prophetic Ministry." width="941" height="1672" /></div>
+    </div>
+  </section>
+
+  <!-- Nino's video goes here, in its own section, once it is ready. -->
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="prose">
+        <h2>The King’s Daughter Is Glorious Within</h2>
+        <hr class="rule" />
+        <p class="pull" style="font-size:clamp(24px,3vw,32px);margin-top:8px">“The king’s daughter is all glorious within: her clothing is of wrought gold.”</p>
+        <p style="text-align:center;font-style:italic;color:var(--muted)">Psalm 45:13, KJV</p>
+        <p style="text-align:center;font-size:19px"><strong>A sacred place for God’s daughters to grow in prophetic identity, Godly confidence and their God-given assignment.</strong></p>
+        <p>If you see what others cannot see, you are not crazy. If you hear what others may not hear, you are not losing your mind. What you carry is real, and your spiritual experiences deserve wise, biblical guidance and the room to grow.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="prose">
+        <h2>My Story</h2>
+        <hr class="rule" />
+        <p>I was born a seer prophet. Much like Samuel, I grew up with an awareness of God’s call on my life. My mother was a prophet, and by the age of three, I knew that I was one too.</p>
+        <p>My first prophetic awakening came through a dream about my mother’s passing. The dream was not dark or frightening. It was the Lord, in His kindness, preparing me for a season when I would be without my mother at a young age. Sixteen years later, that dream came to pass. From that moment forward, I knew without question that there was a call on my life.</p>
+        <p>By then, I was already functioning as a prophet in my church under my father’s leadership. Yet I still had to discover what God had specifically placed in my hands. I was creative and artistic, gifted in many areas, and I could see clearly how the church could grow. At the same time, I was still being formed as a prophetic vessel.</p>
+        <p>That journey taught me that spiritual growth takes time. I learned that God is merciful and patient with us as we learn to steward what He has given. I learned to listen carefully, to read with patience and then read again, and to quiet my mind whenever it raced ahead. Most of all, I learned to wait on the Lord: to wait on my calling, to wait on my ministry, and to trust that He would perfect everything that concerned me.</p>
+        <p class="pull" style="font-size:clamp(24px,3vw,32px);margin-top:8px">“The LORD will perfect that which concerneth me.”</p>
+        <p style="text-align:center;font-style:italic;color:var(--muted)">Psalm 138:8, KJV</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Why This Ministry Exists</h2>
+        <hr class="rule" />
+        <p>I believe many of God’s daughters have been silenced, or made to feel that their spiritual sensitivity is something to hide. Without sound biblical teaching, wise counsel and patient guidance, many begin searching outside of God for answers about what they are seeing, hearing and experiencing.</p>
+        <p>That is why this ministry exists. My assignment is to lead God’s daughters back into Godly confidence: to trust the Lord, to set their affections on things above, and to grow into full alignment with their identity and their assignment.</p>
+        <p>Scripture gives us a beautiful picture of this in the daughters of Zelophehad. These five sisters brought their concern about their inheritance before Moses and the leaders, and they were heard. The Lord Himself declared that their request was right (Numbers 27:1-7). Their story reminds us that God’s daughters have a voice, and that their voice matters to Him.</p>
+        <p>My desire is to walk hand in hand with women who are ready to walk with God, women who are not rushing toward a title or a position before they understand its weight. Together, we will learn the lifestyle and the way of the prophet, grow in discernment, and steward your calling with wisdom.</p>
+        <p><strong>Whether you are a prophetic vessel called to ministry or to the marketplace, there is room for you to grow here.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head center">
+        <h2>Testimonies From My Students</h2>
+        <hr class="rule" />
+        <p>What God has done for students in my prophetic trainings, in their own words.</p>
+        <p class="press-play">Press play to hear their testimonies.</p>
+      </div>
+      <div class="tvids">
+        {testimonies.map((t) => (
+          <article class="tvid">
+            <video src={`/videos/testimonials/${t.v}.mp4`} poster={`/videos/testimonials/${t.v}.jpg`} controls playsinline preload="none" width="1080" height="1920" aria-label={t.title}></video>
+            <div class="tvid-text">
+              <h3>{t.title}</h3>
+              <blockquote>“{t.quote}”</blockquote>
+              <p>{t.note}</p>
+              <p class="tvid-who">A student</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="section-head center">
+        <h2>Take Your Next Step</h2>
+        <hr class="rule" />
+        <p>Wherever you are in your journey, there is a place for you to begin. Choose the support that fits your season.</p>
+      </div>
+      <div class="offers2">
+        <div class="offer3">
+          <h3>Kingdom Daughters Community</h3>
+          <p>Find connection, encouragement and ongoing growth among spiritually gifted women, inside our community on Skool.</p>
+          <a class="btn book-btn" href={ROE.kingdomDaughters} target="_blank" rel="noopener">Join the Community</a>
+        </div>
+        <div class="offer3">
+          <h3>Prophetic Shepherding</h3>
+          <p>Receive 90 days of one-on-one mentorship and guided growth in your prophetic journey with Prophet Naomi Shaffer.</p>
+          <a class="btn book-btn" href={SHEP}>Explore Prophetic Shepherding</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing2">
+    <div class="wrap inner">
+      <h2>You Don’t Have to Rush.</h2>
+      <p class="lead">You can grow with God, receive wise guidance, and become firmly grounded in who He has called you to be.</p>
+      <div class="two-btns" style="justify-content:center">
+        <a class="btn book-btn" href={ROE.kingdomDaughters} target="_blank" rel="noopener">Join the Community</a>
+        <a class="btn book-btn btn-ghost" href={SHEP}>Explore Prophetic Shepherding</a>
+      </div>
+      <p class="tagline">Kingdom Roe Prophetic Ministry with Prophet Naomi Shaffer.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .two-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+  .btn-ghost { background: transparent; border: 1.5px solid currentColor; color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,.1); }
+  .press-play { font-weight: 600; color: var(--pink-deep); letter-spacing: .02em; margin-top: 6px; }
+  .tvids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 1080px; margin-inline: auto; }
+  .tvid { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--pink); border-radius: 6px; padding: 22px; }
+  .tvid video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 6px; background: #f3eef0; display: block; }
+  .tvid h3 { font-size: 24px; margin: 0 0 10px; }
+  .tvid blockquote { margin: 0 0 10px; font-family: var(--display); font-style: italic; font-size: 20px; line-height: 1.4; color: var(--ink); }
+  .tvid p { margin: 0 0 8px; font-size: 15px; line-height: 1.6; }
+  .tvid .tvid-who { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--pink-deep); margin: 0; }
+  @media (max-width: 900px) { .tvids { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .tvid { grid-template-columns: 130px 1fr; gap: 16px; padding: 16px; } .tvid h3 { font-size: 20px; } .tvid blockquote { font-size: 17px; } }
+</style>
