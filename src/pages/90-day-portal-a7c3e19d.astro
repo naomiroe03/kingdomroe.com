@@ -2,7 +2,7 @@
 // Members' portal for the 90-Day Accelerated Launch Cohort.
 // Private: the website only shows this page to members who paid AND signed their client agreement
 // (see worker/al.js). Everyone else sees the sign-in page.
-// The schedule, links and worksheets live in src/accelerated.ts. Each month unlocks on its date.
+// The schedule and links live in src/accelerated.ts. Each month unlocks on its date.
 import Base from '../layouts/Base.astro';
 import { ACCELERATED as A, EMAIL } from '../site';
 import { LINKS, MODULES } from '../accelerated';
@@ -27,16 +27,14 @@ const startHere = [
   'Watch the welcome and instructions video at the top of this page.',
   'Save this page to your home screen or bookmarks so you can find it anytime.',
   'Join our private Telegram group and introduce yourself.',
-  'Open your Called. Now What? eBook and make your own copy to type in.',
-  'Open Your Class and Homework Schedule in the eBook and Worksheets tab. It has every class date and your homework for each week. Make your own copy, or download it (File, then Download).',
+  'Open your CALLED. NOW WHAT? Workbook in the Your Workbook tab and make your own copy to type in. Everything you need for all 90 days is inside, including your 90-Day Cohort Schedule.',
   'Mark Tuesday, January 12, 2027, at 6:00 PM Central on your calendar for our kickoff on Zoom.',
 ];
 
 // Replays: add { title: '...', date: '...', href: 'https://...' } as each class is recorded.
 const replays: { title: string; date: string; href: string }[] = [];
 const pdfs = [
-  { label: 'Your Class and Homework Schedule: every class date and your weekly homework (click to make your own copy, or use File, then Download)', href: LINKS.schedule },
-  { label: 'Called. Now What? fillable eBook (Google Doc)', href: LINKS.ebook },
+  { label: 'CALLED. NOW WHAT? The Workbook (click to make your own copy to type in)', href: LINKS.ebook },
   { label: 'Coaching Revenue Potential Calculator', href: '/revenue-calculator-c41b7e2a/' },
 ];
 
@@ -44,7 +42,7 @@ const tabs: [string, string, string?][] = [
   ['start', 'Start Here'],
   ...MODULES.map((m) => [`m${m.n}`, `${m.phase}: ${m.title}`, m.unlocks] as [string, string, string]),
   ['replays', 'Replays'],
-  ['pdfs', 'eBook and Worksheets'],
+  ['pdfs', 'Your Workbook'],
   ['ask', 'Ask Naomi'],
 ];
 ---
@@ -121,8 +119,7 @@ const tabs: [string, string, string?][] = [
             </div>
             {m.resources.length > 0 && (
               <>
-                <h3>Your worksheets and tools</h3>
-                <p class="ws-tip">These are the worksheets from your eBook as Google Docs. Click one and Google will make you your own copy to type in.</p>
+                <h3>Your tools</h3>
                 <ul class="list">
                   {m.resources.map((d) => <li>{d.href ? <a class="text-link" href={d.href} target="_blank" rel="noopener">{d.label}</a> : <span>{d.label}</span>}{!d.href && <span class="soon-tag">{d.note ?? 'Coming soon'}</span>}</li>)}
                 </ul>
@@ -141,8 +138,8 @@ const tabs: [string, string, string?][] = [
       </div>
 
       <div class="panel" role="tabpanel" id="panel-pdfs" aria-labelledby="tab-pdfs" hidden>
-        <h2>eBook and Worksheets</h2>
-        <p>Your eBook has every worksheet inside. If you’d rather type your answers, each month gives you the same worksheets as Google Docs when that month opens. Click a worksheet and Google will make you your own copy.</p>
+        <h2>Your Workbook</h2>
+        <p>Your CALLED. NOW WHAT? Workbook is the full book, all four phases in one place. Click it and Google will make you your own copy. Type in the boxes and click the checkboxes as you go. Each month, work through the phase for that month.</p>
         <ul class="list">
           {pdfs.map((d) => <li>{d.href ? <a class="text-link" href={d.href} target="_blank" rel="noopener">{d.label}</a> : <span>{d.label}</span>}{!d.href && <span class="soon-tag">Coming soon</span>}</li>)}
         </ul>
