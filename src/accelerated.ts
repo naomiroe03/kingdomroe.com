@@ -16,26 +16,10 @@ export const LINKS = {
   zoom: '',
   telegram: '',
   welcomeVideo: '', // YouTube, Vimeo or Loom link for the welcome and instructions video
-  ebook: 'https://docs.google.com/document/d/1q2p6e7J6QB5MJL4d2Aafg8OWnNiJAVtdn-9tG5JGOv8/copy', // Called. Now What? fillable eBook with the workbook at the back (Google Doc, makes her own copy)
-  schedule: 'https://docs.google.com/document/d/1ZKHzv_JpsC7jH57GZZ7FoZfreLIPnAmTnV2NS3cxHkE/copy', // Your Class and Homework Schedule (Google Doc, makes her own copy)
+  ebook: 'https://docs.google.com/document/d/1wC9mrQRzQw5j8XB9hLimPy3PtW4p79-g7Tj9WcXQqDY/copy', // CALLED. NOW WHAT? The Workbook: the full book with every phase, write-in boxes and checkboxes (Google Doc, makes her own copy)
   assessment: '', // Spiritual Marketplace Identity Assessment
 };
 
-// The Called. Now What? worksheets as Google Docs. The /copy link gives each member her own copy to type in.
-// They live in Naomi's Drive folder "90-Day Cohort Worksheets (Called. Now What?)".
-const doc = (id: string) => `https://docs.google.com/document/d/${id}/copy`;
-export const WORKSHEETS = {
-  identity: { label: 'Workbook Section 1: Your Spiritual and Marketplace Identity (Chapter 1)', href: doc('1G96NdqKaPdM0ZimeSn7oSeBKc9Y4jSAoFpCrM2S4gM0') },
-  mindset: { label: 'Workbook Section 2: Prayer, Consecration and the Mindset Reset (Chapter 2)', href: doc('17_wiD61Cah0a-Xo983VuDPg1paZ5jm0SZMl7VPXkLsY') },
-  purpose: { label: 'Workbook Section 3: Purpose Birthing (Chapter 3)', href: doc('1HYRUkqKKzVJhwWFmB5UqVvaD9tm6U8ePJLOtFhwwgFQ') },
-  infrastructure: { label: 'Workbook Section 8: Establishing and Protecting Your Business (Chapter 8)', href: doc('1SleEh15gj9bxFqfd9or7k2JlvTOngNENAsRDHnSt5zU') },
-  rhythm: { label: 'Workbook Section 4: Goals, Value Pricing and Your Operating Rhythm (Chapter 4)', href: doc('1V08FU2zIfKnpNem_g601nwbq8NuneZlk6duNv671D3Q') },
-  program: { label: 'Workbook Section 5: Your Signature Coaching Program (Chapter 5)', href: doc('13ZNDWfAPu_kIuMAqU2G59Pnd9v03N4WgU3LDKkhUsKM') },
-  content: { label: 'Workbook Section 6: Amen to Opt-In™ (Chapter 6)', href: doc('1_YcY1dLdTDEYVxAZehbrQODH4BuQMD_vsFJkGrbKYNE') },
-  launch: { label: 'Workbook Section 7: Launching Your Offer (Chapter 7)', href: doc('19790UqpV0BJN2Nhn82Ge2-MdmNjrcXxBU8W0hJv1EyY') },
-  review: { label: 'Bonus: Implementation Review and Accountability Tracker', href: doc('1z0AH0L4kU78TLQ94j-mfpfE9cse2k97w_KFD5cxyo_c') },
-};
-const W = WORKSHEETS;
 
 export const TERMS_VERSION = 'December 17, 2026';
 
@@ -100,61 +84,58 @@ const six = (d: string) => `${d}T18:00:00-06:00`;
 
 export const MODULES: Module[] = [
   {
-    n: 1, phase: 'Month 1', title: 'Foundation',
+    n: 1, phase: 'Month 1', title: 'Discovery and Purpose Birthing',
     unlocks: '2027-01-12T00:00:00-06:00', unlocksLabel: 'Tuesday, January 12, 2027',
-    intro: 'Before you build anything, you need to know who God made you to be, what He placed in your hands and who He sent you to serve. This month covers Chapters 1 to 3 and Workbook Sections 1 to 3.',
+    intro: 'Before you build anything, you need to know who God created you to be and who He sent you to serve. This month covers Phase 1: Discovery and Phase 2: Purpose Birthing in your workbook.',
     sessions: [
-      { title: 'Welcome and Teaching: Your Spiritual and Marketplace Identity (Chapters 1 and 2)', date: 'Tuesday, January 12, 2027, at 6:00 PM Central', start: six('2027-01-12') },
-      { title: 'Lab: Purpose Birthing and Your Niche (Chapter 3)', date: 'Tuesday, January 19, 2027, at 6:00 PM Central', start: six('2027-01-19') },
+      { title: 'Welcome and Teaching: Discovery, Who God Created You to Be (Phase 1)', date: 'Tuesday, January 12, 2027, at 6:00 PM Central', start: six('2027-01-12') },
+      { title: 'Lab: Purpose Birthing, Five Layers Deep and Your Niche (Phase 2)', date: 'Tuesday, January 19, 2027, at 6:00 PM Central', start: six('2027-01-19') },
     ],
     fpa: [
-      { week: 'Week of January 12', actions: ['Attend the welcome and teaching on Zoom', 'Join the Telegram group and introduce yourself', 'Take your Spiritual Marketplace Identity Assessment with me in class', 'Read Chapter 1 and complete Workbook Section 1: Your Spiritual and Marketplace Identity', 'Read Chapter 2 and start Workbook Section 2: Prayer, Consecration and the Mindset Reset', 'Start your 7-Day Mindset Reset and the 21-Day Prayer Guide'] },
-      { week: 'Week of January 19', actions: ['Come to the lab', 'Read Chapter 3 and work through Workbook Section 3: Purpose Birthing', 'Write your purpose story and your “I help...” statement'] },
-      { week: 'Week of January 26', actions: ['Finish Workbook Section 2 and keep praying through the 21-Day Prayer Guide', 'Finish Workbook Section 3: choose your marketplace territory from the 3 money zones, then complete the Five Layers Deep Questionnaire, the Show Me Test and the Aligned Niche Formula'] },
-      { week: 'Week of February 2', actions: ['Share your purpose statement in the Telegram group', 'Review Workbook Sections 1 to 3 and come ready for Month 2'] },
+      { week: 'Week of January 12', actions: ['Attend the welcome and teaching on Zoom', 'Join the Telegram group and introduce yourself', 'Take your Spiritual Marketplace Identity Assessment with me in class', 'Phase 1: read Everything Is Birthed From Your Identity and choose how you naturally serve: coach, mentor, consultant or advisor', 'Write your assessment results for all 4 core areas'] },
+      { week: 'Week of January 19', actions: ['Come to the lab', 'Phase 1: write your prayer of consecration and start the 7-Day Mindset Reset and the 21-Day Prayer Guide', 'Phase 2: answer the Purpose Birthing Questions'] },
+      { week: 'Week of January 26', actions: ['Phase 2: write your “I help” statement and take it five layers deep', 'Make sure your result passes the Show Me Test', 'Keep praying through the 21-Day Prayer Guide'] },
+      { week: 'Week of February 2', actions: ['Phase 2: write your niche statement five times and choose your final one', 'Share your niche statement in the Telegram group', 'Finish your Phase 1 and Phase 2 checklists and come ready for Month 2'] },
     ],
-    walk: 'Your identity, your purpose story, your niche and your “I help...” statement.',
+    walk: 'Your assessment results, your Purpose Birthing answers, your five layers and your niche statement.',
     resources: [
-      W.identity,
-      W.mindset,
-      W.purpose,
       { label: 'Your Spiritual Marketplace Identity Assessment', href: LINKS.assessment, note: 'We take it together in class' },
     ],
   },
   {
-    n: 2, phase: 'Month 2', title: 'Client Attraction',
+    n: 2, phase: 'Month 2', title: 'Build',
     unlocks: '2027-02-09T00:00:00-06:00', unlocksLabel: 'Tuesday, February 9, 2027',
-    intro: 'Now we build the offer God gave you, set up your business and create the content that leads the right people to it. This month covers Chapters 4, 5, 8 and 6 and Workbook Sections 4, 5, 8 and 6.',
+    intro: 'Now we build the offer God gave you. You will study your ideal client, test your niche in the money zones and build an offer with clear weekly steps. This month covers Phase 3: Build in your workbook.',
     sessions: [
-      { title: 'Teaching: Build Your Aligned Offer (Chapters 4 and 5)', date: 'Tuesday, February 9, 2027, at 6:00 PM Central', start: six('2027-02-09') },
-      { title: 'Lab: Your Offer and Your Content Pillars (Chapter 6)', date: 'Tuesday, February 16, 2027, at 6:00 PM Central', start: six('2027-02-16') },
+      { title: 'Teaching: Market Research, Your Ideal Client and the Money Zones (Phase 3, Parts 1 to 3)', date: 'Tuesday, February 9, 2027, at 6:00 PM Central', start: six('2027-02-09') },
+      { title: 'Lab: Build, Name and Price Your Offer (Phase 3, Parts 4 to 7)', date: 'Tuesday, February 16, 2027, at 6:00 PM Central', start: six('2027-02-16') },
     ],
     fpa: [
-      { week: 'Week of February 9', actions: ['Attend the teaching on Zoom', 'Read Chapter 4 and complete Workbook Section 4: Goals, Value Pricing and Your Operating Rhythm', { text: 'Set your revenue goal with the Coaching Revenue Potential Calculator', href: '/revenue-calculator-c41b7e2a/' }, 'Read Chapter 5 and complete Workbook Section 5: outline your signature coaching program, its steps and goals, and set your price'] },
-      { week: 'Week of February 16', actions: ['Come to the lab', 'Read Chapter 6 and start Workbook Section 6: Amen to Opt-In™', 'Create your 3 content pillars and learn my Amen to Opt-In™ content strategy'] },
-      { week: 'Week of February 23', actions: ['Read Chapter 8 and complete Workbook Section 8: Establishing and Protecting Your Business', 'Set up your business basics: your digital tools, LLC, business bank account, client agreement and policies'] },
-      { week: 'Week of March 2', actions: ['Finish Workbook Section 6', 'Post consistently using your content pillars', 'Create your free gift'] },
+      { week: 'Week of February 9', actions: ['Attend the teaching on Zoom', 'Part 1: research your client in at least one of the three ways', 'Fill in as much of your ideal client profile as you can'] },
+      { week: 'Week of February 16', actions: ['Come to the lab', 'Part 1: write your niche and your messaging sentence', 'Parts 2 and 3: choose your money zone and test your niche'] },
+      { week: 'Week of February 23', actions: ['Part 4: fill in the Offer Builder: Point A, Point B and your weekly mini goals', 'Part 5: check that your offer lines up'] },
+      { week: 'Week of March 2', actions: ['Part 6: write your promise, name your offer and price it by value', 'Part 7: put your offer on one page and share it in the Telegram group', 'Finish your Phase 3 checklist and come ready for Month 3'] },
     ],
-    walk: 'Your offer, your price, your business basics and your content plan.',
-    resources: [W.rhythm, { label: 'Coaching Revenue Potential Calculator', href: '/revenue-calculator-c41b7e2a/' }, W.program, W.infrastructure, W.content],
+    walk: 'Your ideal client profile, your messaging, your tested niche and your offer on one page.',
+    resources: [],
   },
   {
     n: 3, phase: 'Month 3', title: 'Launch',
     unlocks: '2027-03-09T00:00:00-06:00', unlocksLabel: 'Tuesday, March 9, 2027',
-    intro: 'It’s time to launch with my 4 P’s Launch Strategy: Pray, Plan, Post and Prosper. This month covers Chapter 7, Workbook Section 7 and the tools in Chapter 8.',
+    intro: 'It’s time to launch in 21 days. Days 1 to 13 are the Amen Days, where you build attraction. Days 14 to 21 are your launch with my 4 P’s Launch Strategy: Pray, Plan, Post and Prosper. This month covers Phase 4: Launch in your workbook.',
     sessions: [
-      { title: 'Teaching: The 4 P’s Launch Strategy (Chapter 7)', date: 'Tuesday, March 9, 2027, at 6:00 PM Central', start: six('2027-03-09') },
-      { title: 'Lab: Your Sales Page, Checkout and Launch Content (Chapters 7 and 8)', date: 'Tuesday, March 16, 2027, at 6:00 PM Central', start: six('2027-03-16') },
+      { title: 'Teaching: The Amen Days, Your Free Gift and Your Content (Phase 4, Days 1 to 13)', date: 'Tuesday, March 9, 2027, at 6:00 PM Central', start: six('2027-03-09') },
+      { title: 'Lab: The 4 P’s Launch and How to Invite (Phase 4, Days 14 to 21)', date: 'Tuesday, March 16, 2027, at 6:00 PM Central', start: six('2027-03-16') },
     ],
     fpa: [
-      { week: 'Week of March 9', actions: ['Attend the teaching on Zoom', 'Read Chapter 7 and start Workbook Section 7: Launching Your Offer', 'Pray and plan your launch calendar'] },
-      { week: 'Week of March 16', actions: ['Come to the lab', 'Use the tools in Chapter 8 to build your sales page, checkout and booking link', 'Create your launch content in Workbook Section 7'] },
-      { week: 'Week of March 23', actions: ['Finish your sales page, checkout and booking link', 'Get your launch content ready to post'] },
-      { week: 'Week of March 30', actions: ['Post: your launch campaign goes live', 'Invite people to your offer'] },
-      { week: 'Week of April 6', actions: ['Prosper: follow up, enroll clients and celebrate', 'Finish Workbook Section 7', 'The program ends Friday, April 9, 2027'] },
+      { week: 'Week of March 9', actions: ['Attend the teaching on Zoom', 'Create your free gift and put the link in your bio', 'Plan your 21-Day Launch Plan', 'Start the Amen Days: post every day and end with “Follow this page.”'] },
+      { week: 'Week of March 16', actions: ['Come to the lab', 'Keep posting through the Amen Days', 'Pray: choose your launch scripture', 'Plan: set your open date, close date and free live date'] },
+      { week: 'Week of March 23', actions: ['Post: enrollment opens on Day 14 and every post invites people to your offer', 'Host your free live', 'Prosper: follow up with everyone who shows interest, using your follow-up list'] },
+      { week: 'Week of March 30', actions: ['Finish your follow-up and enroll your clients', 'Celebrate what God has done'] },
+      { week: 'Week of April 6', actions: ['Fill in After the Launch: what worked, what you will change and your next launch date', 'Finish your Phase 4 checklist', 'The program ends Friday, April 9, 2027'] },
     ],
-    walk: 'A live launch and your first sales conversations.',
-    resources: [W.launch, W.infrastructure, W.review],
+    walk: 'A live launch, your follow-up list and your first sales conversations.',
+    resources: [],
   },
 ];
 
