@@ -82,20 +82,21 @@ export type Module = {
 
 const six = (d: string) => `${d}T18:00:00-06:00`;
 
+// Weekly homework. An action that starts with "Submit: " gets a Turn it in button that opens the Submit Homework tab.
 export const MODULES: Module[] = [
   {
     n: 1, phase: 'Month 1', title: 'Discovery and Purpose Birthing',
     unlocks: '2027-01-12T00:00:00-06:00', unlocksLabel: 'Tuesday, January 12, 2027',
     intro: 'Before you build anything, you need to know who God created you to be and who He sent you to serve. This month covers Phase 1: Discovery and Phase 2: Purpose Birthing in your workbook.',
     sessions: [
-      { title: 'Welcome and Teaching: Discovery, Who God Created You to Be (Phase 1)', date: 'Tuesday, January 12, 2027, at 6:00 PM Central', start: six('2027-01-12') },
-      { title: 'Lab: Purpose Birthing, Five Layers Deep and Your Niche (Phase 2)', date: 'Tuesday, January 19, 2027, at 6:00 PM Central', start: six('2027-01-19') },
+      { title: 'Welcome and Teaching: Discovery, Who God Created You to Be', date: 'Tuesday, January 12, 2027, at 6:00 PM Central', start: six('2027-01-12') },
+      { title: 'Lab: Purpose Birthing, Five Layers Deep and Your Niche', date: 'Tuesday, January 19, 2027, at 6:00 PM Central', start: six('2027-01-19') },
     ],
     fpa: [
-      { week: 'Week of January 12', actions: ['Attend the welcome and teaching on Zoom', 'Join the Telegram group and introduce yourself', 'Take your Spiritual Marketplace Identity Assessment with me in class', 'Phase 1: read Everything Is Birthed From Your Identity and choose how you naturally serve: coach, mentor, consultant or advisor', 'Write your assessment results for all 4 core areas'] },
-      { week: 'Week of January 19', actions: ['Come to the lab', 'Phase 1: write your prayer of consecration and start the 7-Day Mindset Reset and the 21-Day Prayer Guide', 'Phase 2: answer the Purpose Birthing Questions'] },
-      { week: 'Week of January 26', actions: ['Phase 2: write your “I help” statement and take it five layers deep', 'Make sure your result passes the Show Me Test', 'Keep praying through the 21-Day Prayer Guide'] },
-      { week: 'Week of February 2', actions: ['Phase 2: write your niche statement five times and choose your final one', 'Share your niche statement in the Telegram group', 'Finish your Phase 1 and Phase 2 checklists and come ready for Month 2'] },
+      { week: 'Week of January 12: Know Who You Are', actions: ['Attend the welcome and teaching on Zoom', 'Join the Telegram group and introduce yourself', 'Make your own copy of the workbook', 'Read Everything Is Birthed From Your Identity and the brain surgeon story', 'Check how you naturally serve: coach, mentor, consultant or advisor', 'Take your Spiritual Marketplace Identity Assessment with me in class', 'Write your results for all 4 core areas', 'Submit: your assessment results and your reflection'] },
+      { week: 'Week of January 19: Consecrate Your Business', actions: ['Come to the lab', 'Write your prayer of consecration', 'Start the 7-Day Mindset Reset', 'Start the 21-Day Prayer Guide', 'Answer the Purpose Birthing Questions', 'Submit: your Purpose Birthing answers'] },
+      { week: 'Week of January 26: Five Layers Deep', actions: ['Write your “I help” statement', 'Take it five layers deep', 'Choose your money zone', 'Make sure your result passes the Show Me Test', 'Keep praying through the 21-Day Prayer Guide', 'Submit: your five layers'] },
+      { week: 'Week of February 2: Your Niche', actions: ['Write your niche statement five times and choose your final one', 'Share your niche statement with three women who fit your ideal client and ask, “Is this you?”', 'Post your niche statement in the Telegram group', 'Finish your Phase 1 and Phase 2 checklists', 'Submit: your final niche statement'] },
     ],
     walk: 'Your assessment results, your Purpose Birthing answers, your five layers and your niche statement.',
     resources: [
@@ -107,14 +108,14 @@ export const MODULES: Module[] = [
     unlocks: '2027-02-09T00:00:00-06:00', unlocksLabel: 'Tuesday, February 9, 2027',
     intro: 'Now we build the offer God gave you. You will study your ideal client, test your niche in the money zones and build an offer with clear weekly steps. This month covers Phase 3: Build in your workbook.',
     sessions: [
-      { title: 'Teaching: Market Research, Your Ideal Client and the Money Zones (Phase 3, Parts 1 to 3)', date: 'Tuesday, February 9, 2027, at 6:00 PM Central', start: six('2027-02-09') },
-      { title: 'Lab: Build, Name and Price Your Offer (Phase 3, Parts 4 to 7)', date: 'Tuesday, February 16, 2027, at 6:00 PM Central', start: six('2027-02-16') },
+      { title: 'Teaching: Market Research, Your Ideal Client and the Money Zones', date: 'Tuesday, February 9, 2027, at 6:00 PM Central', start: six('2027-02-09') },
+      { title: 'Lab: Build, Name and Price Your Offer', date: 'Tuesday, February 16, 2027, at 6:00 PM Central', start: six('2027-02-16') },
     ],
     fpa: [
-      { week: 'Week of February 9', actions: ['Attend the teaching on Zoom', 'Part 1: research your client in at least one of the three ways', 'Fill in as much of your ideal client profile as you can'] },
-      { week: 'Week of February 16', actions: ['Come to the lab', 'Part 1: write your niche and your messaging sentence', 'Parts 2 and 3: choose your money zone and test your niche'] },
-      { week: 'Week of February 23', actions: ['Part 4: fill in the Offer Builder: Point A, Point B and your weekly mini goals', 'Part 5: check that your offer lines up'] },
-      { week: 'Week of March 2', actions: ['Part 6: write your promise, name your offer and price it by value', 'Part 7: put your offer on one page and share it in the Telegram group', 'Finish your Phase 3 checklist and come ready for Month 3'] },
+      { week: 'Week of February 9: Know Your Client', actions: ['Attend the teaching on Zoom', 'Research your client at least one of three ways: past clients, Facebook groups or the AI prompt', 'Write down five things your client said, in her exact words', 'Fill in as much of your ideal client profile as you can', 'Submit: your ideal client profile'] },
+      { week: 'Week of February 16: Test Your Niche', actions: ['Come to the lab', 'Write your niche again and your messaging sentence', 'Choose the money zone you serve in', 'Test your niche: health, wealth or relationships, and the Show Me Test', 'Submit: your messaging sentence and tested niche'] },
+      { week: 'Week of February 23: Build Your Offer', actions: ['Fill in the Offer Builder: Point A, Point B and “so that she can”', 'Choose your length: 3, 4, 5 or 6 weeks', 'Plan each week: mini goal, steps and teaching points', 'Check that your offer lines up with your five layers, niche and money zone', 'Submit: your Offer Builder'] },
+      { week: 'Week of March 2: Name It and Price It', actions: ['Write your promise sentence', 'Write three offer names and choose one', 'Price your offer by value and check it against 3 to 5 coaches', 'Put your offer on one page', 'Show it to one trusted woman and ask, “Do you understand what this is and who it is for?”', 'Finish your Phase 3 checklist', 'Submit: your offer on one page'] },
     ],
     walk: 'Your ideal client profile, your messaging, your tested niche and your offer on one page.',
     resources: [],
@@ -122,22 +123,27 @@ export const MODULES: Module[] = [
   {
     n: 3, phase: 'Month 3', title: 'Launch',
     unlocks: '2027-03-09T00:00:00-06:00', unlocksLabel: 'Tuesday, March 9, 2027',
-    intro: 'It’s time to launch in 21 days. Days 1 to 13 are the Amen Days, where you build attraction. Days 14 to 21 are your launch with my 4 P’s Launch Strategy: Pray, Plan, Post and Prosper. This month covers Phase 4: Launch in your workbook.',
+    intro: 'It’s time to launch in 21 days. Days 1 to 13 are the Amen Days, where you build attraction. Days 14 to 21 are your launch with my 4 P’s Launch Strategy: Pray, Plan, Post and Prosper. This month covers Phase 4: Launch, and you will read ahead in Establish Your Business.',
     sessions: [
-      { title: 'Teaching: The Amen Days, Your Free Gift and Your Content (Phase 4, Days 1 to 13)', date: 'Tuesday, March 9, 2027, at 6:00 PM Central', start: six('2027-03-09') },
-      { title: 'Lab: The 4 P’s Launch and How to Invite (Phase 4, Days 14 to 21)', date: 'Tuesday, March 16, 2027, at 6:00 PM Central', start: six('2027-03-16') },
+      { title: 'Teaching: The Amen Days, Your Free Gift and Your Content', date: 'Tuesday, March 9, 2027, at 6:00 PM Central', start: six('2027-03-09') },
+      { title: 'Lab: The 4 P’s Launch and How to Invite', date: 'Tuesday, March 16, 2027, at 6:00 PM Central', start: six('2027-03-16') },
     ],
     fpa: [
-      { week: 'Week of March 9', actions: ['Attend the teaching on Zoom', 'Create your free gift and put the link in your bio', 'Plan your 21-Day Launch Plan', 'Start the Amen Days: post every day and end with “Follow this page.”'] },
-      { week: 'Week of March 16', actions: ['Come to the lab', 'Keep posting through the Amen Days', 'Pray: choose your launch scripture', 'Plan: set your open date, close date and free live date'] },
-      { week: 'Week of March 23', actions: ['Post: enrollment opens on Day 14 and every post invites people to your offer', 'Host your free live', 'Prosper: follow up with everyone who shows interest, using your follow-up list'] },
-      { week: 'Week of March 30', actions: ['Finish your follow-up and enroll your clients', 'Celebrate what God has done'] },
-      { week: 'Week of April 6', actions: ['Fill in After the Launch: what worked, what you will change and your next launch date', 'Finish your Phase 4 checklist', 'The program ends Friday, April 9, 2027'] },
+      { week: 'Week of March 9: Amen Days 1 to 7', actions: ['Attend the teaching on Zoom', 'Create your free gift from Week 1 of your offer', 'Set up your landing page and put the link in your bio', 'Fill in your 21-Day Launch Plan', 'Post every day using a type, a style and the format, ending with “Follow this page.”', 'Submit: your free gift and your 21-Day Launch Plan'] },
+      { week: 'Week of March 16: Amen Days 8 to 13, Pray and Plan', actions: ['Come to the lab', 'Keep posting every day with “Follow this page.”', 'Pray: choose your launch scripture', 'Plan: set your open date (Day 14), your free live date and your close date (Day 21)', 'Write your invitation', 'Submit: your launch dates and your invitation'] },
+      { week: 'Week of March 23: Launch Days 14 to 21', actions: ['Post: enrollment opens, and every post has one call to action to your offer', 'Host your free live', 'Prosper: follow up personally with everyone who shows interest', 'Keep your follow-up list', 'Submit: your follow-up list'] },
+      { week: 'Week of March 30: Prosper', actions: ['Finish your follow-up and enroll your clients', 'Celebrate what God has done and thank Him for every yes', 'Submit: your launch results'] },
+      { week: 'Week of April 6: After the Launch', actions: ['Fill in After the Launch: what worked, what you will change and your next launch date', 'Finish your Phase 4 checklist', 'Read ahead: Establish Your Business, for when you have consistent paying clients', 'Submit: your After the Launch review', 'The program ends Friday, April 9, 2027'] },
     ],
-    walk: 'A live launch, your follow-up list and your first sales conversations.',
+    walk: 'A live launch, your follow-up list, your first sales conversations and your next launch date.',
     resources: [],
   },
 ];
+
+// Everything a member can turn in, in order, for the Submit Homework tab.
+export const SUBMISSIONS: string[] = MODULES.flatMap((m) =>
+  m.fpa.flatMap((w) => w.actions.filter((a): a is string => typeof a === 'string' && a.startsWith('Submit: '))
+    .map((a) => `${m.phase}, ${w.week.split(':')[0]}: ${a.slice(8).replace(/^your /, '').replace(/^./, (c) => c.toUpperCase())}`)));
 
 // The terms. Shown on the enroll page (public) and in the client agreement (signed).
 export const TERMS: [string, string][] = [

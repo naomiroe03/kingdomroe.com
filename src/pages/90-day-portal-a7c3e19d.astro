@@ -5,7 +5,7 @@
 // The schedule and links live in src/accelerated.ts. Each month unlocks on its date.
 import Base from '../layouts/Base.astro';
 import { ACCELERATED as A, EMAIL } from '../site';
-import { LINKS, MODULES } from '../accelerated';
+import { LINKS, MODULES, SUBMISSIONS } from '../accelerated';
 
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const KICKOFF = '2027-01-12T18:00:00-06:00';
@@ -28,6 +28,7 @@ const startHere = [
   'Save this page to your home screen or bookmarks so you can find it anytime.',
   'Join our private Telegram group and introduce yourself.',
   'Open your CALLED. NOW WHAT? Workbook in the Your Workbook tab and make your own copy to type in. Everything you need for all 90 days is inside, including your 90-Day Cohort Schedule.',
+  'When your homework says Submit, tap Turn it in to send it to me in the Submit Homework tab.',
   'Mark Tuesday, January 12, 2027, at 6:00 PM Central on your calendar for our kickoff on Zoom.',
 ];
 
@@ -41,6 +42,7 @@ const pdfs = [
 const tabs: [string, string, string?][] = [
   ['start', 'Start Here'],
   ...MODULES.map((m) => [`m${m.n}`, `${m.phase}: ${m.title}`, m.unlocks] as [string, string, string]),
+  ['submit', 'Submit Homework'],
   ['replays', 'Replays'],
   ['pdfs', 'Your Workbook'],
   ['ask', 'Ask Naomi'],
@@ -112,7 +114,11 @@ const tabs: [string, string, string?][] = [
                 <div>
                   <h4>{w.week}</h4>
                   <ul class="checks">
-                    {w.actions.map((a, ai) => <li><label><input type="checkbox" data-check={`m${m.n}-${wi}-${ai}`} /> <span>{typeof a === 'string' ? a : <>{a.text}: <a class="text-link" href={a.href} target="_blank" rel="noopener">Open my calculator</a></>}</span></label></li>)}
+                    {w.actions.map((a, ai) => {
+                      const sub = typeof a === 'string' && a.startsWith('Submit: ');
+                      const what = sub ? `${m.phase}, ${w.week.split(':')[0]}: ${(a as string).slice(8).replace(/^your /, '').replace(/^./, (c) => c.toUpperCase())}` : '';
+                      return <li class={sub ? 'sub' : undefined}><label><input type="checkbox" data-check={`m${m.n}-${wi}-${ai}`} /> <span>{sub ? <><b>Submit:</b> {(a as string).slice(8)}</> : typeof a === 'string' ? a : <>{a.text}: <a class="text-link" href={a.href} target="_blank" rel="noopener">Open my calculator</a></>}</span></label>{sub && <button type="button" class="turn-in" data-go="submit" data-what={what}>Turn it in</button>}</li>;
+                    })}
                   </ul>
                 </div>
               ))}
@@ -129,6 +135,33 @@ const tabs: [string, string, string?][] = [
           </div>
         </div>
       ))}
+
+      <div class="panel" role="tabpanel" id="panel-submit" aria-labelledby="tab-submit" hidden>
+        <h2>Submit Homework</h2>
+        <p>When your homework says <b>Submit</b>, send it to me here. Download the pages from your workbook as a PDF (File, then Download, then PDF), take a screenshot, or paste a link to your Google Doc. I’ll review it and follow up with you.</p>
+        <form class="form" id="hw-form" action={`https://formsubmit.co/${EMAIL}`} method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_subject" value="90-Day Cohort: New Homework Submission" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_next" value="https://kingdomroe.com/90-day-portal-a7c3e19d/sent/" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label>Your name<input type="text" name="Name" required autocomplete="name" /></label>
+          <label>Your email<input type="email" name="email" required autocomplete="email" /></label>
+          <label>What are you turning in?
+            <select name="Homework" id="hw-what">
+              {SUBMISSIONS.map((x) => <option>{x}</option>)}
+              <option>Something Naomi asked for</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>Upload a file (PDF or picture)<input type="file" name="attachment" accept=".pdf,image/*" /></label>
+          <label>Upload another file (optional)<input type="file" name="attachment2" accept=".pdf,image/*" /></label>
+          <label>Link to your Google Doc (optional)<input type="url" name="Link" placeholder="https://" inputmode="url" /></label>
+          <label>Notes for Naomi<textarea name="Notes" rows="4"></textarea></label>
+          <button class="btn" type="submit">Send to Naomi <Fragment set:html={arrow} /></button>
+          <p class="tip">Files up to 10 MB each. If you share a Google Doc link, set it so anyone with the link can view. Having trouble? Email me at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+        </form>
+      </div>
 
       <div class="panel" role="tabpanel" id="panel-replays" aria-labelledby="tab-replays" hidden>
         <h2>Replays</h2>
@@ -182,6 +215,16 @@ const tabs: [string, string, string?][] = [
       document.querySelectorAll('[role=tabpanel]').forEach(function (p) { p.hidden = p.id !== 'panel-' + t.dataset.tab; });
     }
     tabs.forEach(function (t) { t.addEventListener('click', function () { pick(t); }); });
+    // Turn it in: open the Submit Homework tab with that homework picked.
+    document.querySelectorAll('[data-go]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = document.getElementById('tab-' + b.dataset.go); if (!t) return;
+        pick(t);
+        var sel = document.getElementById('hw-what');
+        if (sel && b.dataset.what) for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === b.dataset.what) sel.selectedIndex = i;
+        document.getElementById('panel-submit').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
     // Open the newest unlocked month once the cohort has started.
     var current = null;
     document.querySelectorAll('[role=tab][data-unlocks]').forEach(function (t) {
@@ -208,6 +251,17 @@ const tabs: [string, string, string?][] = [
 
 <style>
   [hidden] { display: none !important; }
+  .checks li.sub { display: flex; align-items: center; flex-wrap: wrap; background: var(--pink-faint); border-radius: 12px; padding-bottom: 0; }
+  .checks li.sub label { flex: 1 1 220px; background: none; }
+  .checks li.sub .turn-in { margin: 0 14px 12px 48px; }
+  .turn-in { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 0; background: var(--pink); color: #fff; cursor: pointer; }
+  .turn-in:hover { background: var(--pink-deep); }
+  .form { display: grid; gap: 14px; max-width: 620px; margin-top: 16px; }
+  .form label { display: grid; gap: 6px; font-weight: 500; font-size: 15px; color: var(--ink); }
+  .form input:not([type=checkbox]), .form select, .form textarea { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--body); width: 100%; }
+  .form .btn { justify-self: start; font-family: inherit; border: 0; cursor: pointer; }
+  .form .hp { position: absolute; left: -9999px; }
+  .tip { font-size: 14px; color: var(--muted); margin: 0; }
 
   .portal { padding: 48px 0 80px; background: var(--canvas); }
   .topbar { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
